@@ -1,0 +1,112 @@
+# data/catalogue/regulatory/M1/licensing_questions.yaml
+# Phase 30 / Plan 30-02 — M1 Licensing Questions Q1–Q5 (verbatim).
+# Schema: schema/regulatory_posture_schema.py::LicensingQuestion (list of 5)
+# Source: CAA PRE-APPLICATION MEETING PACK.md §3.1 (Draft 0.2), lines 155-163.
+#
+# Transcription discipline (CONTEXT D-08):
+#   - Each `verbatim.text` is the EXACT pack text with the markdown bold
+#     marker "**Question N: ... **" stripped (only the question + body
+#     paragraph remains; semantic content untouched).
+#   - `verbatim.source_sha` is the 12-char SHA-256 hex prefix of the bytes
+#     in verbatim.text, computed by tests/schema/_compute_m1_source_shas.py.
+#     The loader (Plan 30-03) recomputes this prefix and fails-load on
+#     mismatch (CRIT-7 mitigation per CONTEXT D-06).
+#   - `lumai_position` and `position_date` are null for all five questions
+#     because the pack explicitly records (line 174) that "Lumai does not
+#     have a working hypothesis on which outcome is correct" (CONTEXT D-07).
+#   - `status` is `open` for all five — pre-CAA-pre-application-meeting
+#     baseline; updates to `provisional` or `resolved` will happen after
+#     the meeting.
+#   - `caa_response` is null pre-meeting.
+
+licensing_questions:
+  - id: Q1
+    source_section: "CAA §3.1"
+    cite: "CAA §3.1 Q1"
+    question: 'Is Lumai the "operator" of a space object for M1?'
+    context: |
+      The host bus is the space object. The host provider owns it, commands
+      it, and controls it in orbit. Lumai's Survival Unit is a payload, not
+      a spacecraft. However, Lumai procures the mission, and the SU is
+      designed to survive re-entry and return to Earth. Under the SIA 2018
+      definition of "operator," does Lumai's role as a hosted payload
+      customer trigger an orbital operator licence obligation?
+    lumai_position: null
+    position_date: null
+    status: open
+    caa_response: null
+    verbatim:
+      text: Is Lumai the "operator" of a space object for M1? The host bus is the space object. The host provider owns it, commands it, and controls it in orbit. Lumai's Survival Unit is a payload, not a spacecraft. However, Lumai procures the mission, and the SU is designed to survive re-entry and return to Earth. Under the SIA 2018 definition of "operator," does Lumai's role as a hosted payload customer trigger an orbital operator licence obligation?
+      source_sha: "c3f2f99d1f13"
+
+  - id: Q2
+    source_section: "CAA §3.1"
+    cite: "CAA §3.1 Q2"
+    question: "Does Lumai need an orbital operator licence (CAP 2221 Ch. 6)?"
+    context: |
+      Lumai does not command or control the spacecraft in orbit. The host
+      provider does. But Lumai procures the launch of a UK-connected payload
+      and operates payload avionics on board the host bus. Is procurement of
+      a hosted payload slot, combined with on-board payload operation,
+      sufficient to trigger Chapter 6?
+    lumai_position: null
+    position_date: null
+    status: open
+    caa_response: null
+    verbatim:
+      text: "Does Lumai need an orbital operator licence (CAP 2221 Ch. 6)? Lumai does not command or control the spacecraft in orbit. The host provider does. But Lumai procures the launch of a UK-connected payload and operates payload avionics on board the host bus. Is procurement of a hosted payload slot, combined with on-board payload operation, sufficient to trigger Chapter 6?"
+      source_sha: "1c4c0e0c10b4"
+
+  - id: Q3
+    source_section: "CAA §3.1"
+    cite: "CAA §3.1 Q3"
+    question: "Does Lumai need a return operator licence (CAP 2221 Ch. 8)?"
+    context: |
+      The SU survives re-entry, but Lumai has no de-orbit authority. The
+      host bus performs the de-orbit burn and Lumai's payload is entirely
+      passive through descent. The SU has no control over its re-entry
+      trajectory, no separation mechanism, and no propulsion. Does passive
+      survival of a thermally protected payload fragment constitute "return"
+      of a space object under Chapter 8?
+    lumai_position: null
+    position_date: null
+    status: open
+    caa_response: null
+    verbatim:
+      text: Does Lumai need a return operator licence (CAP 2221 Ch. 8)? The SU survives re-entry, but Lumai has no de-orbit authority. The host bus performs the de-orbit burn and Lumai's payload is entirely passive through descent. The SU has no control over its re-entry trajectory, no separation mechanism, and no propulsion. Does passive survival of a thermally protected payload fragment constitute "return" of a space object under Chapter 8?
+      source_sha: "1e7fafdc2c04"
+
+  - id: Q4
+    source_section: "CAA §3.1"
+    cite: "CAA §3.1 Q4"
+    question: "What jurisdiction applies if the host provider is a non-UK European entity?"
+    context: |
+      If the host bus is owned by a Lithuanian, Danish, or Bulgarian entity
+      (NanoAvionics, GomSpace, EnduroSat respectively), and launched from a
+      non-UK site, the host bus may not be subject to UK jurisdiction. The
+      SU contains UK-connected payload and is operated by a UK company.
+      What is the jurisdictional nexus for CAA?
+    lumai_position: null
+    position_date: null
+    status: open
+    caa_response: null
+    verbatim:
+      text: "What jurisdiction applies if the host provider is a non-UK European entity? If the host bus is owned by a Lithuanian, Danish, or Bulgarian entity (NanoAvionics, GomSpace, EnduroSat respectively), and launched from a non-UK site, the host bus may not be subject to UK jurisdiction. The SU contains UK-connected payload and is operated by a UK company. What is the jurisdictional nexus for CAA?"
+      source_sha: "2fda8244385e"
+
+  - id: Q5
+    source_section: "CAA §3.1"
+    cite: "CAA §3.1 Q5"
+    question: "Does the Outer Space Act 1986 overseas activities licence apply?"
+    context: |
+      Lumai procures launch of a UK-connected payload from a foreign launch
+      site. This may trigger OSA overseas activity obligations even in the
+      hosted payload configuration. Does OSA apply when Lumai is a payload
+      customer, not a launch customer or spacecraft operator?
+    lumai_position: null
+    position_date: null
+    status: open
+    caa_response: null
+    verbatim:
+      text: "Does the Outer Space Act 1986 overseas activities licence apply? Lumai procures launch of a UK-connected payload from a foreign launch site. This may trigger OSA overseas activity obligations even in the hosted payload configuration. Does OSA apply when Lumai is a payload customer, not a launch customer or spacecraft operator?"
+      source_sha: "633f5d7afe5f"

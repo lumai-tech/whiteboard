@@ -1,0 +1,92 @@
+# NEW category — 3 specific reaction wheel products for ProductSelector.trade() (SUPPLY-02).
+category: adcs_reaction_wheel
+
+suppliers:
+  - tag: sinclair_interplanetary
+    entity: "Sinclair Interplanetary"
+    country: CA
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify primary technical contact and request datasheet"
+  - tag: blue_canyon_technologies
+    entity: "Blue Canyon Technologies"
+    country: US
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify primary technical contact and request datasheet"
+  - tag: microspace
+    entity: "MicroSpace"
+    country: GB
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify primary technical contact and request datasheet"
+
+products:
+  - tag: sinclair_rw001
+    supplier_tag: sinclair_interplanetary
+    model: "RW-0.01"
+    mass_kg: 0.185
+    volume_m3: 1.8e-4
+    cost_gbp: 12000.0
+    lead_time_weeks: 32
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "M3_60mm_pattern"
+      electrical: "+5V_500mA"
+      data: "I2C"
+      thermal: null
+    performance:
+      avg_power_W: 0.4
+      peak_power_W: 2.3
+      momentum_capacity_mNms: 10.0
+      max_torque_mNm: 0.5
+    heritage: "Flown on 60+ CubeSat missions to 2026"
+    notes: null
+
+  - tag: blue_canyon_rwp015
+    supplier_tag: blue_canyon_technologies
+    model: "RWP015"
+    mass_kg: 0.185
+    volume_m3: 2.5e-4
+    cost_gbp: 14500.0
+    lead_time_weeks: 26
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "M3_standard"
+      electrical: "+5V_600mA"
+      data: "I2C_SPI"
+      thermal: null
+    performance:
+      avg_power_W: 0.5
+      peak_power_W: 2.8
+      momentum_capacity_mNms: 15.0
+      max_torque_mNm: 0.6
+    heritage: "Heritage from Blue Canyon micro-sat platforms"
+    notes: null
+
+  - tag: microspace_spw900
+    supplier_tag: microspace
+    model: "SPW-900"
+    mass_kg: 0.17
+    volume_m3: 1.6e-4
+    cost_gbp: 9800.0
+    lead_time_weeks: 16
+    trl: 7
+    export_classification: EAR99
+    interface:
+      mechanical: "M3_60mm_pattern"
+      electrical: "+5V_500mA"
+      data: "I2C"
+      thermal: null
+    performance:
+      avg_power_W: 0.35
+      peak_power_W: 1.9
+      momentum_capacity_mNms: 9.0
+      max_torque_mNm: 0.4
+    heritage: null
+    notes: null

@@ -1,0 +1,38 @@
+# data/catalogue/safety_case/upper_stage_demonstrator/operator_posture.yaml
+# P33 — M2 Operator Posture singleton (Bundle A, structured paraphrase).
+# Schema: schema/regulatory_posture_schema.py::OperatorPosture
+# Source: CAA PRE-APPLICATION MEETING PACK.md (Draft 0.2):
+#   §2.4 — M2 Spacecraft and Payload Architecture: Stage-Riding
+#          (lines 73-104 — M2-owned capsule, LVO de-orbit authority)
+#   §3.2 — Licensing Ambiguity for M2: Stage-Riding Capsule
+#          (lines 176-190 — operator-class characterisation)
+#
+# Structured / paraphrased fields per CONTEXT D-03 (operator_posture is
+# structured, not verbatim — no verbatim block here). M2-specific
+# licensing-question verbatim transcription lives in
+# licensing_questions.yaml (Bundle B).
+
+operator_posture:
+  operator_class: capsule_operator
+  space_object_owner: lumai
+  deorbit_authority: lvo_upper_stage
+  recovery_authority: null
+  recovery_mode: ocean_impact_non_recoverable
+  description: |
+    For M2, Lumai owns and operates a standalone re-entry capsule
+    launched attached to the LVO upper stage. The capsule carries
+    Lumai payload avionics but has no independent propulsion and no
+    independent orbital control. The LVO commands the assembly through
+    the de-orbit burn; the capsule separates from the stage shortly
+    before entry interface point (EIP) and re-enters autonomously. M2
+    is a re-entry engineering demonstrator only — minutes-to-hours
+    mission duration, no biology payload, no recovery. The primary
+    success criterion is telemetry readout through the re-entry phase.
+    The capsule impacts the ocean and is intentionally expended.
+
+    M2's licensing posture under SIA 2018 is "structurally the inverse
+    of M1" per CAA §3.2: Lumai has a spacecraft (the capsule) but does
+    not control the de-orbit. The central ambiguity is where the LVO's
+    authority ends and Lumai's begins — addressed by §3.2 Q6-Q9 in
+    licensing_questions.yaml.
+  cite: "CAA §2.4 + §3.2"

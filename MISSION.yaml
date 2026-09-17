@@ -1,0 +1,2781 @@
+programme:
+  name: Lumai Gen-1 Biological Re-entry Capsule
+  phase: MCR_prep
+  gate_target: MCR
+  funding_envelope_GBP: 3000000
+  team_size: 8
+  schedule_months: 18.0
+  blended_rate_GBP: 75000
+  launch_cost_GBP: 250000
+decisions:
+- id: DEC-001
+  title: Architecture — hosted ejection vs free-flyer
+  status: open
+  lrc: MCR
+  owner: mission_architect
+  fallback: Scenario A (hosted)
+  options:
+  - Scenario A hosted
+  - Scenario B free-flyer
+- id: DEC-002
+  title: TPS material selection
+  status: open
+  lrc: CoDR
+  owner: thermal_engineer
+  fallback: PICA_family
+  options:
+  - PICA_family
+  - Avcoat_family
+  - SIRCA_family
+missions:
+- name: Stage_Ride
+  architecture: stage_ride
+  id: SR-001
+  trade_level: L1
+  mission_duration_days: 7.0
+  description: Stage-Ride — hosted upper-stage ejection, battery-only, passive deorbit (50 kg MVM)
+  entry_mass_kg: 50.0
+  diameter_m: 0.5
+  height_m: 0.65
+  cd: 1.05
+  dry_mass_initial_kg: 45.0
+  payload_mass_kg: 10.0
+  vehicle:
+    diameter_m: 0.5
+    length_m: 0.65
+    Cd: 1.05
+    payload:
+      mass_kg: 10.0
+      volume_m3: 0.001
+      biology_min_duration_days: 7.0
+      temperature_limits_K:
+      - 274.0
+      - 310.0
+    geometry_layout:
+      reference_datum: aft_heatshield
+      subsystem_centroids:
+        tps_aft: 0.06
+        propulsion: 0.0
+        eps: 0.3
+        adcs: 0.45
+        payload: 0.58
+        recovery: 0.72
+        tps_forward: 0.94
+      propellant_tank_centroid: 0.0
+  avionics_mass_kg: 1.5
+  battery_mass_kg: 2.0
+  solar_mass_kg: 0.0
+  tps_material: PICA_family
+  trajectory_class: LEO_Nominal
+  nose_radius_ratio: 0.5
+  struct_mass_frac: 0.18
+  backshell_tps_frac: 0.08
+  mass_growth_frac: 0.15
+  geom_vol_coeff: 0.42
+  wetted_area_factor: 2.2
+  subsystems:
+    adcs_type: spin
+    comms_link_type: uhf
+    power_architecture: primary_battery
+    propulsion_type: none
+    ground_network: Svalbard (KSAT)
+  physics_check:
+    biology_minimum_days: null
+    entry_feasibility: true
+  robustness_sweep:
+    axis: entry_vel_offset_kms
+    values:
+    - -0.5
+    - 0.0
+    - 0.5
+    - 1.0
+    - 1.5
+    threshold:
+      metric: peak_decel_g
+      operator: lte
+      value: 12.0
+    secondary_threshold:
+      metric: peak_heating_rate_W_m2
+      operator: lte
+      value: 4000000.0
+  arch_evidence:
+    payload_bay_compatibility:
+      claim: Stage Ride capsule is host-constrained by Rocket Lab Electron Kick Stage payload bay envelope
+        (∅0.5 m × 0.65 m). Capsule diameter and length are non-tradeable design inputs once a host commitment
+        is signed.
+      evidence_source: Rocket Lab Electron payload user's guide — public datasheet
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: Rocket Lab
+      engagement_status: REQUIRED
+    sample_return:
+      claim: Stage Ride is non-recoverable. No sample return is possible within the stage disposal trajectory
+        constraints.
+      evidence_source: Architecture definition — ARCH-01, missions/architectures/stage_ride.py
+      evidence_quality: CONFIRMED
+      engagement_required: false
+      owner: Lumai
+    biology_minimum:
+      claim: Biology minimum duration (≥28 days) is structurally infeasible for Stage Ride — mission_duration_days
+        is constrained to ~7 days by upper stage disposal timeline.
+      evidence_source: Stage disposal sequence analysis — ARCH-03
+      evidence_quality: CONFIRMED
+      engagement_required: false
+      owner: Lumai
+    operator_licence:
+      claim: Lumai is payload customer on Rocket Lab Electron. Rocket Lab holds the UK operator licence.
+        No independent Lumai filing required for this architecture.
+      evidence_source: Rocket Lab Electron Payload User Guide — pending review
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: Rocket Lab
+      engagement_status: REQUIRED
+    eip_trajectory:
+      claim: EIP is determined by Rocket Lab stage disposal burn parameters. Target Pacific splashdown.
+        EIP inertial velocity nominally 7.9 km/s ±0.5 km/s based on Electron stage disposal data.
+      evidence_source: Rocket Lab technical interface — TBD
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Rocket Lab
+      engagement_status: REQUIRED
+    regulatory_critical_path:
+      claim: No CAA re-entry approval required (uncontrolled destructive entry). No OFCOM independent
+        filing. Critical path is Rocket Lab payload integration review, estimated 6 weeks.
+      evidence_source: UK Space Industry Act 2018 s.3 — payload customer exemption analysis
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Lumai / CAA
+      engagement_status: REQUIRED
+    third_party_liability:
+      claim: Third-party liability coverage is provided under Rocket Lab's launch licence. Lumai exposure
+        limited to payload indemnity as per manifest agreement.
+      evidence_source: Rocket Lab standard payload agreement — not yet executed
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Rocket Lab
+      engagement_status: REQUIRED
+    ops_fte:
+      claim: No on-orbit commanding authority; no independent ground station. Ops FTE is payload monitoring
+        only — estimated 0.5 FTE during mission.
+      evidence_source: Lumai programme estimate
+      evidence_quality: PRELIMINARY
+      engagement_required: false
+      owner: Lumai
+    programme_cost:
+      claim: Lowest NRE of all architectures — no propulsion, no solar, no recovery system. Dominated
+        by TPS development and qualification. Estimated £450k–£600k total programme cost.
+      evidence_source: Lumai WBS estimate — knowledge/cost.py parametric model
+      evidence_quality: PRELIMINARY
+      engagement_required: false
+      owner: Lumai
+    tps_arc_jet_qual:
+      claim: TPS arc jet qualification campaign validates tps_mass_fraction at re-entry heat flux. Required
+        for SRR credibility. Heritage data from PICA family insufficient for Stage Ride entry conditions.
+      evidence_source: NASA Ames arc jet facility / RAL Space arc jet capability — no booking placed
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: NASA Ames / RAL Space
+      engagement_status: REQUIRED
+      qualification_type: arc_jet
+      validates_driver: tps_mass_fraction
+      lead_time_weeks: 48
+      cost_estimate_gbp: 180000.0
+      cost_confidence: ASSUMED
+  mission_design_subviews: &id001
+  - shape_claim
+  - science_envelope
+  - entry_descent
+  - orbital_lifetime
+  - visibility
+  - cost_per_performance
+  - trade_studies
+  - closure
+- name: Hosted_IOD
+  architecture: hosted_cubelab_iod
+  id: HIOD-001
+  trade_level: L1
+  mission_duration_days: 30.0
+  description: Phase 18 stub — Hosted CubeLab IOD; carrier provides EPS/ADCS/comms; passive deorbit
+  entry_mass_kg: 6.0
+  diameter_m: 0.2
+  height_m: 0.3
+  cd: 1.05
+  dry_mass_initial_kg: 5.0
+  payload_mass_kg: 2.0
+  vehicle:
+    diameter_m: 0.2
+    length_m: 0.3
+    Cd: 1.05
+    payload:
+      mass_kg: 2.0
+      volume_m3: 0.005
+      biology_min_duration_days: 30.0
+      temperature_limits_K:
+      - 274.0
+      - 310.0
+      science_data_rate_kbps: 0.5
+      data_interface_type: uart
+      biological_requirements:
+        temperature_setpoint_K: 310.15
+        temperature_tolerance_K: 2.0
+        co2_fraction: 0.05
+        co2_tolerance: 0.01
+        media_pump_power_W: 3.5
+        co2_controller_power_W: 1.5
+        thermal_heater_installed_W: 2.3
+        host_interface_min_K: 283.15
+        host_interface_max_K: 303.15
+        thermal_heater_daylight_W: 3.0
+        thermal_heater_eclipse_W: 8.0
+        avionics_power_W: 2.0
+        mu_g_envelope_max_g: 0.001
+        required_obs_per_day: 12
+      requirement_envelope:
+        name: nominal_37±2
+        science_quality:
+          min_K: 308.15
+          max_K: 312.15
+          max_duration_s: null
+          recoverable: null
+          kind: hard_stop
+          source: requirement_envelope.science_quality (nominal_37±2)
+          is_placeholder: false
+        survival:
+          min_K: 304.15
+          max_K: 316.15
+          max_duration_s: 259200.0
+          recoverable: true
+          kind: hard_stop
+          source: requirement_envelope.survival (nominal_37±2)
+          is_placeholder: false
+        storage:
+          min_K: 291.15
+          max_K: 323.15
+          max_duration_s: 604800.0
+          recoverable: true
+          kind: preference
+          source: requirement_envelope.storage (nominal_37±2)
+          is_placeholder: false
+        gradient_tolerance_K: 1.5
+        data_validity: L0-L2 valid inside science tier; excursions require annotation
+    geometry_layout:
+      reference_datum: aft_heatshield
+      subsystem_centroids:
+        tps_aft: 0.05
+        propulsion: 0.0
+        eps: 0.2
+        adcs: 0.35
+        payload: 0.5
+        recovery: 0.0
+        tps_forward: 0.0
+      propellant_tank_centroid: 0.0
+      length_m: 0.3
+      width_m: 0.2
+      height_m: 0.2
+      cg_fraction_x: 0.467
+      ballast_kg: 0.0
+      pitch_rate_envelope_deg_s: 2.1
+  avionics_mass_kg: 0.5
+  battery_mass_kg: 0.5
+  tps_material: PICA_family
+  trajectory_class: LEO_Nominal
+  subsystems:
+    adcs_type: 3axis
+    comms_link_type: uhf
+    power_architecture: host_provided
+    propulsion_type: none
+    ground_network: Carrier provides
+  physics_check:
+    biology_minimum_days: 28
+    programme_max_duration_days: 180
+    bondline_feasibility_gate: false
+  hosted_sweep:
+    orbit_alt_km:
+    - 400
+    - 450
+    - 500
+    - 550
+    - 600
+    - 650
+    mission_duration_days:
+    - 14
+    - 28
+    - 60
+    - 90
+    - 120
+    - 180
+    - 270
+  arch_evidence:
+    host_mission_manifest:
+      claim: No host mission manifest is currently committed for Lumai. Rocket Lab CubeLab programme and
+        Exolaunch are candidate hosts. Slot availability and orbit are unconfirmed.
+      evidence_source: Market scan — pending vendor engagement
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Rocket Lab / Exolaunch
+      engagement_status: REQUIRED
+    host_propellant_budget:
+      claim: Host platform reserves >=4 kg propellant for hosted deorbit burn
+      evidence_source: Host TIM — not yet scheduled
+      evidence_quality: ASSUMED
+      engagement_required: true
+      engagement_status: REQUIRED
+      host_wet_mass_kg: null
+      host_isp_s: null
+      host_residual_propellant_kg: null
+      required_burn_accuracy_fraction: null
+    payload_bay_compatibility:
+      claim: Hosted payload form factor must fit within host payload bay. CubeLab bay accommodates 6U
+        at ≤6 kg. Lumai capsule (6 kg, 0.20 m diameter) is at the compatibility boundary.
+      evidence_source: Rocket Lab CubeLab payload spec — public datasheet
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: Rocket Lab
+      engagement_status: REQUIRED
+    sample_return:
+      claim: Hosted IOD architecture has no recovery system. Destructive natural decay entry. No sample
+        return.
+      evidence_source: Architecture definition — missions/architectures/hosted_cubelab_iod.py
+      evidence_quality: CONFIRMED
+      engagement_required: false
+      owner: Lumai
+    biology_minimum:
+      claim: Biology minimum (≥28 days) is achievable only if host mission duration ≥28 days. Host orbital
+        lifetime at 400–500 km is ~14–45 days depending on solar activity. Biology closure depends entirely
+        on host mission.
+      evidence_source: Physics robustness sweep — this concept; NRLMSISE-00 atmospheric model
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: Host operator
+      engagement_status: REQUIRED
+    operator_licence:
+      claim: Lumai is payload customer; host operator holds the licence. No independent UK operator licence
+        required for Lumai.
+      evidence_source: UK Space Industry Act 2018 s.3 analysis — preliminary
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: CAA / host operator
+      engagement_status: REQUIRED
+    regulatory_critical_path:
+      claim: Regulatory critical path is driven by host operator's launch licence and payload integration
+        review, not Lumai filings. Estimated 4–8 weeks Lumai integration review.
+      evidence_source: Preliminary analysis — no external confirmation
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Host operator / CAA
+      engagement_status: REQUIRED
+    third_party_liability:
+      claim: Third-party liability covered by host operator's launch licence. Lumai biological payload
+        may require specific contamination review — COSPAR Category II classification pending.
+      evidence_source: COSPAR Policy on Planetary Protection — Category II analysis needed
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: COSPAR / host operator
+      engagement_status: REQUIRED
+    ops_fte:
+      claim: No commanding authority; carrier manages spacecraft. Lumai ops FTE ~0.25 FTE for payload
+        monitoring during mission.
+      evidence_source: Lumai programme estimate
+      evidence_quality: PRELIMINARY
+      engagement_required: false
+      owner: Lumai
+    programme_cost:
+      claim: Cheapest architecture by total programme cost — no propulsion, no solar, no recovery. Dominated
+        by payload integration NRE and biology hardware. Estimated £200k–£350k.
+      evidence_source: Lumai WBS estimate
+      evidence_quality: PRELIMINARY
+      engagement_required: false
+      owner: Lumai
+    biology_payload_tvac:
+      claim: Biology payload TVAC qualification validates biology_minimum survivability. Same campaign
+        as FFI but form factor differs — 6U capsule thermal cycling. Facility booking depends on host
+        mission selection.
+      evidence_source: RAL Space TVAC / ESTEC — no booking placed
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: RAL Space / ESTEC
+      engagement_status: REQUIRED
+      qualification_type: tvac
+      validates_driver: biology_minimum
+      lead_time_weeks: 16
+      cost_estimate_gbp: 45000.0
+      cost_confidence: ASSUMED
+  reentry_kit:
+    forebody:
+      volume_U: 1.0
+      mass_kg: 0.5
+      tps_material: HARLEM
+      sensor_ports: 4
+      centroid_fraction_x: 0.08
+    survival_unit:
+      volume_U: 1.0
+      mass_kg: 0.8
+      obc_heritage: cubesat
+      storage_gb: 2.0
+      modem: iridium_sbd
+      battery_reserve_wh: 20.0
+      centroid_fraction_x: 0.22
+    aero_package:
+      option: qarman_panels
+      mass_kg: 0.35
+      panel_count: 4
+      half_angle_deg: 15.0
+      trl: 6
+      centroid_fraction_x: 0.92
+    cubelab_centroid_fraction_x: 0.5
+    bus_services_centroid_fraction_x: 0.73
+    entry_kit_total_volume_U: 2.0
+    entry_kit_mass_kg: 1.65
+  comms_stack:
+    primary_link: iridium_sbd
+    backup_link: uhf_uart
+    antenna_placement: lee_aft
+    pre_blackout_window_s: 150.0
+    l0_size_bytes: 512
+    l1_size_bytes: 4096
+    l2_size_bytes: 32768
+    l3_size_bytes: 524288
+  entry_commit:
+    trigger_altitude_km: 120.0
+    min_battery_soc_fraction: 0.85
+    max_tumble_rate_deg_s: 2.0
+    deploy_aero_panels: true
+    shutdown_loads:
+    - orbital_adcs
+    - orbital_comms_primary
+    - heaters_non_critical
+  test_campaign:
+    mass_properties:
+      status: not_started
+      lead_time_weeks: 4
+      track: C
+      gate_dependency: G1
+      cost_band_gbp:
+        low: 2000
+        high: 5000
+      cost_basis: Internal engineering + CG/inertia rig hire
+    deployment_qualification:
+      status: not_started
+      lead_time_weeks: 12
+      track: C
+      gate_dependency: G2
+      cost_band_gbp:
+        low: 10000
+        high: 25000
+      cost_basis: Thermal-vac + vib/shock facility + deployment article
+    aerodynamic_database:
+      status: not_started
+      lead_time_weeks: 20
+      track: D
+      gate_dependency: G2
+      cost_band_gbp:
+        low: 30000
+        high: 80000
+      cost_basis: DSMC + CFD compute + possible wind-tunnel session
+    aerothermal_coupon:
+      status: not_started
+      lead_time_weeks: 16
+      track: C
+      gate_dependency: G3
+      cost_band_gbp:
+        low: 80000
+        high: 200000
+      cost_basis: Arc-jet facility hire + test articles + instrumentation
+      cost_critical: true
+    aerothermal_integrated:
+      status: not_started
+      lead_time_weeks: 24
+      track: C
+      gate_dependency: G4
+      cost_band_gbp:
+        low: 150000
+        high: 350000
+      cost_basis: System-level arc-jet + bondline interface assembly + rework
+      cost_critical: true
+    avionics_survivability:
+      status: not_started
+      lead_time_weeks: 10
+      track: C
+      gate_dependency: G3
+      cost_band_gbp:
+        low: 15000
+        high: 40000
+      cost_basis: Thermal-vac facility + reset/watchdog scenario labour
+    comms_blackout_tolerance:
+      status: not_started
+      lead_time_weeks: 8
+      track: B
+      gate_dependency: G4
+      cost_band_gbp:
+        low: 10000
+        high: 30000
+      cost_basis: Iridium SBD test licence + relay rehearsal labour
+    hil_gnc_monte_carlo:
+      status: not_started
+      lead_time_weeks: 16
+      track: D
+      gate_dependency: G5
+      cost_band_gbp:
+        low: 20000
+        high: 60000
+      cost_basis: Simulation compute + Monte Carlo toolchain + analysis
+  operational_states:
+  - name: IDLE_HOLD
+    criticality: nominal
+    description: Default cruise state; no exchange due
+    entry_condition: Default or fault cleared
+    actions: Maintain 5% CO2 and 37°C; housekeeping telemetry and scheduled imaging only
+    exit_conditions:
+    - condition: Exchange due or operator command
+      next_state: PRECHECK
+    - condition: Fault detected
+      next_state: HOLD_FAULT
+  - name: PRECHECK
+    criticality: nominal
+    description: Pre-exchange validation gate
+    entry_condition: Exchange trigger fires
+    actions: Verify temperature, gas, reservoir, waste, valve health, no invalid-run latch
+    exit_conditions:
+    - condition: All checks pass
+      next_state: PRIME
+    - condition: Any check fails
+      next_state: HOLD_FAULT
+  - name: PRIME
+    criticality: nominal
+    description: Line priming at low-shear settings
+    entry_condition: Preconditions valid
+    actions: Prime line or prepare valve path
+    exit_conditions:
+    - condition: Prime complete
+      next_state: EXCHANGE_IN
+    - condition: Timeout or fault
+      next_state: ABORT_PRESERVE
+  - name: EXCHANGE_IN
+    criticality: nominal
+    description: Fresh media introduction
+    entry_condition: Prime complete
+    actions: Introduce fresh media under low-shear flow limits; log volume and time
+    exit_conditions:
+    - condition: Target volume reached
+      next_state: MIX_SETTLE
+    - condition: Anomaly
+      next_state: ABORT_PRESERVE
+  - name: MIX_SETTLE
+    criticality: nominal
+    description: Post-introduction chemistry equilibration
+    entry_condition: Fresh media delivered
+    actions: Allow bubble and slosh settling; chemistry equalisation window
+    exit_conditions:
+    - condition: Settle timer done
+      next_state: EXCHANGE_OUT
+  - name: EXCHANGE_OUT
+    criticality: nominal
+    description: Spent media removal
+    entry_condition: Mix settle complete
+    actions: Route spent media to waste; verify no starvation or overflow
+    exit_conditions:
+    - condition: Waste target reached
+      next_state: POSTCHECK
+    - condition: Anomaly
+      next_state: ABORT_PRESERVE
+  - name: POSTCHECK
+    criticality: nominal
+    description: Post-exchange validation and summary
+    entry_condition: Exchange complete
+    actions: Verify reservoir, waste, chemistry proxy, thermal recovery; emit exchange summary
+    exit_conditions:
+    - condition: Nominal
+      next_state: IDLE_HOLD
+    - condition: Off-nominal
+      next_state: HOLD_FAULT
+  - name: HOLD_FAULT
+    criticality: fault
+    description: Non-critical fault — frozen, awaiting operator review
+    entry_condition: Non-critical fault or missing precondition
+    actions: Freeze actuation; preserve fluid state; continue thermal/gas maintenance; flag for review
+    exit_conditions:
+    - condition: Cleared by operator
+      next_state: IDLE_HOLD
+    - condition: Escalated
+      next_state: ABORT_PRESERVE
+  - name: ABORT_PRESERVE
+    criticality: critical
+    description: Critical anomaly — actuation frozen, evidence preserved
+    entry_condition: Critical actuation, leak, or integrity anomaly
+    actions: Close valves; sequester media; isolate waste; preserve evidence; enter return-safe if required
+    exit_conditions:
+    - condition: Manual reset or terminal safe mode
+      next_state: RETURN_SAFE
+  - name: RETURN_SAFE
+    criticality: terminal
+    description: Pre-re-entry or terminal preserve — mission end state
+    entry_condition: CMD_RETURN_SAFE or pre-entry command
+    actions: Lock return-safe fluid config; minimise actuation; keep only survival-critical paths active
+    exit_conditions:
+    - condition: Recovery handoff
+      next_state: null
+  priority_packet_ladder:
+  - priority: P0
+    packet_id: SU_SAFE_FOR_BURN
+    criticality: critical
+    when_sent: Final pre-burn window (M1 only)
+    min_contents: SU passive-state complete, return-safe latched, timestamp, fault summary
+  - priority: P1
+    packet_id: PHASE_MARKER_CRITICAL
+    criticality: critical
+    when_sent: Separation / de-orbit / entry / landed markers via host routing
+    min_contents: Mission phase ID, timestamp, monotonic counter, validity flag
+  - priority: P2
+    packet_id: RETURN_STATUS_MIN
+    criticality: mission_essential
+    when_sent: Entry / landing / post-landing link opportunities
+    min_contents: Containment status, safe-state bit, survival-critical temp range, power-good, hazard
+      flags
+  - priority: P3
+    packet_id: RETURN_STATUS_EXT
+    criticality: mission_essential
+    when_sent: Once P0–P2 stable
+    min_contents: Gas/thermal summary, last good HK image ID, dwell-remaining estimate, anomaly bitmap
+  - priority: P4
+    packet_id: EVIDENCE_MANIFEST_MIN
+    criticality: recovery_required
+    when_sent: After landed-state stabilises
+    min_contents: Record counts, last event index, last image index, checksums, missing-block bitmap
+  - priority: P5
+    packet_id: RECOVERY_FIRST_CONTACT
+    criticality: recovery_required
+    when_sent: First actionable recovery dispatch stage
+    min_contents: Capsule/SU state, biology indicators, hazard flags, field-team activation data
+  - priority: P6
+    packet_id: RECOVERY_HANDOVER
+    criticality: recovery_required
+    when_sent: Before field access / extraction
+    min_contents: Wait-to-access status, thermal continuity, opening posture, custody prefill fields
+  - priority: P7
+    packet_id: SCIENCE_QUICKLOOK
+    criticality: best_effort
+    when_sent: Only if bandwidth remains after P0–P6
+    min_contents: Thumbnail, quick classifier output, latest science timestamp
+  - priority: P8
+    packet_id: BULK_DUMP_POINTERS
+    criticality: best_effort
+    when_sent: Lowest priority
+    min_contents: File map, chunk plan, deferred bulk science retrieval metadata
+  payload_architecture:
+    subsystems:
+    - id: fsw_core
+      label: Payload Controller / FSW Core
+      role: controller
+      sub_components:
+      - mode manager
+      - scheduler
+      - command handler
+      - fault manager
+      - evidence logger
+      - packetizer
+    - id: imaging
+      label: Imaging
+      role: sensor
+      sub_components:
+      - camera
+      - optics
+      - illumination
+    - id: fluidics
+      label: Fluidics
+      role: actuator
+      sub_components:
+      - pump
+      - valves
+      - reservoirs
+    - id: gas_management
+      label: Gas Management
+      role: actuator
+      sub_components:
+      - CO2 path
+      - headspace
+      - proxy sensors
+    - id: thermal_control
+      label: Thermal Control
+      role: actuator
+      sub_components:
+      - heater
+      - RTDs/thermistors
+      - survival modes
+    - id: biology
+      label: Biology Cartridge
+      role: payload_target
+      sub_components:
+      - neuro organoids
+      - media / waste / gas
+    - id: evidence_store
+      label: Evidence Store
+      role: storage
+      sub_components:
+      - images
+      - events
+      - HK
+      - re-entry status
+    host_interfaces:
+    - id: host_power
+      label: Host bus power
+      connects_to: fsw_core
+      bidirectional: false
+    - id: host_time
+      label: Host time sync
+      connects_to: fsw_core
+      bidirectional: false
+    - id: host_comms
+      label: Host uplink / downlink
+      connects_to: fsw_core
+      bidirectional: true
+    imaging:
+      sessions_per_day: 4
+      frames_per_session: 10
+      frame_size_kb: 2048
+      compression_ratio: 4
+      hk_frame_fraction: 0.1
+      modes:
+      - housekeeping
+      - science
+      sequence_steps:
+      - step: 1
+        action: Wake imaging window; confirm SCIENCE_READY or HOUSEKEEPING_READY; verify thermal and gas
+          in bounds
+        output: IMG_WINDOW_OPEN event + precondition record
+        type: preparation
+      - step: 2
+        action: Acquire housekeeping frame at reduced dose to classify viability and detect gross faults
+        output: HK_IMAGE + quality metrics + classifier flags
+        type: preparation
+      - step: 3
+        action: If HK result acceptable, settle illumination/exposure/focus and capture science burst
+        output: SCIENCE_IMAGE_N frames + burst metadata
+        type: acquisition
+      - step: 4
+        action: Apply timestamp, calibration, and flat-field pipeline to accepted images
+        output: Timestamped/calibrated output + calibration provenance
+        type: acquisition
+      - step: 5
+        action: Generate compact evidence record linking image IDs, timestamps, mode, health state, actuation
+        output: Evidence-pack ingest stub + manifest row
+        type: evidence
+      - step: 6
+        action: Downlink thumbnail/metadata if scheduled; retain full frames for later dump or handoff
+        output: SCIENCE_META + thumbnail packet + storage index
+        type: downlink
+    subsystem_io_map:
+    - block: Fluidics Manager
+      inputs:
+      - Exchange schedule
+      - Reservoir level
+      - Pump current
+      - Valve state
+      - Leak/fault flags
+      outputs:
+      - Pump PWM command
+      - Valve open/close
+      - Exchange-complete event
+      - Return-safe fluid-state flag
+      requirements_traced:
+      - A2 media architecture
+      - REQ-MS-01
+    - block: Gas Manager
+      inputs:
+      - CO2 setpoint
+      - Gas-exchange mode
+      - Headspace/membrane proxy reading
+      - Chemistry-limit alarms
+      outputs:
+      - Gas valve/regulator command
+      - Gas-mix enable
+      - Gas-stability event
+      - Proxy-valid flag
+      requirements_traced:
+      - A3 gas architecture
+      - CO2 5% ±1%
+    - block: Thermal Controller
+      inputs:
+      - Temperature setpoint (37°C)
+      - Mode command
+      - Sample-zone sensors
+      - Board temperature
+      - Heater current
+      outputs:
+      - Heater enable
+      - Heater duty
+      - Thermal-limit alarm
+      - Dwell survivability status
+      - Post-landing dwell countdown
+      requirements_traced:
+      - A5 thermal envelope
+      - 37°C ±0.5°C
+    - block: Imaging Manager
+      inputs:
+      - Cadence table
+      - Science/housekeeping mode
+      - Time sync
+      - Exposure config
+      - Calibration coefficients
+      outputs:
+      - Image frame
+      - Thumbnail
+      - Image-quality metrics
+      - Timestamped/calibrated metadata
+      requirements_traced:
+      - A4 imaging readout
+      - evidence chain G1/G3
+    - block: Evidence / Packetizer
+      inputs:
+      - All subsystem events
+      - Command acks
+      - Phase markers
+      - State transitions
+      - Selected images
+      outputs:
+      - Evidence records
+      - Host-downlink packets
+      - Recovery status packet
+      - Manifest/checksum
+      requirements_traced:
+      - G1 evidence coherence
+      - G4-G5 custody chain
+    commands:
+    - code: CMD_SET_MODE
+      arguments: SAFE|HOUSEKEEPING|SCIENCE|EXCHANGE|RETURN_SAFE
+      ack_event: ACK_MODE_SET
+      mode_group: top_level
+      m1_specific: false
+      notes: Core mode selector for subsystem gating
+    - code: CMD_TIME_SYNC
+      arguments: UTC / mission elapsed time
+      ack_event: ACK_TIME_SYNC
+      mode_group: top_level
+      m1_specific: false
+      notes: Required for timestamped calibrated imaging
+    - code: CMD_CAPTURE_HK
+      arguments: Exposure preset, channel
+      ack_event: EVT_HK_CAPTURED
+      mode_group: imaging
+      m1_specific: false
+      notes: Housekeeping image path — A4 housekeeping mode
+    - code: CMD_CAPTURE_SCIENCE
+      arguments: Burst count, spacing, exposure preset
+      ack_event: EVT_SCIENCE_CAPTURED
+      mode_group: imaging
+      m1_specific: false
+      notes: Science burst — frozen primary readout/cadence
+    - code: CMD_SET_CADENCE
+      arguments: Table ID / interval / burst profile
+      ack_event: ACK_CADENCE_SET
+      mode_group: imaging
+      m1_specific: false
+      notes: Keeps cadence under change control
+    - code: CMD_MEDIA_EXCHANGE
+      arguments: Recipe ID / volume target / settle timer
+      ack_event: EVT_EXCHANGE_DONE|EVT_EXCHANGE_ABORT
+      mode_group: exchange
+      m1_specific: false
+      notes: Full A2 exchange sequence with logged reservoir/waste
+    - code: CMD_PRIME_LINE
+      arguments: Line ID / duration
+      ack_event: ACK_PRIME_DONE
+      mode_group: exchange
+      m1_specific: false
+      notes: Pre-exchange line conditioning
+    - code: CMD_SET_THERMAL
+      arguments: Setpoint / control band / mode
+      ack_event: ACK_THERMAL_SET
+      mode_group: thermal_gas
+      m1_specific: false
+      notes: A5 frozen sample thermal envelope and survival modes
+    - code: CMD_HEATER_ENABLE
+      arguments: Enable/disable
+      ack_event: ACK_HEATER_STATE
+      mode_group: thermal_gas
+      m1_specific: false
+      notes: Safety-gated; ignored in incompatible modes
+    - code: CMD_SET_GAS_PROFILE
+      arguments: CO2 target / gas mode / control band
+      ack_event: ACK_GAS_SET
+      mode_group: thermal_gas
+      m1_specific: false
+      notes: A3 gas architecture and chemistry stability
+    - code: CMD_EVIDENCE_SNAPSHOT
+      arguments: Reason code
+      ack_event: EVT_EVIDENCE_SNAPSHOT
+      mode_group: evidence_data
+      m1_specific: false
+      notes: Forces compact evidence record for gate/review traceability
+    - code: CMD_HOLD
+      arguments: Reason code
+      ack_event: EVT_HOLD_LATCHED
+      mode_group: hold_abort
+      m1_specific: false
+      notes: Maps to required hold/abort/preserve logic
+    - code: CMD_ABORT_PRESERVE
+      arguments: Reason code
+      ack_event: EVT_ABORT_PRESERVE
+      mode_group: hold_abort
+      m1_specific: false
+      notes: Freezes actuation; prioritises evidence/state preservation
+    - code: CMD_RETURN_SAFE
+      arguments: null
+      ack_event: EVT_RETURN_SAFE_LATCHED
+      mode_group: hold_abort
+      m1_specific: false
+      notes: Return-safe fluid and thermal posture before host re-entry
+    - code: CMD_DUMP_INDEX
+      arguments: Range / class
+      ack_event: ACK_INDEX_DUMP
+      mode_group: evidence_data
+      m1_specific: false
+      notes: Returns manifest of stored images/events for evidence handoff
+    - code: CMD_CLEAR_NONCRIT
+      arguments: Fault ID
+      ack_event: ACK_FAULT_CLEAR
+      mode_group: evidence_data
+      m1_specific: false
+      notes: Clears only explicitly non-latched faults after review
+    - code: CMD_M1_PREBURN_SAFE_CONFIRM
+      arguments: null
+      ack_event: EVT_SU_SAFE_FOR_HOST_BURN
+      mode_group: m1_specific
+      m1_specific: true
+      notes: M1-only handshake — confirms SU safe-state before host burn; no further Lumai EDL authority
+    telemetry_packets:
+    - id: HK_FAST
+      priority_level: L0
+      rate_trigger: 1-2 Hz active ops; slower in hold
+      consumer: Host bus, ops console, evidence logger
+      contents: Mode, phase, sample temp, board temp, heater duty, gas-control state, fault bitmap, current
+        draw
+    - id: HK_SLOW
+      priority_level: L0
+      rate_trigger: Every 30-300 s by mode
+      consumer: Ops console, evidence logger, recovery prebrief
+      contents: Reservoir remaining, waste fill, exchange counter, gas proxy trend, storage remaining,
+        last image ID
+    - id: EVENT_LOG
+      priority_level: L1
+      rate_trigger: Event-driven
+      consumer: Evidence Pack, gate reviews, anomaly reconstruction
+      contents: Command acks, state transitions, threshold crossings, invalid-run flags, hold/abort/preserve
+        entries
+    - id: RETURN_STATUS
+      priority_level: L1
+      rate_trigger: Re-entry/landing/post-landing critical
+      consumer: Host bus relay and recovery handoff
+      contents: Safe-state latched, containment status, viability proxy, last good timestamp, recovery
+        countdown, hazard flags
+    - id: SCIENCE_META
+      priority_level: L2
+      rate_trigger: Per image or burst
+      consumer: Evidence Pack and science reconstruction
+      contents: Image ID, timestamp, mode, channel, exposure, focus preset, quality metrics, checksum
+    - id: SCIENCE_THUMB
+      priority_level: L2
+      rate_trigger: Scheduled or on demand
+      consumer: Early science confidence / quicklook
+      contents: Compressed thumbnail or ROI plus metadata
+    - id: EXCHANGE_SUMMARY
+      priority_level: L2
+      rate_trigger: End of each exchange
+      consumer: Ops, evidence chain
+      contents: Recipe ID, delivered volume, removed volume, duration, anomalies, postcheck status
+    - id: THERMAL_SURVIVAL_SUMMARY
+      priority_level: L2
+      rate_trigger: Periodic and on mode exit
+      consumer: Recovery planning and viability assessment
+      contents: Min/max temps, out-of-band dwell time, survival margin consumed, post-landing dwell remaining
+    - id: CUSTODY_EVENT
+      priority_level: L3
+      rate_trigger: Triggered at recovery and handover
+      consumer: Chain-of-custody and Evidence Pack extension
+      contents: Event type, signer ID, timestamp, seal/container ID, transport boundary marker
+  mission_design_subviews: *id001
+- name: Free_Flyer_Tug
+  architecture: free_flyer_tug
+  id: FFTUG-001
+  trade_level: L1
+  mission_duration_days: 90.0
+  description: Phase 18 stub — Independent free flyer, contractor-executed deorbit (D-Orbit ION)
+  entry_mass_kg: 120.0
+  diameter_m: 0.75
+  height_m: 0.95
+  cd: 1.05
+  dry_mass_initial_kg: 100.0
+  payload_mass_kg: 15.0
+  vehicle:
+    diameter_m: 0.75
+    length_m: 0.95
+    Cd: 1.05
+    payload:
+      mass_kg: 15.0
+      volume_m3: 0.002
+      biology_min_duration_days: 90.0
+      temperature_limits_K:
+      - 274.0
+      - 310.0
+    geometry_layout:
+      reference_datum: aft_heatshield
+      subsystem_centroids:
+        tps_aft: 0.04
+        propulsion: 0.14
+        eps: 0.28
+        adcs: 0.42
+        payload: 0.55
+        recovery: 0.72
+        tps_forward: 0.94
+      propellant_tank_centroid: 0.18
+  avionics_mass_kg: 2.5
+  battery_mass_kg: 3.0
+  solar_mass_kg: 2.5
+  tps_material: PICA_family
+  trajectory_class: LEO_Nominal
+  subsystems:
+    adcs_type: 3axis
+    comms_link_type: sband
+    power_architecture: solar_battery
+    propulsion_type: none
+    ground_network: Svalbard (KSAT)
+  physics_check:
+    biology_minimum_days: 28
+  robustness_sweep:
+    axis: orbit_alt_km
+    values:
+    - 420
+    - 450
+    - 480
+    - 510
+    - 540
+    threshold:
+      metric: on_orbit_power_margin_fraction
+      operator: gte
+      value: 0.1
+    secondary_threshold:
+      metric: biology_duration_days_achieved
+      operator: gte
+      value: 28.0
+  arch_evidence:
+    tug_service_commitment:
+      claim: D-Orbit ION deorbit service is commercially available. No Lumai-specific contract or service
+        slot has been committed. Lead time from booking to deorbit execution is unconfirmed.
+      evidence_source: D-Orbit ION product sheet — public. No commercial engagement yet.
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: D-Orbit
+      engagement_status: REQUIRED
+    tug_rendezvous_altitude:
+      claim: D-Orbit ION operational altitude range for deorbit service is 400–550 km based on published
+        performance. Capsule must be within this window when service is dispatched.
+      evidence_source: D-Orbit ION payload user guide — public datasheet
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: D-Orbit
+      engagement_status: REQUIRED
+    sample_return:
+      claim: Recovery at Utah Test and Training Range. Chain of custody from capsule recovery to Lumai
+        sample handoff is unspecified.
+      evidence_source: Architecture definition; UTTR range access — not yet contracted
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: UTTR / DoD
+      engagement_status: REQUIRED
+    operator_licence:
+      claim: Free Flyer Tug is an independent spacecraft. Lumai requires UK operator licence. Lead time
+        ~12 months from application.
+      evidence_source: UK Space Industry (Licensing and Safety) Regulations 2021 — Article 5
+      evidence_quality: CONFIRMED
+      engagement_required: true
+      owner: CAA
+      engagement_status: REQUIRED
+    ofcom_filing:
+      claim: Independent S-band communications link requires OFCOM frequency assignment. Lead time 3–6
+        months.
+      evidence_source: OFCOM Space Operations licence framework — public
+      evidence_quality: CONFIRMED
+      engagement_required: true
+      owner: OFCOM
+      engagement_status: REQUIRED
+    caa_reentry_approval:
+      claim: Controlled re-entry to UTTR requires CAA re-entry approval under Article 19 of the 2021 Regulations.
+        Lead time ~12 months.
+      evidence_source: UK Space Industry (Licensing and Safety) Regulations 2021 — Article 19
+      evidence_quality: CONFIRMED
+      engagement_required: true
+      owner: CAA
+      engagement_status: REQUIRED
+    regulatory_critical_path:
+      claim: Regulatory critical path is max(operator_licence_lead, caa_reentry_approval_lead) = 12 months.
+        This is the longest regulatory path of all five architectures except Free_Flyer_Inhouse.
+      evidence_source: Derived from above regulatory records
+      evidence_quality: CONFIRMED
+      engagement_required: false
+      owner: Lumai
+    expected_casualties:
+      claim: 'Recovery architecture (Pd=1.0 by mission design). Vehicle returns intact via TPS + parachute
+        recovery; targeting commitment is D-Orbit-led (independent spacecraft, ION-class tug). FAA formula
+        Ec = Pd × Pp × Ac × ρ_pop collapses under Pd=1.0 because design intent constrains Pp→0. ec_bound
+        = 0.0 is a DESIGN UPPER BOUND under recovery-completeness, NOT a measured zero (P40B 2026-06-15).
+        Substance of regulatory argument is the design-assurance evidence chain: TPS qualification campaign
+        (Lumai-led), parachute reliability spec, ops procedures, contingency analysis. Independent Ac
+        × ρ_pop evaluation not performed at Phase A. ρ_pop bounding: OPEN — pending D-Orbit confirms targeting
+        spec (recovery zone TBD; could be open-ocean Pacific recovery or UTTR depending on D-Orbit ION
+        targeting envelope). Catalogue-OPEN pattern: ρ_pop value is null until D-Orbit closure.'
+      evidence_source: NASA-STD-8719.14A §4.7.2 Ec methodology + FAA 14 CFR 450 Pd=1.0 recovery-completeness
+        framing; Lumai TPS qualification campaign (PRELIMINARY); D-Orbit ION reliability spec (TBD pending
+        engagement); D-Orbit targeting envelope (OPEN pending engagement); Lumai ops procedures (PRELIMINARY).
+        Aggregate Ec evidence summary at data/catalogue/regulatory/ec_evidence_summary.yaml (rendered
+        to CAA/ec_evidence_table.md).
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: Lumai / UTTR range safety / D-Orbit
+      engagement_status: REQUIRED
+      rho_pop_status: OPEN
+      rho_pop_pending: D-Orbit confirms targeting spec
+    ops_fte:
+      claim: Lumai holds commanding authority for on-orbit phase; D-Orbit ION executes deorbit burn. Estimated
+        2.0 FTE ops team during mission.
+      evidence_source: Lumai programme estimate
+      evidence_quality: PRELIMINARY
+      engagement_required: false
+      owner: Lumai
+    programme_cost:
+      claim: Medium cost — no propulsion NRE, but tug service fee and UTTR range fees are non-trivial.
+        Estimated £700k–£1.1M total programme cost including range fees.
+      evidence_source: Lumai WBS estimate — tug service cost unconfirmed from D-Orbit
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: D-Orbit / UTTR
+      engagement_status: REQUIRED
+    range_safety_qual:
+      claim: UTTR range safety qualification validates expected_casualties computation and recovery zone
+        prediction. Required before range use agreement is signed.
+      evidence_source: UTTR range safety office — no formal engagement yet
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: UTTR range safety
+      engagement_status: REQUIRED
+      qualification_type: range_safety
+      validates_driver: expected_casualties
+      lead_time_weeks: 12
+      cost_estimate_gbp: 30000.0
+      cost_confidence: ASSUMED
+  mission_design_subviews: *id001
+- name: Free_Flyer_Bus
+  architecture: free_flyer_bus
+  id: FFBUS-001
+  trade_level: L1
+  mission_duration_days: 90.0
+  description: Phase 18 stub — Free flyer on procured commercial bus (e.g. EnduroSat / Open Cosmos)
+  entry_mass_kg: 120.0
+  diameter_m: 0.75
+  height_m: 0.95
+  cd: 1.05
+  dry_mass_initial_kg: 100.0
+  payload_mass_kg: 15.0
+  vehicle:
+    diameter_m: 0.75
+    length_m: 0.95
+    Cd: 1.05
+    payload:
+      mass_kg: 15.0
+      volume_m3: 0.002
+      biology_min_duration_days: 90.0
+      temperature_limits_K:
+      - 274.0
+      - 310.0
+    geometry_layout:
+      reference_datum: aft_heatshield
+      subsystem_centroids:
+        tps_aft: 0.04
+        propulsion: 0.14
+        eps: 0.28
+        adcs: 0.42
+        payload: 0.55
+        recovery: 0.72
+        tps_forward: 0.94
+      propellant_tank_centroid: 0.18
+  avionics_mass_kg: 2.5
+  battery_mass_kg: 3.0
+  solar_mass_kg: 2.5
+  tps_material: PICA_family
+  trajectory_class: LEO_Nominal
+  subsystems:
+    adcs_type: 3axis
+    comms_link_type: sband
+    power_architecture: solar_battery
+    propulsion_type: cold_gas
+    ground_network: Svalbard (KSAT)
+  physics_check:
+    biology_minimum_days: 28
+  robustness_sweep:
+    axis: bus_power_allocation_w
+    values:
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    threshold:
+      metric: on_orbit_power_margin_fraction
+      operator: gte
+      value: 0.1
+  arch_evidence:
+    bus_platform_compatibility:
+      claim: No bus provider has confirmed Lumai capsule compatibility. EnduroSat 16U, GomSpace GOMX-5,
+        and Open Cosmos Orb-4 are candidate platforms. Mass (120 kg) and form factor compatibility require
+        vendor confirmation.
+      evidence_source: Published bus specs — public datasheets. No technical interface control document
+        executed.
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: EnduroSat / GomSpace / Open Cosmos
+      engagement_status: REQUIRED
+    deorbit_executor:
+      claim: Bus provider executes deorbit burn using platform propulsion. Lumai has no independent deorbit
+        capability. Deorbit must be contractually guaranteed in mission services agreement.
+      evidence_source: Architecture definition — missions/architectures/free_flyer_bus.py
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: Bus provider
+      engagement_status: REQUIRED
+    sample_return:
+      claim: Recovery at UTTR — same as Free_Flyer_Tug. Chain of custody unspecified.
+      evidence_source: Architecture definition; UTTR range access — not yet contracted
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: UTTR / DoD
+      engagement_status: REQUIRED
+    operator_licence:
+      claim: If bus provider holds the operator licence and Lumai is payload customer, no independent
+        Lumai filing required. If Lumai holds commanding authority, independent licence required. Operator-of-record
+        depends on mission services agreement structure.
+      evidence_source: UK Space Industry Act 2018 — interpretation pending legal review
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: CAA / bus provider / Lumai legal
+      engagement_status: REQUIRED
+    ofcom_filing:
+      claim: Bus platform's S-band link may be covered under provider's existing licence. Lumai payload
+        link requires confirmation.
+      evidence_source: Bus provider's regulatory status — not confirmed
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Bus provider / OFCOM
+      engagement_status: REQUIRED
+    caa_reentry_approval:
+      claim: Controlled re-entry to UTTR requires CAA re-entry approval — same requirement as Free_Flyer_Tug.
+        12-month lead time.
+      evidence_source: UK Space Industry (Licensing and Safety) Regulations 2021 — Article 19
+      evidence_quality: CONFIRMED
+      engagement_required: true
+      owner: CAA
+      engagement_status: REQUIRED
+    regulatory_critical_path:
+      claim: 'Regulatory critical path depends on operator-of-record decision. If Lumai = operator: 12
+        months (same as Tug). If bus provider = operator: ~4–6 months for payload integration review only.'
+      evidence_source: Derived from above regulatory records
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Lumai / CAA
+      engagement_status: REQUIRED
+    expected_casualties:
+      claim: 'Recovery architecture (Pd=1.0 by mission design). Vehicle returns intact via TPS + parachute
+        recovery to UTTR West Range; no destructive entry. FAA formula Ec = Pd × Pp × Ac × ρ_pop collapses
+        under Pd=1.0 because design intent constrains Pp→0. ec_bound = 0.0 is a DESIGN UPPER BOUND under
+        recovery-completeness, NOT a measured zero (P40B 2026-06-15). Substance of regulatory argument
+        is the design-assurance evidence chain: TPS qualification campaign, parachute reliability spec,
+        ops procedures, contingency analysis. Independent Ac × ρ_pop evaluation not performed at Phase
+        A. ρ_pop bounding: UTTR West Range (recovery zone overflight; ρ_pop ≈ 0 in target landing ellipse).'
+      evidence_source: NASA-STD-8719.14A §4.7.2 Ec methodology + FAA 14 CFR 450 Pd=1.0 recovery-completeness
+        framing; TPS qualification campaign (TBD — bus provider scope); parachute reliability spec (TBD
+        — bus provider scope); ops procedures (TBD — bus provider scope). Aggregate Ec evidence summary
+        at data/catalogue/regulatory/ec_evidence_summary.yaml (rendered to CAA/ec_evidence_table.md).
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: Lumai / UTTR range safety / Bus provider
+      engagement_status: REQUIRED
+    ops_fte:
+      claim: Commanding authority may rest with bus provider. If so, Lumai ops role is payload monitoring
+        (~0.5 FTE). If Lumai holds commanding authority, ~2.0 FTE. Depends on mission services agreement.
+      evidence_source: Lumai programme estimate — TBD pending bus provider engagement
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Bus provider
+      engagement_status: REQUIRED
+    programme_cost:
+      claim: Bus procurement replaces ADCS/EPS NRE. Cost depends heavily on bus provider selection. Estimated
+        £900k–£1.4M total including bus procurement and UTTR range fees.
+      evidence_source: Lumai WBS estimate — bus cost from public datasheets, unconfirmed
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Bus provider
+      engagement_status: REQUIRED
+    deorbit_executor_qual:
+      claim: Deorbit executor (bus provider) qualification validates deorbit_executor manoeuvre capability
+        and burn accuracy. Required for re-entry licensing. Lead time depends on bus provider's qualification
+        schedule.
+      evidence_source: Bus provider qualification programme — bus provider TBD
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: Bus provider
+      engagement_status: REQUIRED
+      qualification_type: structural
+      validates_driver: deorbit_executor
+      lead_time_weeks: 24
+      cost_estimate_gbp: null
+      cost_confidence: ASSUMED
+  mission_design_subviews: *id001
+- name: Free_Flyer_Inhouse
+  architecture: free_flyer_inhouse
+  id: FFINH-001
+  trade_level: L2
+  mission_duration_days: 183.0
+  description: Phase 18 stub — Lumai-built bus, lumai-operated; full commanding authority
+  entry_mass_kg: 200.0
+  diameter_m: 0.75
+  height_m: 0.95
+  cd: 1.05
+  dry_mass_initial_kg: 160.0
+  payload_mass_kg: 40.0
+  vehicle:
+    diameter_m: 0.75
+    length_m: 0.95
+    Cd: 1.05
+    payload:
+      mass_kg: 40.0
+      volume_m3: 0.002
+      biology_min_duration_days: 90.0
+      temperature_limits_K:
+      - 274.0
+      - 310.0
+    geometry_layout:
+      reference_datum: aft_heatshield
+      subsystem_centroids:
+        tps_aft: 0.04
+        propulsion: 0.14
+        eps: 0.28
+        adcs: 0.42
+        payload: 0.55
+        recovery: 0.72
+        tps_forward: 0.94
+      propellant_tank_centroid: 0.18
+  avionics_mass_kg: 2.5
+  battery_mass_kg: 3.0
+  solar_mass_kg: 2.5
+  tps_material: PICA_family
+  trajectory_class: LEO_Nominal
+  subsystems:
+    adcs_type: 3axis
+    comms_link_type: sband
+    power_architecture: solar_battery
+    propulsion_type: cold_gas
+    ground_network: Svalbard (KSAT)
+  physics_check:
+    biology_minimum_days: 28
+  l2_trades:
+    orbit_alt_km:
+    - 400
+    - 450
+    - 500
+    - 550
+    struct_mass_frac:
+    - 0.15
+    - 0.18
+    - 0.21
+    diameter_m:
+    - 0.65
+    - 0.75
+    - 0.85
+  arch_evidence:
+    lumai_control_depth:
+      claim: Lumai designs, builds, and operates the bus. Full commanding authority. All critical-path
+        elements are under Lumai direct control.
+      evidence_source: Architecture definition — missions/architectures/free_flyer_inhouse.py
+      evidence_quality: CONFIRMED
+      engagement_required: false
+      owner: Lumai
+    sample_return:
+      claim: Lumai executes deorbit burn and recovers capsule at UTTR. Full sample return capability.
+      evidence_source: Architecture definition
+      evidence_quality: CONFIRMED
+      engagement_required: false
+      owner: Lumai
+    biology_minimum:
+      claim: Biology minimum (≥28 days) is achievable by design at 450+ km orbit. Physics sweep determines
+        the design space boundary.
+      evidence_source: Physics l2_trades sweep output — this concept
+      evidence_quality: PRELIMINARY
+      engagement_required: false
+      owner: Lumai
+    operator_licence:
+      claim: Lumai is operator of record. UK operator licence required. Lead time ~12 months from application.
+      evidence_source: UK Space Industry (Licensing and Safety) Regulations 2021 — Article 5
+      evidence_quality: CONFIRMED
+      engagement_required: true
+      owner: CAA
+      engagement_status: REQUIRED
+    ofcom_filing:
+      claim: Independent S-band link. OFCOM frequency assignment required. Lead time 3–6 months.
+      evidence_source: OFCOM Space Operations licence framework
+      evidence_quality: CONFIRMED
+      engagement_required: true
+      owner: OFCOM
+      engagement_status: REQUIRED
+    caa_reentry_approval:
+      claim: Controlled re-entry to UTTR. CAA Article 19 approval required. Lead time ~12 months.
+      evidence_source: UK Space Industry (Licensing and Safety) Regulations 2021 — Article 19
+      evidence_quality: CONFIRMED
+      engagement_required: true
+      owner: CAA
+      engagement_status: REQUIRED
+    regulatory_critical_path:
+      claim: 'Regulatory critical path: 12 months. Longest of all architectures because Lumai is operator
+        of record for all three filings.'
+      evidence_source: Derived from above regulatory records
+      evidence_quality: CONFIRMED
+      engagement_required: false
+      owner: Lumai
+    expected_casualties:
+      claim: 'Recovery architecture (Pd=1.0 by mission design). Vehicle returns intact via TPS + parachute
+        recovery to UTTR West Range; no destructive entry. FAA formula Ec = Pd × Pp × Ac × ρ_pop collapses
+        under Pd=1.0 because design intent constrains Pp→0. ec_bound = 0.0 is a DESIGN UPPER BOUND under
+        recovery-completeness, NOT a measured zero (P40B 2026-06-15). Substance of regulatory argument
+        is the design-assurance evidence chain: TPS qualification campaign (Lumai in-house — full scope),
+        parachute reliability spec (Lumai in-house), ops procedures (Lumai range-safety officer), contingency
+        analysis. Independent Ac × ρ_pop evaluation not performed at Phase A. ρ_pop bounding: UTTR West
+        Range (recovery zone overflight; ρ_pop ≈ 0 in target landing ellipse). In-house architecture carries
+        the LOWEST programme-risk for design-assurance evidence (full ownership of all evidence sources).'
+      evidence_source: NASA-STD-8719.14A §4.7.2 Ec methodology + FAA 14 CFR 450 Pd=1.0 recovery-completeness
+        framing; Lumai TPS qualification campaign (PRELIMINARY — in development at TRL 4); Lumai parachute
+        reliability spec (PRELIMINARY — vendor TBD); Lumai ops procedures (PRELIMINARY — range-safety
+        officer scope). Aggregate Ec evidence summary at data/catalogue/regulatory/ec_evidence_summary.yaml
+        (rendered to CAA/ec_evidence_table.md).
+      evidence_quality: PRELIMINARY
+      engagement_required: true
+      owner: Lumai / UTTR range safety
+      engagement_status: REQUIRED
+    trl_gap:
+      claim: In-house bus represents the highest TRL gap of all architectures. Structural, EPS, and ADCS
+        subsystems require development from TRL 3–4 to TRL 6. Critical path is ADCS and EPS qualification.
+      evidence_source: Lumai subsystem TRL assessment — preliminary
+      evidence_quality: PRELIMINARY
+      engagement_required: false
+      owner: Lumai
+    ops_fte:
+      claim: Full commanding authority — Lumai operates spacecraft end-to-end. Estimated 3.0–3.5 FTE ops
+        team during mission including range safety officer.
+      evidence_source: Lumai programme estimate
+      evidence_quality: PRELIMINARY
+      engagement_required: false
+      owner: Lumai
+    programme_cost:
+      claim: Highest programme cost of all architectures due to NRE for full bus development. Estimated
+        £1.4M–£2.0M total. Physics l2_trades sweep produces the cost surface.
+      evidence_source: Lumai WBS estimate — knowledge/cost.py parametric model
+      evidence_quality: PRELIMINARY
+      engagement_required: false
+      owner: Lumai
+    tps_arc_jet_qual:
+      claim: TPS arc jet qualification for inhouse capsule entry conditions. Same campaign type as Stage
+        Ride but controlled re-entry trajectory allows tighter heat flux specification.
+      evidence_source: NASA Ames arc jet / RAL Space — no booking placed
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: NASA Ames / RAL Space
+      engagement_status: REQUIRED
+      qualification_type: arc_jet
+      validates_driver: tps_mass_fraction
+      lead_time_weeks: 48
+      cost_estimate_gbp: 180000.0
+      cost_confidence: ASSUMED
+    biology_payload_tvac:
+      claim: Biology payload TVAC qualification validates biology_minimum survivability through thermal-vacuum
+        cycling. Required for ECSS-Q-ST-70-04 payload qualification at SRR.
+      evidence_source: RAL Space TVAC facilities / ESTEC TVAC — no booking placed
+      evidence_quality: ASSUMED
+      engagement_required: true
+      owner: RAL Space / ESTEC
+      engagement_status: REQUIRED
+      qualification_type: tvac
+      validates_driver: biology_minimum
+      lead_time_weeks: 16
+      cost_estimate_gbp: 45000.0
+      cost_confidence: ASSUMED
+  mission_design_subviews: *id001
+shared:
+  orbit_alt_km:
+    value: 550
+    sweep:
+    - 350
+    - 400
+    - 450
+    - 550
+    - 700
+  inclination_deg: 97.5
+  eip_fpa_deg: -1.8
+  struct_mass_frac:
+    value: 0.18
+    sweep:
+    - 0.15
+    - 0.17
+    - 0.19
+    - 0.21
+  diameter_sweep_factor:
+    value: 1.0
+    sweep:
+    - 0.85
+    - 0.92
+    - 1.0
+    - 1.08
+    - 1.15
+  entry_vel_offset_kms:
+    value: 0.0
+    sweep:
+    - -0.5
+    - 0.0
+    - 0.5
+    - 1.0
+    - 1.5
+  average_power_W: 15.0
+  atmosphere:
+    rho0_kg_m3: 1.226
+    hd_km: 7.256
+    T_env_K: 300.0
+ctqs:
+- id: CTQ-01
+  name: Peak deceleration
+  value: TBD
+  expiry: MCR
+  unit: g
+- id: CTQ-02
+  name: Average power demand
+  value: 15.0
+  unit: W
+- id: CTQ-03
+  name: Terminal velocity
+  value: 8.0
+  unit: m/s
+risks:
+- id: RISK-001
+  title: TPS material qualification schedule
+  condition: TPS material heritage data is insufficient for qualification at CoDR
+  consequence: TPS mass margin will be insufficient, requiring redesign post-SRR
+  probability: 3
+  impact: 4
+  owner: thermal_engineer
+  mitigation_status: open
+  trl: 4
+- id: RISK-002
+  title: Ejection covariance data availability
+  condition: Interface data (OQ-001) is not resolved before MCR
+  consequence: Landing ellipse cannot be computed, blocking mission claim assessment
+  probability: 4
+  impact: 3
+  owner: mission_architect
+  mitigation_status: open
+  trl: null
+trade_study:
+  allow_inconsistent_ahp: false
+  selection_rule: Maximise MAUT score subject to feasibility constraints
+  moes:
+  - name: mass_efficiency
+    weight: 0.35
+  - name: thermal_margin
+    weight: 0.35
+  - name: cost_efficiency
+    weight: 0.3
+methods:
+  trajectory:
+    entry_integrator: numeric_3dof
+  thermal:
+    heating_relation: sutton_graves
+    tps_sizing_method: hybrid_hbi_recession
+  mass:
+    structural_method: structural_fraction
+    recovery_method: recovery_parachute
+    closure_method: closed_loop
+constraints:
+  payload_decel_limit_g: 12
+  peak_heat_flux_limit_W_m2: 4000000
+  heat_load_limit_J: 150000000
+  shear_proxy_limit_Pa: 25000
+  tps_backface_limit_T_K: 450
+  tps_recession_margin: 1.2
+  terminal_velocity_m_s: 8.0
+  mass_closure_tolerance_frac: 0.02
+  max_mission_duration_days: 183
+solution_space:
+  max_design_points: 2000
+assumptions:
+- id: ASS-001
+  text: Solar array mass modelled as 0.0 kg stub in Phase 1; refined in Phase 2 when power.py is built
+  owner: systems_engineer
+  expiry: CoDR
+unknowns:
+- id: OQ-001
+  text: Ariane/SpaceX ejection covariance — angular rate and position uncertainty at separation
+  owner: mission_architect
+  expiry: CoDR
+- id: OQ-002
+  text: Mass budget ceiling from launch vehicle constraint
+  owner: mission_architect
+  expiry: MCR
+mission_phases:
+- id: integration
+  label: Integration
+  phase_type: ground
+  duration_days: 14
+  altitude_start_km: 0
+  altitude_end_km: 0
+  owner: payload_systems
+  host_role: Mechanical ICD exchange and test planning
+  payload_role: Payload integration and verification
+  entry_condition: Engineering model available
+  exit_condition: Payload/host interface baseline agreed
+  interface_focus:
+  - mechanical
+  - data
+- id: payload_hold
+  label: Hold / Stowage
+  phase_type: ground
+  duration_days: 3
+  altitude_start_km: 0
+  altitude_end_km: 0
+  owner: operations
+  host_role: Storage environment and handling authority
+  payload_role: Survival monitoring and housekeeping
+  entry_condition: Integration complete
+  exit_condition: Launch campaign start
+  interface_focus:
+  - thermal
+  - power
+- id: launch_campaign
+  label: Launch Campaign
+  phase_type: launch
+  duration_days: 7
+  altitude_start_km: 0
+  altitude_end_km: 0
+  owner: launch_provider
+  host_role: Vehicle and host readiness authority
+  payload_role: Final arming and return-safe checks
+  entry_condition: Manifest confirmed
+  exit_condition: Launch commit
+  interface_focus:
+  - operations
+  - timing
+- id: launch
+  label: Launch
+  phase_type: launch
+  duration_hrs: 0.5
+  altitude_start_km: 0
+  altitude_end_km: 400
+  owner: launch_provider
+  host_role: Ascent and loads environment authority
+  payload_role: Protected transit state
+  entry_condition: Launch commit
+  exit_condition: Injection complete
+  interface_focus:
+  - mechanical
+  - operations
+- id: separation
+  label: Separation
+  phase_type: launch
+  duration_min: 10
+  altitude_start_km: 400
+  altitude_end_km: 400
+  owner: host_platform
+  host_role: Separation and tip-off authority
+  payload_role: Safe-state preservation
+  entry_condition: Injection complete
+  exit_condition: Stable host orbit achieved
+  interface_focus:
+  - mechanical
+  - timing
+- id: host_commissioning
+  label: Host Commissioning
+  phase_type: commissioning
+  duration_days: 2
+  altitude_start_km: 400
+  altitude_end_km: 400
+  owner: host_platform
+  host_role: Bus, ADCS, and power checkout authority
+  payload_role: Await host services handoff
+  entry_condition: Separation complete
+  exit_condition: Host services declared ready
+  interface_focus:
+  - power
+  - data
+- id: payload_commissioning
+  label: Payload Commissioning
+  phase_type: commissioning
+  duration_days: 3
+  altitude_start_km: 400
+  altitude_end_km: 400
+  owner: payload_ops
+  host_role: Provide power, thermal, and telemetry path
+  payload_role: Precheck and prime biology stack
+  entry_condition: Host services ready
+  exit_condition: Payload commissioning complete
+  linked_operational_states:
+  - IDLE_HOLD
+  - PRECHECK
+  - PRIME
+  interface_focus:
+  - thermal
+  - power
+- id: orbit
+  label: Orbit
+  phase_type: operations
+  duration_days: 60
+  altitude_start_km: 400
+  altitude_end_km: 400
+  owner: payload_ops
+  host_role: Provide thermal, power, and comms windows
+  payload_role: Biology operations and data collection
+  entry_condition: Payload commissioning complete
+  exit_condition: De-orbit preparation start
+  linked_operational_states:
+  - IDLE_HOLD
+  - PRECHECK
+  - PRIME
+  - EXCHANGE_IN
+  - MIX_SETTLE
+  - EXCHANGE_OUT
+  - POSTCHECK
+  - HOLD_FAULT
+  - ABORT_PRESERVE
+  interface_focus:
+  - thermal
+  - power
+  - link
+  - data
+- id: downlink_maintenance
+  label: Downlink / Maintenance
+  phase_type: operations
+  concurrent_with: orbit
+  duration_days: 5
+  altitude_start_km: 400
+  altitude_end_km: 400
+  owner: operations
+  host_role: Downlink scheduling and contact authority
+  payload_role: Routine telemetry and maintenance actions
+  entry_condition: Orbit operations active
+  exit_condition: De-orbit preparation start
+  linked_operational_states:
+  - IDLE_HOLD
+  - POSTCHECK
+  interface_focus:
+  - link
+  - data
+- id: deorbit_preparation
+  label: De-orbit Preparation
+  phase_type: return
+  duration_hrs: 12
+  altitude_start_km: 400
+  altitude_end_km: 400
+  owner: mission_ops
+  host_role: De-orbit authority confirmation
+  payload_role: Return-safe configuration
+  entry_condition: Return window approved
+  exit_condition: Burn authorization issued
+  linked_operational_states:
+  - IDLE_HOLD
+  - RETURN_SAFE
+  interface_focus:
+  - timing
+  - deorbit
+- id: deorbit
+  label: De-orbit
+  phase_type: return
+  duration_min: 15
+  altitude_start_km: 400
+  altitude_end_km: 120
+  owner: host_platform
+  host_role: Burn execution authority
+  payload_role: Maintain return-safe state
+  entry_condition: Burn authorization issued
+  exit_condition: Entry interface reached
+  linked_operational_states:
+  - RETURN_SAFE
+  - HOLD_FAULT
+  interface_focus:
+  - deorbit
+  - timing
+- id: entry
+  label: Entry
+  phase_type: return
+  duration_min: 12
+  altitude_start_km: 120
+  altitude_end_km: 6
+  owner: host_platform
+  host_role: Passive entry authority
+  payload_role: Survival-critical continuity
+  entry_condition: De-orbit burn complete
+  exit_condition: Descent phase start
+  linked_operational_states:
+  - RETURN_SAFE
+  interface_focus:
+  - thermal
+  - safety
+- id: descent
+  label: Descent
+  phase_type: return
+  duration_min: 8
+  altitude_start_km: 6
+  altitude_end_km: 0
+  owner: recovery
+  host_role: Descent and beacon authority
+  payload_role: Preserve state for recovery
+  entry_condition: Entry complete
+  exit_condition: Impact and recovery acquisition
+  linked_operational_states:
+  - RETURN_SAFE
+  interface_focus:
+  - safety
+  - recovery
+- id: recovery
+  label: Recovery
+  phase_type: recovery
+  duration_days: 1
+  altitude_start_km: 0
+  altitude_end_km: 0
+  owner: recovery
+  host_role: Recovery handoff authority
+  payload_role: Post-impact preservation
+  entry_condition: Impact detected
+  exit_condition: Recovery team handoff complete
+  linked_operational_states:
+  - RETURN_SAFE
+  interface_focus:
+  - recovery
+  - operations
+- id: sample_data_handover
+  label: Sample / Data Handover
+  phase_type: recovery
+  duration_days: 3
+  altitude_start_km: 0
+  altitude_end_km: 0
+  owner: programme
+  host_role: Final operations and evidence handoff
+  payload_role: Evidence and sample chain-of-custody
+  entry_condition: Recovery handoff complete
+  exit_condition: Programme handover complete
+  linked_operational_states:
+  - RETURN_SAFE
+  interface_focus:
+  - operations
+  - data
+recovery_zone:
+  id: azores_maritime_recovery_zone
+  label: Azores Maritime Recovery Zone
+  centre_lat_deg: 36.35
+  centre_lon_deg: -24.65
+  max_radius_km: 30.0
+  boundary:
+  - {lat_deg: 36.10, lon_deg: -24.95}
+  - {lat_deg: 36.10, lon_deg: -24.35}
+  - {lat_deg: 36.60, lon_deg: -24.35}
+  - {lat_deg: 36.60, lon_deg: -24.95}
+  coastal_keepout_km: 25.0
+  containment_probability_threshold: 0.95
+  confidence_sigma: 2.0
+  maturity: provisional_screening
+  authority: Portuguese maritime and Santa Maria FIR coordination required
+  source_refs:
+  - https://oema.mar.azores.gov.pt/geoportal/sobre-o-geoportal/
+  - https://ais.nav.pt/ais-services/
+  - https://www.emsa.europa.eu/related-operational-projects/traffic-density-maps.html
+uncertainty_model_overrides:
+  Stage_Ride:
+    eip_fpa_sigma_deg: 0.4
+    mass_sigma_pct: 2.0
+  Free_Flyer:
+    eip_fpa_sigma_deg: 0.25
+    mass_sigma_pct: 4.0
+cubesat_platforms:
+- vendor: AAC Clyde Space
+  model: EPIC 6U + PM200
+  form_factor: 6U
+  dry_mass_kg: 8.5
+  prop_system: green_biprop
+  isp_s: 285.0
+  max_prop_kg: 0.22
+  thrust_N: 0.5
+  avg_power_W: 15.0
+  max_payload_mass_kg: 2.5
+  adcs_pointing_deg: 0.5
+  trl: 8
+  available_payload_volume_U: 3.0
+  structural_modification_rating: 3
+  orbit_alt_km: 550
+  adcs_spiral_power_W: 0.0
+  integration_cost_gbp:
+    icd_engineering: 15000
+    acceptance_testing: 8000
+    integration_management: 10000
+    note: Biprop system — acceptance scope is straightforward
+  integration_schedule_weeks: 8.0
+  source: AAC Clyde Space PM200 propulsion module datasheet (space-for-space.com); EPIC 6U platform spec
+  onorbit_comms:
+    bus_link_type: UHF
+    bus_downlink_rate_kbps: 9.6
+    allocated_downlink_kbps: 9.6
+    freq_MHz: 437.1
+    tx_power_W: 1.0
+    tx_gain_dBi: 2.0
+    gs_gt_dB_K: -10.0
+    gs_uplink_eirp_dBW: 19.0
+    sat_rx_gt_dB_K: -20.0
+    evidence_quality: ASSUMED
+- vendor: EnduroSat
+  model: 8U Platform + IFM Nano
+  form_factor: 8U
+  dry_mass_kg: 9.3
+  prop_system: feep_electric
+  isp_s: 3000.0
+  max_prop_kg: 0.22
+  thrust_N: 0.00035
+  avg_power_W: 40.0
+  max_payload_mass_kg: 3.0
+  adcs_pointing_deg: 0.5
+  trl: 8
+  available_payload_volume_U: 4.0
+  structural_modification_rating: 4
+  orbit_alt_km: 550
+  adcs_spiral_power_W: 40.0
+  integration_cost_gbp:
+    icd_engineering: 25000
+    acceptance_testing: 30000
+    integration_management: 15000
+    note: FEEP spiral phase requires extended operations coordination — higher overhead than biprop
+  integration_schedule_weeks: 14.0
+  source: EnduroSat 8U Platform datasheet (endurosat.com); ENPULSION IFM Nano Thruster spec (enpulsion.com)
+  onorbit_comms:
+    bus_link_type: UHF
+    bus_downlink_rate_kbps: 9.6
+    allocated_downlink_kbps: 9.6
+    freq_MHz: 437.1
+    tx_power_W: 1.0
+    tx_gain_dBi: 2.0
+    gs_gt_dB_K: -10.0
+    gs_uplink_eirp_dBW: 19.0
+    sat_rx_gt_dB_K: -20.0
+    evidence_quality: ASSUMED
+- vendor: SSTL
+  model: SSTL-Cube 8U
+  form_factor: 8U
+  dry_mass_kg: 12.0
+  prop_system: resistojet
+  isp_s: 80.0
+  max_prop_kg: 0.5
+  thrust_N: 0.05
+  avg_power_W: 25.0
+  max_payload_mass_kg: 3.5
+  adcs_pointing_deg: 0.5
+  trl: 7
+  available_payload_volume_U: 4.5
+  structural_modification_rating: 3
+  orbit_alt_km: 550
+  adcs_spiral_power_W: 5.0
+  integration_cost_gbp:
+    icd_engineering: 20000
+    acceptance_testing: 15000
+    integration_management: 12000
+    note: ESTIMATED — engagement required for accurate scoping; SSTL custom prime path may differ significantly
+  integration_schedule_weeks: 12.0
+  source: SSTL satellite platforms portfolio (sstl.co.uk); propulsion data ESTIMATED — engagement required
+    for confirmation
+  onorbit_comms:
+    bus_link_type: S-band
+    bus_downlink_rate_kbps: 1000.0
+    allocated_downlink_kbps: 100.0
+    freq_MHz: 2200.0
+    tx_power_W: 1.0
+    tx_gain_dBi: 5.0
+    gs_gt_dB_K: 10.0
+    gs_uplink_eirp_dBW: 25.0
+    sat_rx_gt_dB_K: -15.0
+    evidence_quality: ASSUMED
+spacecraft_bus_options:
+- vendor: Rocket Lab
+  model: Pioneer-class Carrier
+  dry_mass_kg: 300.0
+  prop_system: biprop
+  isp_s: 320.0
+  max_prop_kg: 25.0
+  thrust_N: 0.5
+  avg_power_W: 180.0
+  form_factor: ESPA
+  available_payload_volume_U: 120.0
+  max_payload_mass_kg: 120.0
+  orbit_alt_km: 550
+  carrier_wet_mass_kg: 300.0
+  carrier_thermal_energy_j: 1100000.0
+  carrier_battery_energy_wh: 300.0
+  carrier_navigation_covariance_trace_m2: 24.0
+  integration_schedule_weeks: 16.0
+  integration_cost_gbp:
+    icd_engineering: 30000
+    acceptance_testing: 25000
+    integration_management: 20000
+    note: Pioneer-class carrier integration screening estimate pending a signed payload ICD
+  adcs_pointing_deg: 0.3
+  trl: 7
+  source: Rocket Lab Pioneer-class carrier screening input; configured carrier state is pending a signed payload ICD
+  onorbit_comms:
+    bus_link_type: S-band
+    allocated_downlink_kbps: 100.0
+    freq_MHz: 2200.0
+    tx_power_W: 2.0
+    tx_gain_dBi: 4.0
+    gs_gt_dB_K: 10.0
+    evidence_quality: SCREENING
+- vendor: Open Cosmos
+  model: Ossie Bus
+  dry_mass_kg: 25
+  prop_system: green_monoprop
+  isp_s: 250.0
+  max_prop_kg: 3.0
+  thrust_N: 0.2
+  avg_power_W: 30
+  form_factor: 16U
+  available_payload_volume_U: 12.0
+  max_payload_mass_kg: 15.0
+  orbit_alt_km: 550
+  carrier_wet_mass_kg: 40.0
+  carrier_thermal_energy_j: 500000.0
+  carrier_battery_energy_wh: 180.0
+  carrier_navigation_covariance_trace_m2: 20.0
+  integration_schedule_weeks: 12.0
+  integration_cost_gbp:
+    icd_engineering: 18000
+    acceptance_testing: 14000
+    integration_management: 12000
+    note: Screening estimate pending a supplier payload interface quotation
+  adcs_pointing_deg: 0.3
+  trl: 7
+  source: Open Cosmos Ossie platform portfolio; interface values are screening estimates pending an ICD
+  onorbit_comms:
+    bus_link_type: S-band
+    allocated_downlink_kbps: 100.0
+    freq_MHz: 2200.0
+    tx_power_W: 2.0
+    tx_gain_dBi: 4.0
+    gs_gt_dB_K: 10.0
+    evidence_quality: SCREENING
+- vendor: GomSpace
+  model: GOMX-5 Bus
+  dry_mass_kg: 18
+  prop_system: cold_gas
+  isp_s: 65.0
+  max_prop_kg: 0.6
+  thrust_N: 0.02
+  avg_power_W: 15
+  form_factor: 12U
+  available_payload_volume_U: 6.0
+  max_payload_mass_kg: 10.0
+  orbit_alt_km: 550
+  carrier_wet_mass_kg: 25.0
+  carrier_thermal_energy_j: 350000.0
+  carrier_battery_energy_wh: 120.0
+  carrier_navigation_covariance_trace_m2: 28.0
+  integration_schedule_weeks: 10.0
+  integration_cost_gbp:
+    icd_engineering: 14000
+    acceptance_testing: 10000
+    integration_management: 9000
+    note: Screening estimate pending a supplier payload interface quotation
+  adcs_pointing_deg: 1.0
+  trl: 8
+  source: GomSpace GOMX-5 platform portfolio; interface values are screening estimates pending an ICD
+  onorbit_comms:
+    bus_link_type: UHF
+    allocated_downlink_kbps: 19.2
+    freq_MHz: 437.1
+    tx_power_W: 1.0
+    tx_gain_dBi: 2.0
+    gs_gt_dB_K: -10.0
+    evidence_quality: SCREENING
+- vendor: Impulse Space
+  model: Mira
+  dry_mass_kg: 40
+  prop_system: biprop
+  isp_s: 310.0
+  max_prop_kg: 15.0
+  thrust_N: 0.4
+  avg_power_W: 50
+  form_factor: ESPA
+  available_payload_volume_U: 120.0
+  max_payload_mass_kg: 120.0
+  orbit_alt_km: 550
+  carrier_wet_mass_kg: 300.0
+  carrier_thermal_energy_j: 1100000.0
+  carrier_battery_energy_wh: 300.0
+  carrier_navigation_covariance_trace_m2: 24.0
+  integration_schedule_weeks: 18.0
+  integration_cost_gbp:
+    icd_engineering: 35000
+    acceptance_testing: 30000
+    integration_management: 25000
+    note: Screening estimate pending a Mira configuration and payload interface control document
+  adcs_pointing_deg: 0.1
+  trl: 6
+  source: Impulse Space Mira product page; wet mass and interface values remain screening estimates pending a configuration sheet
+  onorbit_comms:
+    bus_link_type: S-band
+    allocated_downlink_kbps: 1000.0
+    freq_MHz: 2200.0
+    tx_power_W: 5.0
+    tx_gain_dBi: 6.0
+    gs_gt_dB_K: 10.0
+    evidence_quality: SCREENING
+staffing_profile:
+- role: systems_engineer
+  fte: 1.0
+  rate_GBP_day: 600
+- role: thermal_entry_engineer
+  fte: 1.5
+  rate_GBP_day: 650
+- role: avionics_sw_engineer
+  fte: 2.0
+  rate_GBP_day: 600
+- role: structures_mechanisms
+  fte: 1.0
+  rate_GBP_day: 580
+- role: recovery_ground_ops
+  fte: 0.5
+  rate_GBP_day: 550
+- role: project_manager
+  fte: 1.0
+  rate_GBP_day: 700
+- role: quality_assurance
+  fte: 0.5
+  rate_GBP_day: 560
+- role: payload_integration
+  fte: 0.5
+  rate_GBP_day: 580
+cost_rates_GBP:
+  blended_GBP_hr: 468.75
+  contingency_pct: 20.0
+  overhead_rate_pct: 15.0
+  test_campaign_day_rate_GBP: 2500
+launch:
+  provider: SpaceX
+  schedule: 2027-Q3
+  rideshare: true
+  itar_restricted: false
+  cost_GBP: 250000
+wbs_tracks:
+  A:
+    id: A
+    label: Systems Engineering & Mission Assurance
+    work_packages:
+    - id: A-01
+      subsystem_ref: PBS-01
+      priority: floor
+      labour_hours: 400
+      hardware_cost_GBP: 0
+    - id: A-02
+      subsystem_ref: PBS-01
+      priority: deferred
+      labour_hours: 120
+      hardware_cost_GBP: 0
+    - id: A-03
+      subsystem_ref: PBS-01
+      priority: full
+      labour_hours: 200
+      hardware_cost_GBP: 0
+  B:
+    id: B
+    label: Entry Vehicle Structure & TPS
+    work_packages:
+    - id: B-01
+      subsystem_ref: PBS-01
+      priority: floor
+      labour_hours: 80
+      hardware_cost_GBP: 2000
+    - id: B-02
+      subsystem_ref: PBS-02
+      priority: deferred
+      labour_hours: 160
+      hardware_cost_GBP: 15000
+    - id: B-03
+      subsystem_ref: PBS-02
+      priority: full
+      labour_hours: 240
+      hardware_cost_GBP: 45000
+  C:
+    id: C
+    label: Avionics, Software & ADCS
+    work_packages:
+    - id: C-01
+      subsystem_ref: PBS-04
+      priority: floor
+      labour_hours: 120
+      hardware_cost_GBP: 5000
+    - id: C-02
+      subsystem_ref: PBS-03
+      priority: deferred
+      labour_hours: 320
+      hardware_cost_GBP: 80000
+      long_lead: true
+    - id: C-03
+      subsystem_ref: PBS-03
+      priority: full
+      labour_hours: 480
+      hardware_cost_GBP: 150000
+  D:
+    id: D
+    label: Power & Propulsion
+    work_packages:
+    - id: D-01
+      subsystem_ref: PBS-05
+      priority: floor
+      labour_hours: 40
+      hardware_cost_GBP: 0
+    - id: D-02
+      subsystem_ref: PBS-05
+      priority: deferred
+      labour_hours: 80
+      hardware_cost_GBP: 5000
+    - id: D-03
+      subsystem_ref: PBS-05
+      priority: full
+      labour_hours: 160
+      hardware_cost_GBP: 120000
+  E:
+    id: E
+    label: Recovery System & Ground Operations
+    work_packages:
+    - id: E-01
+      subsystem_ref: PBS-08
+      priority: floor
+      labour_hours: 80
+      hardware_cost_GBP: 1000
+    - id: E-02
+      subsystem_ref: PBS-08
+      priority: deferred
+      labour_hours: 200
+      hardware_cost_GBP: 50000
+    - id: E-03
+      subsystem_ref: PBS-09
+      priority: full
+      labour_hours: 400
+      hardware_cost_GBP: 80000
+  F:
+    id: F
+    label: AIT, Test Campaigns & Launch
+    work_packages:
+    - id: F-01
+      subsystem_ref: PBS-01
+      priority: floor
+      labour_hours: 40
+      hardware_cost_GBP: 0
+    - id: F-02
+      subsystem_ref: PBS-01
+      priority: deferred
+      labour_hours: 80
+      hardware_cost_GBP: 10000
+    - id: F-03
+      subsystem_ref: PBS-01
+      priority: full
+      labour_hours: 200
+      hardware_cost_GBP: 250000
+      long_lead: true
+maut_weights:
+  dimensions:
+  - name: cost_efficiency
+    weight: 0.4
+    source: column
+    column: cost_milestone_overlay_GBP
+  - name: schedule_confidence
+    weight: 0.35
+    source: computed_schedule_confidence
+  - name: biology_duration
+    weight: 0.25
+    source: column
+    column: mission_duration_days
+budget_envelope_gbp: 600000
+budget_contingency_pct: 20
+budget_notes: Seed round allocation for Mission 1 Hosted_IOD demonstration
+programme_configurations:
+- name: lean_cots
+  label: Lean COTS (minimal scope)
+  headcount_scale: 0.75
+  heritage_scenario: cubesat_heritage
+  test_philosophy: analysis
+  regulatory_strategy: self_managed
+  mission_duration_days: 28
+  scope_breakdown:
+    M1_committed:
+    - id: SC-LC-01
+      description: Biology ground validation run (analysis-only)
+      cost_gbp: 40000
+      track: A
+    - id: SC-LC-02
+      description: TC-04 aerothermal coupon (arc-jet — cannot be deferred)
+      cost_gbp: 140000
+      track: C
+    - id: SC-LC-03
+      description: ICD + partner acceptance testing (AAC platform)
+      cost_gbp: 33000
+      track: F
+    M1_conditional:
+    - id: SC-LC-04
+      description: TC-02 deployment qualification
+      cost_gbp: 17500
+      track: C
+    - id: SC-LC-05
+      description: TC-06 avionics survivability
+      cost_gbp: 27500
+      track: C
+    M2plus_deferred:
+    - id: SC-LC-06
+      description: TC-05 integrated aerothermal (full system arc-jet)
+      cost_gbp: 250000
+      track: C
+    - id: SC-LC-07
+      description: Dedicated capsule programme
+      cost_gbp: 2400000
+      track: C
+- name: baseline
+  label: Baseline (nominal)
+  headcount_scale: 1.0
+  heritage_scenario: mixed
+  test_philosophy: proto_flight
+  regulatory_strategy: self_managed
+  mission_duration_days: 90
+  is_nominal: true
+  scope_breakdown:
+    M1_committed:
+    - id: SC-BL-01
+      description: Biology ground run + 90-day mission ops
+      cost_gbp: 85000
+      track: A
+    - id: SC-BL-02
+      description: TC-04 aerothermal coupon (arc-jet)
+      cost_gbp: 140000
+      track: C
+    - id: SC-BL-03
+      description: TC-05 aerothermal integrated (system arc-jet)
+      cost_gbp: 250000
+      track: C
+    - id: SC-BL-04
+      description: ICD + partner acceptance (EnduroSat)
+      cost_gbp: 70000
+      track: F
+    - id: SC-BL-05
+      description: PARM documentation + launch integration
+      cost_gbp: 42000
+      track: F
+    - id: SC-BL-06
+      description: TC-06 avionics survivability
+      cost_gbp: 27500
+      track: C
+    - id: SC-BL-07
+      description: TC-08 HIL GNC Monte Carlo
+      cost_gbp: 40000
+      track: D
+    M1_conditional:
+    - id: SC-BL-08
+      description: TC-07 comms blackout relay rehearsal
+      cost_gbp: 20000
+      track: B
+    - id: SC-BL-09
+      description: TC-03 aerodynamic database (CFD)
+      cost_gbp: 55000
+      track: D
+    - id: SC-BL-10
+      description: Extended biology validation run (M2)
+      cost_gbp: 35000
+      track: A
+    M2plus_deferred:
+    - id: SC-BL-11
+      description: Autonomous EDL capability
+      cost_gbp: 850000
+      track: D
+    - id: SC-BL-12
+      description: Dedicated bus / capsule programme
+      cost_gbp: 2400000
+      track: C
+- name: extended_bio
+  label: Extended Biology Campaign
+  headcount_scale: 1.1
+  heritage_scenario: mixed
+  test_philosophy: proto_flight
+  regulatory_strategy: self_managed
+  mission_duration_days: 180
+  scope_breakdown:
+    M1_committed:
+    - id: SC-EB-01
+      description: Full biology campaign 180-day mission
+      cost_gbp: 120000
+      track: A
+    - id: SC-EB-02
+      description: TC-04 + TC-05 aerothermal (full qualification)
+      cost_gbp: 390000
+      track: C
+    - id: SC-EB-03
+      description: ICD + partner acceptance
+      cost_gbp: 70000
+      track: F
+    M1_conditional:
+    - id: SC-EB-04
+      description: Second biology repeat run
+      cost_gbp: 60000
+      track: A
+    - id: SC-EB-05
+      description: Extended comms test campaign
+      cost_gbp: 30000
+      track: B
+    M2plus_deferred:
+    - id: SC-EB-06
+      description: Return sample capability
+      cost_gbp: 1200000
+      track: E
+- name: consultant_qual
+  label: Consultant + Full Qualification
+  headcount_scale: 1.0
+  heritage_scenario: mixed
+  test_philosophy: full_qual
+  regulatory_strategy: consultant
+  mission_duration_days: 90
+  scope_breakdown:
+    M1_committed:
+    - id: SC-CQ-01
+      description: Biology ground run
+      cost_gbp: 85000
+      track: A
+    - id: SC-CQ-02
+      description: Full qualification suite TC-01 to TC-08
+      cost_gbp: 780000
+      track: C
+    - id: SC-CQ-03
+      description: Regulatory consultant + CAA engagement
+      cost_gbp: 95000
+      track: F
+    - id: SC-CQ-04
+      description: ICD + partner acceptance
+      cost_gbp: 70000
+      track: F
+    M1_conditional:
+    - id: SC-CQ-05
+      description: Independent review board (external)
+      cost_gbp: 40000
+      track: F
+    M2plus_deferred:
+    - id: SC-CQ-06
+      description: International regulatory filing
+      cost_gbp: 120000
+      track: F
+- name: novel_in_house
+  label: Novel In-House Development
+  headcount_scale: 1.3
+  heritage_scenario: novel_design
+  test_philosophy: full_qual
+  regulatory_strategy: consultant
+  mission_duration_days: 180
+  scope_breakdown:
+    M1_committed:
+    - id: SC-NI-01
+      description: Novel TPS material development + qualification
+      cost_gbp: 420000
+      track: C
+    - id: SC-NI-02
+      description: In-house survival unit design + build
+      cost_gbp: 180000
+      track: C
+    - id: SC-NI-03
+      description: Biology + novel entry campaign
+      cost_gbp: 160000
+      track: A
+    - id: SC-NI-04
+      description: Full regulatory + launch integration
+      cost_gbp: 165000
+      track: F
+    M1_conditional:
+    - id: SC-NI-05
+      description: Performance margin improvements
+      cost_gbp: 75000
+      track: D
+    M2plus_deferred:
+    - id: SC-NI-06
+      description: Capsule programme scale-up
+      cost_gbp: 3200000
+      track: C
+cost_model:
+  lumai_os_path: /Users/trisstindt/Desktop/Projects/lumai-os/programme
+  cost_rates_GBP:
+    overhead_rate_pct: 15.0
+    roles:
+      default: 75000
+      biology_scientist: 72000
+      systems_engineer: 78000
+      thermal_entry_engineer: 85000
+      avionics_sw_engineer: 78000
+      payload_integration: 75000
+      regulatory_lead: 80000
+  milestone_costs:
+    A0-M1:
+      headcount: 2
+      nre: true
+      direct_costs: []
+    A0-M3:
+      headcount: 3
+      nre: true
+      direct_costs:
+      - type: procurement
+        amount_GBP: 80000
+        description: Biology payload hardware (microfluidics, sensors, containment)
+        confidence: PRELIMINARY
+    A1-M2:
+      headcount: 2
+      nre: true
+      direct_costs: []
+    B0-M2:
+      headcount: 2
+      nre: true
+      direct_costs:
+      - type: procurement
+        amount_GBP: 15000
+        description: Capsule structure and TPS materials
+        confidence: PRELIMINARY
+    B0-M4:
+      headcount: 3
+      nre: true
+      direct_costs:
+      - type: procurement
+        amount_GBP: 20000
+        description: Avionics OBC and power conditioning
+        confidence: PRELIMINARY
+    E0-M2:
+      headcount: 1
+      nre: false
+      direct_costs: []
+    F0-M1:
+      headcount: 1
+      nre: true
+      direct_costs:
+      - type: regulatory
+        amount_GBP: 15000
+        description: CAA pre-application and payload safety review
+        confidence: ASSUMED
+    F0-M3:
+      headcount: 1
+      nre: true
+      direct_costs:
+      - type: regulatory
+        amount_GBP: 10000
+        description: Host operator interface control review fees
+        confidence: ASSUMED
+  programme_direct_costs:
+  - type: procurement
+    amount_GBP: 250000
+    description: Launch — rideshare slot via host operator
+    confidence: PRELIMINARY
+  - type: test_facility
+    amount_GBP: 45000
+    description: Biology payload TVAC qualification (RAL Space / ESTEC, 16 weeks)
+    confidence: ASSUMED
+  - type: subcontract
+    amount_GBP: 15000
+    description: Host platform integration support (Rocket Lab CubeLab integration fee)
+    confidence: ASSUMED
+scenario_instances:
+- key:
+    slug: hosted_reentry
+    configuration: data_only
+  active_concept: Hosted Demonstrator
+  scenario_family: Hosted Demonstrator
+  mission_concept: Hosted_IOD
+  family_default: true
+  batch_default: true
+  definition_path: data/scenarios/hosted_reentry.data_only.yaml
+  catalogue_sources:
+  - data/catalogue/biology/envelopes.yaml
+  - data/catalogue/biology/science_return_assumptions.yaml
+  - data/catalogue/thermal/host_optics.yaml
+  - data/ground_stations.yaml
+  - data/operations/profiles.yaml
+  parameter_controls:
+  - id: platform_key
+    label: CubeSat Platform
+    surface: workspace
+    selection_field: selected_host_platform_key
+    option_source: mission.cubesat_platforms
+    default_value: AAC Clyde Space::EPIC 6U + PM200
+  factory_projection:
+    architecture: hosted_cubelab_iod
+- key:
+    slug: hosted_reentry
+    configuration: controlled_land_recovery
+  active_concept: Hosted Demonstrator Return
+  scenario_family: Hosted Demonstrator Return
+  mission_concept: Hosted_IOD
+  family_default: true
+  definition_path: data/scenarios/hosted_reentry.controlled_land_recovery.yaml
+  catalogue_sources: []
+  factory_projection:
+    architecture: hosted_cubelab_iod
+- key:
+    slug: hosted_reentry
+    configuration: controlled_recovery_koonibba_synthetic
+  active_concept: Hosted Demonstrator Return — Koonibba (synthetic)
+  scenario_family: Hosted Demonstrator Return
+  mission_concept: Hosted_IOD
+  definition_path: data/scenarios/hosted_reentry.controlled_recovery_koonibba_synthetic.yaml
+  catalogue_sources: []
+  factory_projection:
+    architecture: hosted_cubelab_iod
+- key:
+    slug: hosted_reentry
+    configuration: controlled_recovery_azores_synthetic
+  active_concept: Hosted Demonstrator Return — Azores (synthetic)
+  scenario_family: Hosted Demonstrator Return
+  mission_concept: Hosted_IOD
+  definition_path: data/scenarios/hosted_reentry.controlled_recovery_azores_synthetic.yaml
+  catalogue_sources: []
+  factory_projection:
+    architecture: hosted_cubelab_iod
+- key:
+    slug: hosted_reentry
+    configuration: controlled_recovery_koonibba_targeting_synthetic
+  active_concept: Hosted Demonstrator Return — Koonibba targeting (synthetic)
+  scenario_family: Hosted Demonstrator Return
+  mission_concept: Hosted_IOD
+  definition_path: data/scenarios/hosted_reentry.controlled_recovery_koonibba_targeting_synthetic.yaml
+  catalogue_sources: []
+  factory_projection:
+    architecture: hosted_cubelab_iod
+- key:
+    slug: hosted_reentry
+    configuration: controlled_recovery_azores_targeting_synthetic
+  active_concept: Hosted Demonstrator Return — Azores targeting (synthetic)
+  scenario_family: Hosted Demonstrator Return
+  mission_concept: Hosted_IOD
+  definition_path: data/scenarios/hosted_reentry.controlled_recovery_azores_targeting_synthetic.yaml
+  catalogue_sources: []
+  factory_projection:
+    architecture: hosted_cubelab_iod
+- key:
+    slug: upper_stage_entry_demo
+    configuration: nominal
+  active_concept: Upper-stage Demonstrator
+  scenario_family: Upper-stage Demonstrator
+  mission_concept: Stage_Ride
+  family_default: true
+  batch_default: true
+  definition_path: data/scenarios/upper_stage_entry_demo.nominal.yaml
+  catalogue_sources: []
+  factory_projection:
+    architecture: stage_ride
+- key:
+    slug: bus_capsule_return
+    configuration: pioneer
+  active_concept: Bus + Capsule Return
+  scenario_family: Bus + Capsule Return
+  mission_concept: Free_Flyer_Bus
+  family_default: true
+  batch_default: true
+  definition_path: data/scenarios/bus_capsule_return.pioneer.yaml
+  catalogue_sources:
+  - data/catalogue/carriers/bus_capsule_return.yaml
+  parameter_controls:
+  - id: carrier_key
+    label: Smallsat Bus
+    surface: workspace
+    selection_field: selected_host_platform_key
+    option_source: mission.spacecraft_bus_options
+    default_value: Rocket Lab::Pioneer-class Carrier
+  factory_projection:
+    architecture: free_flyer_bus
+- key:
+    slug: integrated_return_vehicle
+    configuration: replaceable_tps
+  active_concept: Integrated Return Vehicle
+  scenario_family: Integrated Return Vehicle
+  mission_concept: Free_Flyer_Inhouse
+  family_default: true
+  batch_default: true
+  definition_path: data/scenarios/integrated_return_vehicle.replaceable_tps.yaml
+  catalogue_sources:
+  - data/catalogue/reuse/integrated_return_vehicle.yaml
+  - data/catalogue/propulsion/integrated_return_vehicle.yaml
+  - data/catalogue/system/integrated_return_vehicle_pbs.yaml
+  parameter_controls:
+  - id: propulsion_system
+    label: De-orbit Propulsion
+    surface: workspace
+    selection_field: selected_propulsion_system_key
+    option_source: data/catalogue/propulsion/integrated_return_vehicle.yaml#options
+    default_value: dawn_sd70
+    option_labels:
+      dawn_sd70: Dawn Aerospace SD70 SatDrive
+      exotrail_spaceware_micro: Exotrail spaceware micro
+      enpulsion_nexus_dual: ENPULSION Nexus Dual
+      busek_bht_200: Busek BHT-200 integrated system
+  - id: reuse_strategy
+    label: TPS Operations Strategy
+    surface: programme
+    selection_field: scenario_configuration
+    option_source: data/catalogue/reuse/integrated_return_vehicle.yaml#configurations
+    default_value: replaceable_tps
+    option_labels:
+      replaceable_tps: Replace after each flight
+      reusable_tps: Inspect, refurbish, and reuse
+  factory_projection:
+    architecture: free_flyer_inhouse
+- key:
+    slug: integrated_return_vehicle
+    configuration: reusable_tps
+  active_concept: Integrated Return Vehicle
+  scenario_family: Integrated Return Vehicle
+  mission_concept: Free_Flyer_Inhouse
+  definition_path: data/scenarios/integrated_return_vehicle.reusable_tps.yaml
+  catalogue_sources:
+  - data/catalogue/reuse/integrated_return_vehicle.yaml
+  - data/catalogue/propulsion/integrated_return_vehicle.yaml
+  - data/catalogue/system/integrated_return_vehicle_pbs.yaml
+  parameter_controls:
+  - id: propulsion_system
+    label: De-orbit Propulsion
+    surface: workspace
+    selection_field: selected_propulsion_system_key
+    option_source: data/catalogue/propulsion/integrated_return_vehicle.yaml#options
+    default_value: dawn_sd70
+    option_labels:
+      dawn_sd70: Dawn Aerospace SD70 SatDrive
+      exotrail_spaceware_micro: Exotrail spaceware micro
+      enpulsion_nexus_dual: ENPULSION Nexus Dual
+      busek_bht_200: Busek BHT-200 integrated system
+  - id: reuse_strategy
+    label: TPS Operations Strategy
+    surface: programme
+    selection_field: scenario_configuration
+    option_source: data/catalogue/reuse/integrated_return_vehicle.yaml#configurations
+    default_value: reusable_tps
+    option_labels:
+      replaceable_tps: Replace after each flight
+      reusable_tps: Inspect, refurbish, and reuse
+  factory_projection:
+    architecture: free_flyer_inhouse
+- key:
+    slug: bus_capsule_return
+    configuration: mira
+  active_concept: Bus + Capsule Return
+  scenario_family: Bus + Capsule Return
+  mission_concept: Free_Flyer_Tug
+  definition_path: data/scenarios/bus_capsule_return.mira.yaml
+  catalogue_sources:
+  - data/catalogue/carriers/bus_capsule_return.yaml
+  parameter_controls:
+  - id: carrier_key
+    label: Smallsat Bus
+    surface: workspace
+    selection_field: selected_host_platform_key
+    option_source: mission.spacecraft_bus_options
+    default_value: Impulse Space::Mira
+  factory_projection:
+    architecture: free_flyer_tug

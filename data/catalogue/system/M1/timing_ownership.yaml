@@ -1,0 +1,53 @@
+# data/catalogue/system/M1/timing_ownership.yaml
+# P54 Bundle C — Wireframes §4.2 timing ownership panel.
+#
+# Per-stream ownership + sync convention. The wireframes-§4.2 "command
+# OPEN ◐" row is the most consequential M1 design question — host commit
+# on command stream ownership is unresolved per the lumai-m1-design-
+# description (DDD §9 — command interface deferred to host engagement).
+#
+# Schema (per-stream):
+#   id: short identifier (used as row anchor)
+#   name: human-facing label
+#   owner: logical element id OR "OPEN" sentinel
+#   sync: sync convention (e.g. "10s", "per-obs", "immediate", "—")
+#   icd_status: "open" / "signed" / "OPEN" (sentinel)
+#   notes: optional caveat / explanation
+
+streams:
+  - id: telemetry
+    name: Telemetry
+    owner: logical.time_and_evidence_manager
+    sync: "10s"
+    icd_status: open
+    notes: "Periodic housekeeping cadence; clock source: host-provided
+            (DDD §9.4)."
+
+  - id: command
+    name: Command
+    owner: OPEN
+    sync: "—"
+    icd_status: OPEN
+    notes: "Wireframes §4.2 sentinel — command-stream ownership is
+            unresolved pending host engagement. The lumai-m1-design-
+            description (DDD §9 + §12 — host modification ICD) frames
+            this as the load-bearing M1 closure item. Until host
+            confirms whether command authority sits with Lumai
+            (autonomous payload) or host (host-mediated), this stream
+            is OPEN. Inspector should surface DDD §9 + §12."
+
+  - id: science_data
+    name: Science data
+    owner: logical.observability_manager
+    sync: "per-obs"
+    icd_status: open
+    notes: "Bursty at observation events; volume tracked via comms
+            substrate (compute_safety_case.comms.science_MB_per_day)."
+
+  - id: safe_state
+    name: Safe-state
+    owner: logical.safe_state_manager
+    sync: "immediate"
+    icd_status: open
+    notes: "Bypasses normal cadence — triggers on anomaly detection +
+            propagates within one decision cycle."

@@ -1,0 +1,56 @@
+# Launch vehicle catalogue for mission compatibility trade (LAUNCH-01)
+# Three rideshare options evaluated against the Azores recovery zone.
+# Cost figures are indicative estimates at MCR fidelity (±40%).
+
+launch_vehicles:
+
+  - name: "Falcon 9 Transporter"
+    provider: "SpaceX"
+    launch_site: "Vandenberg SLC-4E"
+    launch_site_lat_deg: 34.63
+    launch_site_lon_deg: -120.61
+    nominal_inclination_deg: 97.5       # dedicated SSO rideshare — fixed by launch site
+    inclination_min_deg: 97.0
+    inclination_max_deg: 98.0
+    nominal_altitude_km: 525
+    altitude_min_km: 500
+    altitude_max_km: 600
+    max_rideshare_mass_kg: 300          # indicative slot for 100-300 kg class
+    cost_kGBP_estimate: 580             # ~£580k indicative for 100-150 kg class (±40%)
+    cadence_per_year: 4
+    trl: 9
+    notes: "Quarterly dedicated SSO rideshare; high cadence; US ITAR applies"
+
+  - name: "Falcon 9 Bandwagon"
+    provider: "SpaceX"
+    launch_site: "Cape Canaveral SLC-40"
+    launch_site_lat_deg: 28.56
+    launch_site_lon_deg: -80.58
+    nominal_inclination_deg: 45.0       # Bandwagon-1/-2 mid-inclination rideshare
+    inclination_min_deg: 45.0
+    inclination_max_deg: 45.0
+    nominal_altitude_km: 500
+    altitude_min_km: 450
+    altitude_max_km: 550
+    max_rideshare_mass_kg: 300
+    cost_kGBP_estimate: 530             # slightly lower than Transporter indicative
+    cadence_per_year: 2
+    trl: 9
+    notes: "45° mid-inclination; different entry geometry over Azores; US ITAR applies"
+
+  - name: "Ariane 6 LEO"
+    provider: "ArianeGroup"
+    launch_site: "Kourou ELA-4"
+    launch_site_lat_deg: 5.24
+    launch_site_lon_deg: -52.77
+    nominal_inclination_deg: 97.5       # SSO from Kourou; alternative inclinations on request
+    inclination_min_deg: 5.0
+    inclination_max_deg: 98.5
+    nominal_altitude_km: 500
+    altitude_min_km: 400
+    altitude_max_km: 700
+    max_rideshare_mass_kg: 500
+    cost_kGBP_estimate: 900             # higher unit cost; EU political advantage; ±40%
+    cadence_per_year: 2
+    trl: 8                              # limited flight history as of 2025
+    notes: "European launch authority; no ITAR; flexible inclination from Kourou"

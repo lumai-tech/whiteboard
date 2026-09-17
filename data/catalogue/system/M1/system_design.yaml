@@ -1,0 +1,65 @@
+# P47 system_design catalogue — M1 Hosted_IOD (architecture=hosted_cubelab_iod).
+#
+# Mass / power / thermal envelopes + ICD non-negotiables + geometry
+# baseline. Loaded by app.domain.system_design.load_system_design_catalogue.
+#
+# Per D-P47-3 of the §14.9.6 P47 activation pre-flight (commit ab82cac).
+# Tier-1 UQ bands match data/uncertainty_models.yaml entries
+# (mass ±3%, power peak_draw_pct, thermal host_provision_pct).
+#
+# Host-platform ICD limits sourced from data/host_platforms.yaml (the
+# representative entries — Rocket Lab HyperCurie + Exolaunch Stellar).
+# All evidence_quality flagged "first_pass_scoping" pending TIM
+# confirmation (D-08 / D-12 in host_platforms.yaml).
+
+architecture: hosted_cubelab_iod
+mission_id: M1
+assumption_class: "first_pass_scoping"
+
+mass:
+  # Lumai payload 6 kg per MISSION.yaml; host 12U bus provides up to
+  # 14 kg payload bay mass allowance (typical 12U cubesat datasheet).
+  host_limit_kg: 14.0
+  allocated_kg: 8.0      # Lumai 6 kg + reserves
+  current_best_estimate_kg: 7.2   # current rolled-up CBE
+  uncertainty_pct: 3.0   # Tier-1 mass σ per uncertainty_models.yaml
+
+power:
+  # Host 12U bus typical avg power 25 W; payload draws 10–15 W (per M1
+  # mission_design catalogue: cont=10 W, peak=15 W).
+  host_availability_W: 25.0
+  peak_draw_W: 15.0
+  average_draw_W: 10.0
+  peak_draw_uncertainty_pct: 10.0
+  duty_cycle_uncertainty_pct: 15.0
+
+icd:
+  # Host non-negotiable thresholds. Mass/volume from 12U bus datasheet.
+  # Voltage 28 V is standard bus rail; UART data interface per
+  # host_platforms.yaml Rocket Lab HyperCurie entry.
+  mass_kg: 14.0
+  volume_U: 8.0
+  cg_offset_mm: 10.0
+  vibration_g: 14.0
+  power_W: 20.0
+  voltage_V: 28.0
+  data_bus_type: "uart"
+  timing_accuracy_s: 1.0
+
+geometry:
+  # 12U host bus typical payload bay: 8U available; Lumai 2U entry kit
+  # + 4U science cradle = 6U occupied. Keep-out clearance per cubesat
+  # standards (5 mm).
+  available_volume_U: 8.0
+  occupied_volume_U: 6.0
+  cg_offset_mm: 5.0
+  keep_out_clearance_mm: 5.0
+
+thermal:
+  # M1 has the 30-node TMM catalogue (P44B); compute_system_design's
+  # thermal_budget sub-spec calls compute_thermal_margin with these.
+  node_yaml: "data/catalogue/thermal/node_params_m1.yaml"
+  coupling_yaml: "data/catalogue/thermal/coupling_params_m1.yaml"
+  biology_hot_limit_K: 313.15    # 40 °C — mammalian-cell upper bound
+  biology_cold_limit_K: 307.15   # 34 °C — mammalian-cell lower bound
+  biology_limits_source: "Thermal_model.md §Operating modes"

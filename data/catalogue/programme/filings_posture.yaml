@@ -1,0 +1,91 @@
+# data/catalogue/programme/filings_posture.yaml
+# P60 Bundle T2 — wireframes §5.3 spec line 989.
+#
+# Per-architecture filings posture across the three regulatorily-
+# defining surfaces (operator licence · OFCOM spectrum filing · CAA
+# re-entry approval) plus the critical-path lead-time driver. The
+# full 5-arch set is enumerated even when the active mission only
+# uses one architecture, because the spec calls this out as "the
+# most regulatorily-actionable surface on the page".
+#
+# Schema (per row):
+#   id:                 architecture id (stage_ride / hosted_iod /
+#                       ff_tug / ff_bus / ff_inhouse)
+#   architecture:       display label
+#   operator_licence:   who owns the operator licence + lead time
+#                       (e.g. "Lumai (52 wk)", "host", "none")
+#   ofcom:              who owns the OFCOM spectrum filing
+#   caa_re_entry:       who owns the CAA re-entry approval
+#   critical_path_wks:  weeks from contract → flight (the lead-time
+#                       driver; null when not yet contracted)
+#   critical_path_driver: short label for what drives the lead time
+#   status:             closure state of the filings chain:
+#                          closed  · all filings contracted/owned
+#                          partial · 1+ filing in progress
+#                          open    · 1+ filing owner unresolved
+#   notes:              free-text caveat
+
+filings_posture:
+
+  - id: stage_ride
+    architecture: stage_ride
+    operator_licence: none
+    ofcom: none
+    caa_re_entry: none
+    critical_path_wks: 6
+    critical_path_driver: "LV regulatory"
+    status: closed
+    notes: |
+      All regulatory filings are owned by the launch vehicle operator
+      (Rocket Lab). Lumai's capsule is a passive payload during the
+      LV regulatory umbrella; no Lumai-side filings required.
+
+  - id: hosted_iod
+    architecture: hosted_iod
+    operator_licence: host
+    ofcom: host
+    caa_re_entry: host
+    critical_path_wks: 8
+    critical_path_driver: "bio export"
+    status: closed
+    notes: |
+      Host bus operator owns all 3 filings under their existing
+      authorisations. Lumai's critical path is the biological export
+      licence (8 wk) for the M1 payload + sample-return regime.
+
+  - id: ff_tug
+    architecture: ff_tug
+    operator_licence: "Lumai (52 wk)"
+    ofcom: "Lumai (20 wk)"
+    caa_re_entry: "Lumai (52 wk)"
+    critical_path_wks: 52
+    critical_path_driver: "Lumai filings"
+    status: partial
+    notes: |
+      Lumai files all 3 regulatorily-defining surfaces. 52-week
+      lead time on operator licence is the schedule driver.
+
+  - id: ff_bus
+    architecture: ff_bus
+    operator_licence: "OPEN ◐"
+    ofcom: "OPEN ◐"
+    caa_re_entry: "Lumai (52 wk)"
+    critical_path_wks: null
+    critical_path_driver: "bus selection pending"
+    status: open
+    notes: |
+      Bus provider not yet selected; operator licence + OFCOM
+      filing ownership unresolved until contracted. CAA re-entry
+      stays with Lumai regardless.
+
+  - id: ff_inhouse
+    architecture: ff_inhouse
+    operator_licence: "Lumai (52 wk)"
+    ofcom: "Lumai (20 wk)"
+    caa_re_entry: "Lumai (52 wk)"
+    critical_path_wks: 52
+    critical_path_driver: "Lumai filings"
+    status: partial
+    notes: |
+      Lumai owns all 3 filings. Same lead time as ff_tug;
+      additional debris-mitigation file held by Lumai.

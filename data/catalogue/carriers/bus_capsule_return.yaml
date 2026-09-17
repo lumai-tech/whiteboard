@@ -1,0 +1,30 @@
+schema_version: "1.0"
+purpose: >
+  Screening carrier inputs for the Bus + Capsule Return scenario. Carrier wet mass
+  is additional to the 120 kg Lumai return capsule.
+carriers:
+  pioneer:
+    display_name: Pioneer-class carrier
+    provider: Rocket Lab
+    role: bus
+    configured_wet_mass_kg: 300.0
+    mass_confidence: sourced
+    source_url: https://digitalcommons.usu.edu/smallsat/2024/all2024/113/
+    source_note: >
+      Published Winnebago implementation of the Pioneer-class bus: 300 kg wet.
+      The capsule remains a separate 120 kg payload in this screening topology.
+    capsule_payload_capacity_kg: 120.0
+    payload_capacity_source_url: https://rocketlabcorp.com/space-systems/spacecraft/
+  mira:
+    display_name: Mira-class propulsion tug
+    provider: Impulse Space
+    role: otv
+    configured_wet_mass_kg: 300.0
+    mass_confidence: screening_estimate
+    source_url: https://www.impulsespace.com/mira
+    source_note: >
+      The provider publishes payload capacity and delta-v performance but not a
+      configured wet mass. 300 kg is a provisional screening estimate pending a
+      provider configuration sheet.
+    capsule_payload_capacity_kg: 300.0
+    payload_capacity_source_url: https://www.impulsespace.com/mira

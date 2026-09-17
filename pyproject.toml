@@ -1,0 +1,203 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lap"
+version = "1.0.0"
+# Narrowed from ">=3.11" to the series that is actually verified. Every CI job
+# pins 3.12.10 (ci.yml, verify-repro.yml, scenario-baseline.yml) and the frozen
+# scenario baselines were captured on 3.12.13, so 3.11 and 3.13 were declared but
+# untested — and on 3.13 the mandatory verify-scenario-baseline gate cannot run at
+# all. Widening this again means adding a CI job that exercises the claim and
+# re-capturing the baselines on the new series; see TD-051.
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.0,<3",
+    "PyYAML>=6.0",
+    # Upper bound retained deliberately. Its original reason — numpoly and chaospy
+    # requiring the 1.x series — died with app/domain/uq in Arc B3, so TD-005 is
+    # now unblocked dependency-wise. Raising the bound would change solver output
+    # and drift the frozen scenario baselines, so that is its own change with its
+    # own verification, not a side effect of deleting a UI.
+    "numpy>=1.24,<2.0",
+    "scipy",
+    "nrlmsise00>=0.1.2",
+    "pandas",
+    "pyarrow",
+    "kaleido",
+    "plotly>=5.0",
+    "fastapi>=0.138,<1",
+    "uvicorn>=0.49,<1",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "pytest-timeout",
+    "pytest-xdist",
+    # Pinned: the strict-mode error count is the `lint-ceilings` ratchet
+    # baseline, and it moves between mypy patch releases (2.3.0 reports 252 on
+    # the active surface, 2.3.1 reports 285 — same source). An unpinned type
+    # checker makes the ceiling unmeasurable. Re-pin and re-measure together.
+    "mypy==2.3.1",
+    "ruff",
+    "pydantic",
+    "jupyter",
+    "ipykernel",
+    "types-PyYAML",
+    "pandas-stubs",
+    "scipy-stubs",
+    "import-linter>=2.11,<3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["analyses", "process", "schema"]
+
+[tool.importlinter]
+root_packages = [
+    "analyses",
+    "missions",
+    "process",
+    "schema",
+    "supply",
+]
+# Arc B3 removed 14 of the 20 contracts along with `app/`: everything that
+# constrained the Dash surface's internal purity, plus the boundary contracts
+# whose only forbidden module was `app`. The six that remain all guard the
+# shipping surface.
+#
+# This is what Arc A2 was for. Before it, 13 of 15 contracts constrained `app/`
+# and none constrained layering inside `process/platform/**`, so this deletion
+# would have left the architecture gate nearly vacuous. See
+# docs/DECISIONS.md.
+#
+# `tests/platform/test_no_dash_imports.py` remains the runtime guard that the
+# platform never loads Dash — now trivially true, and worth keeping so it cannot
+# quietly become false again.
+
+[[tool.importlinter.contracts]]
+name = "analyses.fast_path may not import from missions process or supply"
+type = "forbidden"
+source_modules = [
+    "analyses.fast_path",
+]
+forbidden_modules = [
+    "missions",
+    "process",
+    "supply",
+]
+
+# ── Phase 27 / v6.0 layering contracts (CONTEXT D-27) ─────────────────
+
+[[tool.importlinter.contracts]]
+# P44B Bundle B closer: analyses.thermal_orbital is an analyses-layer
+# pure callable. It must not depend on app.*, process.*, or missions.*.
+# The legacy single-node Tier-1 callables (orbital_thermal_balance,
+# heater_power, thermal_control_mass) plus the new 30-node Tier-3
+# callables (compute_orbital_thermal, compute_thermal_margin) all
+# live behind this boundary — keeps the v4.0 OnOrbit-segment-restructure
+# import-path migration a pure rename rather than a layering refactor.
+name = "P44B: analyses.thermal_orbital must be analyses-pure"
+type = "forbidden"
+source_modules = [
+    "analyses.thermal_orbital",
+]
+forbidden_modules = [
+    "process",
+    "missions",
+]
+
+[[tool.importlinter.contracts]]
+# domains.md: "Evidence projection & API … does not own computing evidence".
+# The API layer sits ABOVE the domain modules; a module reaching back up
+# into a projection would invert the layering and make evidence depend on
+# its own presentation. Held at 0 edges as of 2026-08-18.
+name = "platform layering: domain modules must not import the API layer"
+type = "forbidden"
+source_modules = [
+    "process.platform.modules",
+]
+forbidden_modules = [
+    "process.platform.api",
+]
+
+[[tool.importlinter.contracts]]
+# domains.md, "Scenario execution": it "does not shape the API (that is
+# evidence projection)". This is the highest-leverage domain in the
+# platform; keeping it API-free is what lets the projection layer be
+# decomposed (Arc B1) without touching execution semantics.
+name = "platform layering: scenario execution must not import the API layer"
+type = "forbidden"
+source_modules = [
+    "process.platform.runner",
+    "process.platform.scenario_graph",
+    "process.platform.native_execution",
+    "process.platform.terminal_disposition",
+    "process.platform.result_store",
+    "process.platform.registry",
+    "process.platform.scenario_compiler",
+    "process.platform.graph_projection",
+]
+forbidden_modules = [
+    "process.platform.api",
+]
+
+[[tool.importlinter.contracts]]
+# domains.md, "Analysis kernel": it owns "pure physics/engineering
+# primitives" and NOT "scenario orchestration, evidence projection".
+# Until now only `analyses.fast_path` was fenced (see the contract far
+# above); the kernel as a whole was unconstrained despite the claim.
+# Held at 0 edges: `analyses` imports nothing outside itself but `schema`.
+name = "kernel purity: analyses must not import orchestration or supply"
+type = "forbidden"
+source_modules = [
+    "analyses",
+]
+forbidden_modules = [
+    "process",
+    "supply",
+]
+
+[[tool.importlinter.contracts]]
+# system.md: "Contracts hold at boundaries … typed v2 API". The data
+# contracts are the one package everything else may depend on, so it must
+# depend on nothing first-party — otherwise a schema change can reach into
+# physics or presentation. Verified: `schema` has ZERO first-party
+# outbound imports. The narrower "schema must not import from app"
+# contract above is retained deliberately: it is cited by name in
+# AGENTS.md, and a duplicate costs nothing.
+name = "contract purity: schema must be a first-party leaf"
+type = "forbidden"
+source_modules = [
+    "schema",
+]
+forbidden_modules = [
+    "analyses",
+    "missions",
+    "process",
+    "supply",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Keep the default sweep focused on the active, repeatable test tier. The
+# lower-frequency and machine-sensitive suites remain available through their
+# explicit Make targets and marker selections.
+addopts = "-m 'not flaky_e2e and not benchmark and not delivery_gate and not phase_lock and not slow and not snapshot and not ui_dom and not perf'"
+markers = [
+    "smoke: benchmark smoke tests (Stardust + Hayabusa-2)",
+    "benchmark: physics accuracy benchmarks against published mission values (run with pytest -m benchmark)",
+    "delivery_gate: expensive generated-scenario verification run only through its explicit delivery target.",
+    "flaky_e2e: pre-existing Chrome/mmdc e2e flake; excluded from default sweeps per §14.9. Run with pytest -m flaky_e2e when debugging.",
+    "slow: long-wall-clock tests skippable for rapid iteration.",
+    "phase_lock: historical phase/bundle lock tests (Pxx and Phasexx). Excluded from default sweeps; run with pytest -m phase_lock.",
+    "snapshot: frozen-output and baseline fixture regression tests (high-churn, lower-frequency validation tier).",
+    "graph_snapshot: synthetic graph-to-platform consumed-artifact regression tests.",
+    "ui_dom: browser DOM-contract suites (heavier integration tier).",
+    "perf: machine-sensitive runtime budget assertions (run in dedicated perf tier).",
+    "timeout: compatibility marker for suites that annotate max wall-clock budget.",
+    "baseline_env_owner: the single test that turns a scenario-baseline environment mismatch into a failure; exempt from the autouse skip so the gate cannot go fail-open.",
+]

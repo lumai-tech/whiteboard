@@ -1,0 +1,17 @@
+# _quarto.yml — Quarto project configuration
+# Forces Quarto to use the project venv, not system Python (Pitfall 7 prevention)
+# If using a different venv path, update execute.python below.
+
+project:
+  type: default
+  output-dir: _quarto_output
+
+execute:
+  python: .venv/bin/python
+  execute-dir: project
+
+format:
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: article

@@ -1,0 +1,58 @@
+# data/catalogue/programme/operator_posture.yaml
+#
+# Operator posture per v6/DATA-MODEL.md §2.2 (CONTEXT D-26).
+# Drawn from CAA PRE-APPLICATION MEETING PACK §2.6 (orbital parameters)
+# and §3.1–§3.3 (per-mission licensing classification).
+#
+# Consumed by: app/views/programme_overview.py (Plan 27-07) +
+#              app/components/mission_tile.py (Plan 27-05)
+
+postures:
+  M1:
+    operator_class: payload_customer
+    space_object_owner: third_party_host
+    deorbit_authority: third_party_host
+    recovery_authority: none
+    recovery_mode: ocean_splashdown_non_required
+    licensing_class_uk: ambiguous           # CAA §3.1 outcomes A/B/C/D
+    licensing_outcomes:
+      - id: A
+        label: "Full licensing (Ch.6 + Ch.8)"
+      - id: B
+        label: "Orbital only (Ch.6)"
+      - id: C
+        label: "Neither (payload customer)"
+      - id: D
+        label: "OSA only"
+    # Programme-Overview tile content (CONTEXT D-20)
+    tile_summary:
+      operator: "Payload customer"
+      deorbit: "Host de-orbit"
+      recovery: "Ocean splashdown"
+      duration: "~30 days"
+
+  M2:
+    operator_class: capsule_operator
+    space_object_owner: lumai
+    deorbit_authority: lvo_upper_stage
+    recovery_authority: none
+    recovery_mode: non_recoverable
+    licensing_class_uk: ambiguous           # CAA §3.2 Q6–Q9
+    tile_summary:
+      operator: "Capsule operator"
+      deorbit: "LVO de-orbit"
+      recovery: "Non-recoverable"
+      duration: "Minutes to hours"
+
+  M3:
+    operator_class: spacecraft_operator
+    space_object_owner: lumai
+    deorbit_authority: lumai_capsule
+    recovery_authority: lumai
+    recovery_mode: azores_controlled
+    licensing_class_uk: unambiguous_ch6_ch8
+    tile_summary:
+      operator: "Spacecraft operator"
+      deorbit: "Lumai Δv"
+      recovery: "Azores recovery"
+      duration: "~90 days"

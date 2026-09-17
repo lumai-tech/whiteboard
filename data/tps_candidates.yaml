@@ -1,0 +1,54 @@
+# TPS candidate library from workbook_spec_v2.json sheets.03_TPS_Candidates
+# All values locked per CONTEXT.md D-16
+# Field names match knowledge/thermal.py hybrid_hbi_recession() material dict keys
+
+tps_candidates:
+  - name: PICA_family
+    density_kg_m3: 270
+    k_W_mK: 0.06
+    cp_J_kgK: 1200
+    H_abl_J_kg: 2800000
+    emissivity: 0.88
+    surface_T_K: 1450
+    min_gauge_m: 0.008
+    bondline_m: 0.003
+
+  - name: Avcoat_family
+    density_kg_m3: 512
+    k_W_mK: 0.11
+    cp_J_kgK: 1250
+    H_abl_J_kg: 2300000
+    emissivity: 0.84
+    surface_T_K: 1300
+    min_gauge_m: 0.010
+    bondline_m: 0.004
+
+  - name: SIRCA_family
+    density_kg_m3: 300
+    k_W_mK: 0.08
+    cp_J_kgK: 1150
+    H_abl_J_kg: 2000000
+    emissivity: 0.85
+    surface_T_K: 1100
+    min_gauge_m: 0.010
+    bondline_m: 0.003
+
+  - name: CarbonPhenolic_ref
+    density_kg_m3: 650
+    k_W_mK: 0.15
+    cp_J_kgK: 1300
+    H_abl_J_kg: 2100000
+    emissivity: 0.82
+    surface_T_K: 1250
+    min_gauge_m: 0.012
+    bondline_m: 0.004
+
+  - name: Reusable_Ceramic_Tile
+    density_kg_m3: 144
+    k_W_mK: 0.045
+    cp_J_kgK: 1000
+    H_abl_J_kg: 500000
+    emissivity: 0.90
+    surface_T_K: 1600
+    min_gauge_m: 0.012
+    bondline_m: 0.004

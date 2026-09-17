@@ -1,0 +1,150 @@
+# data/catalogue/system/M1/allocations.yaml
+# Phase 28 / Plan 06 — M1 System Design content set B
+# Source: lumai-m1-design-description.md §8.1 (Allocation Table)
+# Source SHA-256 prefix: e9980f172bda892a
+# Schema: schema/system_architecture_schema.py — Allocation
+# Cross-refs: function_id resolves to F-XX (functions.yaml); logical_ids resolves
+# to logical.XX (logical_elements.yaml); physical_ids resolves to physical.XX
+# (physical_elements.yaml). The SystemArchitecture model_validator (Plan 28-01)
+# raises ValidationError on any dangling reference.
+#
+# Function-name → function-ID mapping (DDD §5.2 + §8.1 cross-reference):
+#   "Maintain biological environment"            → F-02
+#   "Support media exchange"                     → F-03
+#   "Observe biology and environment"            → F-04
+#   "Preserve evidence integrity"                → F-07
+#   "Condition and reserve power"                → F-05
+#   "Hold safe state"                            → F-10
+#   "Survive EDL environment"                    → F-08
+#   "Exchange host-facing status and services"   → F-09
+#
+# F-01 (Contain biological payload), F-06 (Maintain timebase and logging), and
+# F-11 (Support post-impact handover) are not directly in DDD §8.1; per
+# Plan 28-06 transcription rule, we only emit rows that appear verbatim in §8.1.
+#
+# Physical-mapping look-up (Plan 28-06 interfaces table):
+#   "Heaters / thermal control hardware, gas-exchange hardware" → clm_electronics + wet_path_hardware
+#   "cartridge", "cartridge fluid interfaces"                   → organoid_cartridge
+#   "sensors", "Sensors"                                        → local_sensors
+#   "CLM control electronics", "CLM electronics"                → clm_electronics
+#   "Reservoirs, valves / pumps / routing hardware"             → wet_path_hardware
+#   "Imaging hardware"                                          → imaging_hardware
+#   "storage", "compute"                                        → compute_storage
+#   "RTC / timebase hardware", "logging software stack"         → compute_storage
+#   "Battery, power conditioning, distribution, brownout..."    → power_chain
+#   "Safe-state logic, power gating, status reporting..."       → safe_state_logic + power_chain + clm_electronics
+#   "Ti enclosure, insulation, TPS front-face interface..."     → su_enclosure + su_insulation_tps
+#   "Power / data / timing / status connectors, ..."            → clm_electronics
+# physical_ids: lists are alphabetised for determinism (CONTEXT D-08).
+
+allocations:
+  - function_id: F-02
+    logical_ids:
+      - logical.environmental_control_manager
+      - logical.wet_path_manager
+      - logical.sample_zone
+    physical_ids:
+      - physical.clm_electronics
+      - physical.local_sensors
+      - physical.organoid_cartridge
+      - physical.wet_path_hardware
+    notes: "Heaters / thermal control hardware, gas-exchange hardware, cartridge, sensors, CLM control electronics"
+    cite:
+      source: "DDD §8.1 — Allocation row 'Maintain biological environment'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Maintain biological environment | Environmental Control Manager, Wet-Path Manager, Sample Zone | Heaters / thermal control hardware, gas-exchange hardware, cartridge, sensors, CLM control electronics
+
+  - function_id: F-03
+    logical_ids:
+      - logical.wet_path_manager
+    physical_ids:
+      - physical.organoid_cartridge
+      - physical.wet_path_hardware
+    notes: "Reservoirs, valves / pumps / routing hardware, cartridge fluid interfaces"
+    cite:
+      source: "DDD §8.1 — Allocation row 'Support media exchange'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Support media exchange | Wet-Path Manager | Reservoirs, valves / pumps / routing hardware, cartridge fluid interfaces
+
+  - function_id: F-04
+    logical_ids:
+      - logical.observability_manager
+      - logical.imaging_manager
+    physical_ids:
+      - physical.clm_electronics
+      - physical.compute_storage
+      - physical.imaging_hardware
+      - physical.local_sensors
+    notes: "Sensors, imaging hardware, CLM electronics, storage"
+    cite:
+      source: "DDD §8.1 — Allocation row 'Observe biology and environment'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Observe biology and environment | Observability Manager, Imaging Manager | Sensors, imaging hardware, CLM electronics, storage
+
+  - function_id: F-07
+    logical_ids:
+      - logical.time_and_evidence_manager
+    physical_ids:
+      - physical.compute_storage
+    notes: "RTC / timebase hardware, compute, storage, logging software stack"
+    cite:
+      source: "DDD §8.1 — Allocation row 'Preserve evidence integrity'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Preserve evidence integrity | Time and Evidence Manager | RTC / timebase hardware, compute, storage, logging software stack
+
+  - function_id: F-05
+    logical_ids:
+      - logical.power_manager
+    physical_ids:
+      - physical.power_chain
+    notes: "Battery, power conditioning, distribution, brownout detection / safing hardware"
+    cite:
+      source: "DDD §8.1 — Allocation row 'Condition and reserve power'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Condition and reserve power | Power Manager | Battery, power conditioning, distribution, brownout detection / safing hardware
+
+  - function_id: F-10
+    logical_ids:
+      - logical.safe_state_manager
+      - logical.power_manager
+      - logical.host_interface_manager
+    physical_ids:
+      - physical.clm_electronics
+      - physical.power_chain
+      - physical.safe_state_logic
+    notes: "Safe-state logic, power gating, status reporting interfaces"
+    cite:
+      source: "DDD §8.1 — Allocation row 'Hold safe state'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Hold safe state | Safe-State Manager, Power Manager, Host Interface Manager | Safe-state logic, power gating, status reporting interfaces
+
+  - function_id: F-08
+    logical_ids:
+      - logical.structure_and_protection_manager
+    physical_ids:
+      - physical.su_enclosure
+      - physical.su_insulation_tps
+    notes: "Ti enclosure, insulation, TPS front-face interface, mounting and restraint system"
+    cite:
+      source: "DDD §8.1 — Allocation row 'Survive EDL environment'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Survive EDL environment | Structure and Protection Manager | Ti enclosure, insulation, TPS front-face interface, mounting and restraint system
+
+  - function_id: F-09
+    logical_ids:
+      - logical.host_interface_manager
+    physical_ids:
+      - physical.clm_electronics
+    notes: "Power / data / timing / status connectors, interface logic, ICD-defined routing"
+    cite:
+      source: "DDD §8.1 — Allocation row 'Exchange host-facing status and services'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Exchange host-facing status and services | Host Interface Manager | Power / data / timing / status connectors, interface logic, ICD-defined routing

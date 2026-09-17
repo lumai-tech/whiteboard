@@ -1,0 +1,72 @@
+# Ground station catalogue (DATA-03 / DATA-06 Phase 14 upgrade)
+# 5-station set: ESOC, Svalbard, Goonhilly (SSO/polar) +
+#   Maspalomas, Kourou (mid/low-latitude — 45-deg Bandwagon coverage).
+# New fields (Phase 14): lat_deg, lon_deg, min_elevation_deg, frequency_bands,
+#   ground_gain_dBi, noise_temp_K — backwards-compatible (existing fields kept).
+# Values at MCR fidelity (Representative, ±20-30%).
+
+ground_stations:
+  - name: "ESOC (Darmstadt)"
+    latitude_deg: 49.87        # backwards-compat alias for existing callers
+    lat_deg: 49.87             # VIS-01 compute_contact_windows() interface (D-02)
+    lon_deg: 8.62
+    min_elevation_deg: 5.0
+    frequency_bands: ["S-band"]
+    ground_gain_dBi: 12.0
+    noise_temp_K: 290
+    pass_duration_min: 8
+    contacts_per_day_at_400km: 3
+    source: "ESA ESOC, Darmstadt, Germany"
+    description: "European Space Operations Centre; primary MCR-relevant ground station"
+
+  - name: "Svalbard (KSAT)"
+    latitude_deg: 78.2         # backwards-compat
+    lat_deg: 78.2
+    lon_deg: 15.4
+    min_elevation_deg: 5.0
+    frequency_bands: ["UHF"]
+    ground_gain_dBi: 12.0
+    noise_temp_K: 290
+    pass_duration_min: 10
+    contacts_per_day_at_400km: 6
+    source: "KSAT Svalbard polar ground station"
+    description: "High-latitude polar station; optimal SSO/polar LEO coverage"
+
+  - name: "Goonhilly (GES)"
+    latitude_deg: 50.05        # backwards-compat
+    lat_deg: 50.05
+    lon_deg: -5.18
+    min_elevation_deg: 5.0
+    frequency_bands: ["S-band"]
+    ground_gain_dBi: 12.0
+    noise_temp_K: 290
+    pass_duration_min: 8
+    contacts_per_day_at_400km: 3
+    source: "Goonhilly Earth Station, Cornwall, UK"
+    description: "UK ground station; southernmost site; MCR risk-disclosure for polar LEO coverage"
+
+  - name: "Maspalomas (ESA)"
+    latitude_deg: 27.73        # backwards-compat
+    lat_deg: 27.73
+    lon_deg: -15.61
+    min_elevation_deg: 5.0
+    frequency_bands: ["S-band"]
+    ground_gain_dBi: 12.0
+    noise_temp_K: 290
+    pass_duration_min: 8
+    contacts_per_day_at_400km: 2
+    source: "ESA ESAC Maspalomas, Canary Islands, Spain"
+    description: "Low-latitude ESA station; primary coverage for 45-deg mid-inclination orbits; ~1200 km from Azores recovery zone"
+
+  - name: "Kourou (ESA/CSG)"
+    latitude_deg: 5.24         # backwards-compat
+    lat_deg: 5.24
+    lon_deg: -52.77
+    min_elevation_deg: 5.0
+    frequency_bands: ["S-band"]
+    ground_gain_dBi: 12.0
+    noise_temp_K: 290
+    pass_duration_min: 8
+    contacts_per_day_at_400km: 2
+    source: "ESA/CNES Guiana Space Centre, Kourou, French Guiana"
+    description: "Equatorial station; broad coverage for 45-deg orbits over Atlantic corridor"

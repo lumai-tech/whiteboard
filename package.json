@@ -1,0 +1,6 @@
+{
+  "name": "lumai-whiteboard-dev-deps",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Dev-only npm dependency manifest for the Lumai whiteboard tool."
+}

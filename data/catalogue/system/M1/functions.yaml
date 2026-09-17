@@ -1,0 +1,166 @@
+# data/catalogue/system/M1/functions.yaml
+# Phase 28 / Plan 05 — M1 System Design content set A
+# Source: lumai-m1-design-description.md §5.2 + §5.3
+# Source SHA-256 prefix: e9980f172bda892a
+# Schema: schema/system_architecture_schema.py — Function
+# Inheritance: every entry implicitly mission_specific (Function has no
+# inherited_from field — applies to LogicalElement/PhysicalElement only).
+#
+# Authored verbatim from the DDD §5.2 functional architecture table and
+# §5.3 functional decomposition bullets (CONTEXT D-18). The cite block
+# (CONTEXT D-03) carries source_sha = first 16 hex chars of the live
+# SHA-256 hash of the source file, computed at execute time. The
+# tests/loaders/test_m1_set_a.py gate re-computes that hash on every
+# pytest invocation and raises on drift (CRIT-7 mitigation).
+
+functions:
+  - id: F-01
+    name: Contain biological payload
+    purpose: Maintain the biological sample within the defined biosafety and contamination boundary.
+    decomposition:
+      - define containment boundary
+      - maintain seals
+      - preserve contamination-safe servicing
+      - preserve post-flight handover integrity
+    cite:
+      source: "DDD §5.2 — Function F-01 + §5.3 'Contain biological payload'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-01 | Contain biological payload | Maintain the biological sample within the defined biosafety and contamination boundary.
+        Contain biological payload: define containment boundary, maintain seals, preserve contamination-safe servicing, preserve post-flight handover integrity.
+
+  - id: F-02
+    name: Maintain biological environment
+    purpose: Keep the sample zone within the required biological ambient conditions and continuity envelope.
+    decomposition:
+      - regulate temperature
+      - support CO2 environment
+      - preserve pressure / atmosphere conditions in the biological zone
+      - maintain continuity through dwell and recovery windows
+    cite:
+      source: "DDD §5.2 — Function F-02 + §5.3 'Maintain biological environment'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-02 | Maintain biological environment | Keep the sample zone within the required biological ambient conditions and continuity envelope.
+        Maintain biological environment: regulate temperature, support CO2 environment, preserve pressure / atmosphere conditions in the biological zone, and maintain continuity through dwell and recovery windows.
+
+  - id: F-03
+    name: Support media and gas exchange
+    purpose: Provide fluidic and gas-exchange actions needed to sustain the organoids.
+    decomposition:
+      - store media
+      - route media
+      - actuate exchange sequence
+      - prevent unintended leakage
+      - isolate wet-path from CLM electronics boundary
+    cite:
+      source: "DDD §5.2 — Function F-03 + §5.3 'Support media and gas exchange'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-03 | Support media and gas exchange | Provide fluidic and gas-exchange actions needed to sustain the organoids.
+        Support media and gas exchange: store media, route media, actuate exchange sequence, prevent unintended leakage, and isolate wet-path from CLM electronics boundary.
+
+  - id: F-04
+    name: Observe biological and environmental state
+    purpose: Acquire imaging and sensor observables necessary to interpret the mission.
+    decomposition:
+      - acquire imaging
+      - acquire internal environmental telemetry
+      - acquire phase/state markers
+      - acquire survival-relevant descent/landing trace data where allocated to Lumai
+    cite:
+      source: "DDD §5.2 — Function F-04 + §5.3 'Observe state'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-04 | Observe biological and environmental state | Acquire imaging and sensor observables necessary to interpret the mission.
+        Observe state: acquire imaging, acquire internal environmental telemetry, acquire phase/state markers, and acquire survival-relevant descent/landing trace data where allocated to Lumai.
+
+  - id: F-05
+    name: Condition and distribute power
+    purpose: Supply stable power, reserve margin, and degraded-mode continuity to critical payload loads.
+    decomposition:
+      - regulate input power
+      - allocate reserve
+      - detect brownout
+      - preserve survival loads
+      - enter degraded mode without loss of critical biology-support and logging functions
+    cite:
+      source: "DDD §5.2 — Function F-05 + §5.3 'Condition and distribute power'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-05 | Condition and distribute power | Supply stable power, reserve margin, and degraded-mode continuity to critical payload loads.
+        Condition and distribute power: regulate input power, allocate reserve, detect brownout, preserve survival loads, and enter degraded mode without loss of critical biology-support and logging functions.
+
+  - id: F-06
+    name: Maintain timebase and logging
+    purpose: Timestamp and store all required records for later attribution.
+    decomposition:
+      - own master timebase
+      - synchronize records
+      - log all data types
+      - detect corruption
+      - reconstruct valid datasets
+      - prepare evidence export
+    cite:
+      source: "DDD §5.2 — Function F-06 + §5.3 'Maintain timebase and logging'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-06 | Maintain timebase and logging | Timestamp and store all required records for later attribution.
+        Maintain timebase and logging: own master timebase, synchronize records, log all data types, detect corruption, reconstruct valid datasets, and prepare evidence export.
+
+  - id: F-07
+    name: Preserve evidence integrity
+    purpose: Ensure recoverable, attributable, non-corrupted evidence outputs.
+    decomposition: []
+    cite:
+      source: "DDD §5.2 — Function F-07 (no explicit §5.3 decomposition bullets)"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-07 | Preserve evidence integrity | Ensure recoverable, attributable, non-corrupted evidence outputs.
+
+  - id: F-08
+    name: Survive host-led EDL environment
+    purpose: Withstand the agreed host-provided thermal, structural, attitude, and landing envelope.
+    decomposition:
+      - maintain structural attachment
+      - remain inside the allowed SU bay environment
+      - stay within backface thermal limits
+      - tolerate host-defined impact / dwell conditions
+    cite:
+      source: "DDD §5.2 — Function F-08 + §5.3 'Survive EDL environment'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-08 | Survive host-led EDL environment | Withstand the agreed host-provided thermal, structural, attitude, and landing envelope.
+        Survive EDL environment: maintain structural attachment, remain inside the allowed SU bay environment, stay within backface thermal limits, and tolerate host-defined impact / dwell conditions.
+
+  - id: F-09
+    name: Interface with host system
+    purpose: Exchange power, data, timing, status, and accommodation constraints through the defined boundary.
+    decomposition:
+      - exchange only those quantities formally owned at the interface, with every crossing assigned to a named owner
+    cite:
+      source: "DDD §5.2 — Function F-09 + §5.3 'Interface with host'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-09 | Interface with host system | Exchange power, data, timing, status, and accommodation constraints through the defined boundary.
+        Interface with host: exchange only those quantities formally owned at the interface, with every crossing assigned to a named owner.
+
+  - id: F-10
+    name: Enter and hold safe state
+    purpose: Achieve a safe passive configuration before host burn and through degraded conditions.
+    decomposition: []
+    cite:
+      source: "DDD §5.2 — Function F-10 (no explicit §5.3 decomposition bullets)"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-10 | Enter and hold safe state | Achieve a safe passive configuration before host burn and through degraded conditions.
+
+  - id: F-11
+    name: Support post-impact handover
+    purpose: Maintain the information and state required for recovery interpretation and post-flight analysis.
+    decomposition: []
+    cite:
+      source: "DDD §5.2 — Function F-11 (no explicit §5.3 decomposition bullets)"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        F-11 | Support post-impact handover | Maintain the information and state required for recovery interpretation and post-flight analysis.

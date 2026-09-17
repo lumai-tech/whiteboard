@@ -1,0 +1,16 @@
+{
+  "scenario": {
+    "inclination_deg": 97.5,
+    "casualty_area_m2": 1.1309733552923256,
+    "n_samples": 500,
+    "seed": 42
+  },
+  "ec_mean": 2.1531451e-05,
+  "ec_p5": 5.65e-10,
+  "ec_p50": 1.9792401e-05,
+  "ec_p95": 3.9810579e-05,
+  "ec_p99": 3.9810579e-05,
+  "analysis_version": "6bbf9e9ba77a",
+  "generated_at_git_sha": "4fa03fb9f3b9d15e389ecb0952be7a5741f38800",
+  "_note": "Regenerate via _regenerate_reference() in test_domain_uq_validation.py when ANALYSIS_VERSION changes Ec MC behaviour."
+}

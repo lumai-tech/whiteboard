@@ -1,0 +1,24 @@
+schema_version: "1.0"
+purpose: >
+  Approved screening assumptions for comparing replaceable and reusable TPS on the
+  Integrated Return Vehicle. These values are programme-planning inputs, not a TPS
+  qualification or refurbishment release.
+configurations:
+  replaceable_tps:
+    tps_material_tag: pica_family
+    qualified_reflight_cycles: 1
+    refurbishment_calendar_days: 14.0
+    refurbishment_cost_gbp: 0.0
+    replacement_cost_gbp: 32000.0
+    assumption_status: approved_screening
+    evidence_ref: M3.arch_evidence.tps_arc_jet_qual
+    caveat: Replaceable TPS is a one-flight baseline pending arc-jet qualification.
+  reusable_tps:
+    tps_material_tag: reusable_ceramic_tile
+    qualified_reflight_cycles: 5
+    refurbishment_calendar_days: 21.0
+    refurbishment_cost_gbp: 12000.0
+    replacement_cost_gbp: 32000.0
+    assumption_status: approved_screening
+    evidence_ref: M3.arch_evidence.tps_arc_jet_qual
+    caveat: Reflight-cycle count and refurbishment burden require coupon, arc-jet, and bondline inspection evidence.

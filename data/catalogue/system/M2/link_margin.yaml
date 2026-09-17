@@ -1,0 +1,19 @@
+# P48 link_margin catalogue — M2 Stage_Ride (architecture=stage_ride).
+#
+# Stage_Ride: capsule rides the launch upper stage and reenters
+# shortly after deployment. No prolonged on-orbit segment; the
+# "link margin" substrate captures the brief telemetry link during
+# the deorbit/descent window via the upper-stage radio.
+#
+# Loader: app.domain.comms.load_link_margin_catalogue.
+
+architecture: stage_ride
+mission_id: M2
+assumption_class: "first_pass_scoping"
+
+freq_MHz: 2245.0          # S-band telemetry (upper-stage standard)
+eirp_dBW: 8.0             # upper-stage telemetry tx (higher than cubesat)
+gt_dB_K: 5.0              # SLE-augmented ground-station G/T (S-band)
+data_rate_kbps: 32.0      # stage telemetry downlink rate
+range_km: 2000.0          # entry-window slant range
+eb_n0_req_dB: 10.0

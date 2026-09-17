@@ -1,0 +1,79 @@
+# Power mode catalogue (DATA-04, PHYS-32)
+# Phase 3 extends this to the ConOps-complete mode set used by the
+# active platform path power ledger. Duty cycles are fractions of the
+# representative orbit/use cycle and should sum to 1.0.
+# thermal_case_link declares which thermal case heater duty is mapped
+# into this mode's heater draw (installed_heater_W * duty(case)).
+
+power_modes:
+  - mode: launch_off
+    duty_cycle_frac: 0.02
+    active_subsystems: [bus, adcs, comms]
+    regime: transition
+    thermal_case_link:
+      case_id: D2
+      provenance: standard_case_catalogue.D2
+    description: "Launch/injection keep-alive and early checkout before payload commissioning."
+
+  - mode: deployment
+    duty_cycle_frac: 0.03
+    active_subsystems: [bus, adcs, comms, heater]
+    regime: transition
+    thermal_case_link:
+      case_id: D1
+      provenance: standard_case_catalogue.D1
+    description: "Separation deployment and bus checkout with heater-enabled stabilization."
+
+  - mode: detumble
+    duty_cycle_frac: 0.05
+    active_subsystems: [bus, adcs, comms, heater]
+    regime: daylight
+    thermal_case_link:
+      case_id: X1
+      provenance: standard_case_catalogue.X1
+    description: "Post-deploy attitude stabilization with comms beaconing and thermal hold."
+
+  - mode: commissioning
+    duty_cycle_frac: 0.10
+    active_subsystems: [bus, adcs, comms, payload, heater]
+    regime: daylight
+    thermal_case_link:
+      case_id: X1
+      provenance: standard_case_catalogue.X1
+    description: "Commissioning operations with payload bring-up and interface verification."
+
+  - mode: nominal_science
+    duty_cycle_frac: 0.35
+    active_subsystems: [bus, adcs, payload, heater]
+    regime: daylight
+    thermal_case_link:
+      case_id: C1
+      provenance: standard_case_catalogue.C1
+    description: "Nominal science acquisition with payload and thermal control active."
+
+  - mode: eclipse
+    duty_cycle_frac: 0.20
+    active_subsystems: [bus, adcs, heater]
+    regime: eclipse
+    thermal_case_link:
+      case_id: X2
+      provenance: standard_case_catalogue.X2
+    description: "Eclipse operations with payload reduced/off and heater demand dominant."
+
+  - mode: comms_pass
+    duty_cycle_frac: 0.15
+    active_subsystems: [bus, adcs, comms, payload, heater]
+    regime: daylight
+    thermal_case_link:
+      case_id: H1
+      provenance: standard_case_catalogue.H1
+    description: "High-rate comms pass concurrent with payload operations (peak power driver)."
+
+  - mode: safe
+    duty_cycle_frac: 0.10
+    active_subsystems: [bus, adcs, comms, heater]
+    regime: eclipse
+    thermal_case_link:
+      case_id: X2
+      provenance: standard_case_catalogue.X2
+    description: "Safe-mode survival posture: payload off, comms beacon, thermal hold."

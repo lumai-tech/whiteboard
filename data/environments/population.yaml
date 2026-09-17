@@ -1,0 +1,25 @@
+zones:
+  - id: uttr_impact_zone
+    name: "Utah Test and Training Range — primary impact zone"
+    centre_lat_deg: 40.18
+    centre_lon_deg: -113.46
+    radius_km: 50.0
+    population_density_per_km2: 0.0
+    source: "DoD UTTR range documentation; confirmed unpopulated exclusion zone"
+    confidence: HIGH
+  - id: uttr_surrounding
+    name: "Tooele and Juab Counties — surrounding region"
+    centre_lat_deg: 40.18
+    centre_lon_deg: -113.46
+    radius_km: 200.0
+    population_density_per_km2: 2.1
+    source: "US Census Bureau TIGER/Line 2020 — Tooele County block-level data"
+    confidence: HIGH
+  - id: azores_santa_maria
+    name: "Santa Maria Island, Azores — maritime recovery zone"
+    centre_lat_deg: 36.97
+    centre_lon_deg: -25.17
+    radius_km: 50.0
+    population_density_per_km2: 12.4
+    source: "INE Portugal Census 2021 — Santa Maria municipality data"
+    confidence: HIGH

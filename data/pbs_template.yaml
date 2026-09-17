@@ -1,0 +1,63 @@
+# Product Breakdown Structure (PBS) template (DATA-05 / Phase 16 / D-02)
+# Mass-tracking peer to data/wbs_template.yaml (cost). One row per LAP
+# standard subsystem; consumed by Phase 8 hardware_selection.py PBS table
+# and knowledge/cost_v2.compute_bottomup() for verification-burden lookup.
+#
+# Phase 16 fields (D-02):
+#   acquisition_type: cots | heritage | adapted | custom | novel_critical
+#   coupling_index:   1–5 (programme-assessed integration coupling score)
+#   concept_overrides: optional per-concept override block (e.g. Free_Flyer)
+#
+# TRL values are MCR-fidelity placeholders representing typical maturity
+# for these subsystem categories at the LAP design point.
+
+pbs_template:
+  - id: PBS-01
+    subsystem: structure
+    trl: 9
+    acquisition_type: custom
+    coupling_index: 2
+  - id: PBS-02
+    subsystem: TPS
+    trl: 6
+    acquisition_type: novel_critical
+    coupling_index: 3
+  - id: PBS-03
+    subsystem: ADCS
+    trl: 9
+    acquisition_type: cots
+    coupling_index: 1
+  - id: PBS-04
+    subsystem: comms
+    trl: 9
+    acquisition_type: cots
+    coupling_index: 1
+  - id: PBS-05
+    subsystem: power
+    trl: 9
+    acquisition_type: cots
+    coupling_index: 1
+    concept_overrides:
+      Free_Flyer:
+        acquisition_type: adapted
+        coupling_index: 2
+  - id: PBS-06
+    subsystem: thermal
+    trl: 8
+    acquisition_type: adapted
+    coupling_index: 2
+  - id: PBS-07
+    subsystem: harness
+    trl: 9
+    acquisition_type: custom
+    coupling_index: 3
+  - id: PBS-08
+    subsystem: recovery
+    trl: 6
+    acquisition_type: adapted
+    coupling_index: 2
+  - id: PBS-09
+    subsystem: payload
+    trl: 5
+    acquisition_type: novel_critical
+    coupling_index: 2

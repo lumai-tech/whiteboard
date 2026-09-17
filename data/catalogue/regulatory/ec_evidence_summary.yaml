@@ -1,0 +1,149 @@
+# P40B Ec evidence summary — CAA pre-application pack annex (source of truth).
+#
+# Locked at P40B Bundle A close (2026-06-16). 4 entries:
+#   1 destructive bounding (M1 Hosted IOD)  via P40 deterministic_ablation_saturation
+#   3 recovery completeness (M3 FF variants) via P40B recovery_completeness_pd_1
+#
+# Stage Ride (M2) does NOT appear as a separate entry — the M1 destructive
+# ablation-bounding pattern applies to its destructive entry conceptually;
+# the closure-table cell (stage_ride, expected_casualties) is N/A
+# "no recovery segment" per the _NA_RULES override in app/domain/closure.py.
+#
+# This file is the SOURCE OF TRUTH. The companion Markdown artefact at
+# `CAA/ec_evidence_table.md` is auto-rendered by `tools/render_ec_table.py`
+# (run via `make render-ec-table`). If this YAML changes, the Markdown
+# must be regenerated — the render is deterministic and any drift between
+# the two artefacts is a process error, not a content shift.
+#
+# Per P40B D1=a authorisation: ec_bound = 0.0 for the recovery branch is
+# a DESIGN UPPER BOUND under Pd=1.0 mission-design assurance — NOT a
+# measured zero. The substance of the regulatory argument is the design-
+# assurance evidence chain (TPS qualification, parachute reliability,
+# ops procedures), NOT the casualty formula numeric evaluation.
+
+version: "P40B-1"
+
+threshold:
+  value: 1.0e-4
+  source: "NASA-STD-8719.14A §4.7.2 (FAA / IADC casualty risk threshold)"
+  source_url: "https://standards.nasa.gov/standard/nasa/nasa-std-871914"
+
+entries:
+
+  - architecture: hosted_cubelab_iod
+    mission_id: M1
+    method: deterministic_ablation_saturation
+    method_note: ""
+    evidence_quality: PRELIMINARY
+    ec_bound: 2.153e-5
+    bound_margin_factor: 4.6
+    pd: ~              # not applicable for destructive case (vehicle ablates fully)
+    pp: ~              # not applicable for destructive case
+    ac_m2: 1.131
+    ac_source: "π·R_human² with R_human = 0.6 m (NASA-STD-8719.14A §4.7.2)"
+    rho_pop_strategy: "FAA orbit-track P95 + inner-MC ρ_pop average"
+    rho_pop_status: COMPUTED
+    rho_pop_pending: ~
+    rationale: >-
+      M1 destructive entry with ablation ratio 87.9× (deep saturation
+      regime). Ec is bounded above by π·R_human² × ρ_pop_mean via
+      ablation saturation; mass/area ratio guarantees full vehicle
+      consumption (surviving fragment radius = 0). The bounding
+      rationale is a SATURATION-HEADROOM argument (robustness across
+      h_abl uncertainty), NOT a directional-conservatism claim about
+      the exact effective ablation enthalpy. See P40 EXECUTION block
+      + destructive_reentry_materials.md for the full TRB defense
+      surface.
+    mission_design_decision: "Hosted_IOD baseline — destructive entry via natural decay; no recovery segment"
+    source_path: "app/domain/uq/ec_pipeline.py::compute_ec_pipeline (M1 branch)"
+
+  - architecture: free_flyer_tug
+    mission_id: M3
+    method: recovery_completeness_pd_1
+    method_note: >-
+      Pd=1.0 design assurance; no independent Ac×ρ_pop evaluation
+      performed. ec_bound=0.0 is a DESIGN UPPER BOUND under
+      recovery-completeness — NOT a measured zero.
+    evidence_quality: PRELIMINARY
+    ec_bound: 0.0
+    bound_margin_factor: .inf
+    pd: 1.0
+    pp: 0.0            # design intent constrains Pp→0 (recovery zone targeted)
+    ac_m2: 1.131
+    ac_source: "π·R_human² with R_human = 0.6 m (NASA-STD-8719.14A §4.7.2)"
+    rho_pop_strategy: "Open-ocean Pacific recovery OR UTTR depending on D-Orbit ION targeting envelope"
+    rho_pop_status: OPEN
+    rho_pop_pending: "D-Orbit confirms targeting spec"
+    rationale: >-
+      Recovery architecture (free_flyer_tug). Vehicle is designed for
+      controlled entry, descent, and landing via TPS + parachute
+      recovery; targeting commitment is D-Orbit-led (independent
+      spacecraft, ION-class tug). Pd=1.0 by mission design. The
+      regulatory argument is the design-assurance evidence chain
+      (TPS qualification, parachute reliability, ops procedures,
+      contingency analysis), NOT the casualty formula numeric
+      evaluation. ρ_pop bounding zone is OPEN pending D-Orbit
+      closure; carries catalogue-OPEN pattern (value=null + pending
+      closing action) per feedback_data_vs_evidence_layers memory.
+    mission_design_decision: "Free_Flyer_Tug — D-Orbit ION-class tug + Lumai payload; recovery via TPS + parachute"
+    source_path: "app/domain/uq/ec_pipeline.py::compute_ec_pipeline (M3 + architecture=free_flyer_tug)"
+
+  - architecture: free_flyer_bus
+    mission_id: M3
+    method: recovery_completeness_pd_1
+    method_note: >-
+      Pd=1.0 design assurance; no independent Ac×ρ_pop evaluation
+      performed. ec_bound=0.0 is a DESIGN UPPER BOUND under
+      recovery-completeness — NOT a measured zero.
+    evidence_quality: PRELIMINARY
+    ec_bound: 0.0
+    bound_margin_factor: .inf
+    pd: 1.0
+    pp: 0.0
+    ac_m2: 1.131
+    ac_source: "π·R_human² with R_human = 0.6 m (NASA-STD-8719.14A §4.7.2)"
+    rho_pop_strategy: "UTTR West Range (recovery zone overflight; ρ_pop ≈ 0 in target landing ellipse)"
+    rho_pop_status: PRELIMINARY
+    rho_pop_pending: ~
+    rationale: >-
+      Recovery architecture (free_flyer_bus, primary commercial bus
+      variant). Vehicle returns intact via TPS + parachute recovery
+      to UTTR West Range. Pd=1.0 by mission design. The regulatory
+      argument is the design-assurance evidence chain (TPS
+      qualification, parachute reliability, ops procedures); these
+      are owned partly by the bus provider, requiring engagement
+      coordination. Independent Ac × ρ_pop evaluation not performed
+      at Phase A; UTTR bounding is the canonical recovery-zone
+      assumption.
+    mission_design_decision: "Free_Flyer_Bus — commercial-bus-hosted; recovery via TPS + parachute to UTTR"
+    source_path: "app/domain/uq/ec_pipeline.py::compute_ec_pipeline (M3 + architecture=free_flyer_bus)"
+
+  - architecture: free_flyer_inhouse
+    mission_id: M3
+    method: recovery_completeness_pd_1
+    method_note: >-
+      Pd=1.0 design assurance; no independent Ac×ρ_pop evaluation
+      performed. ec_bound=0.0 is a DESIGN UPPER BOUND under
+      recovery-completeness — NOT a measured zero.
+    evidence_quality: PRELIMINARY
+    ec_bound: 0.0
+    bound_margin_factor: .inf
+    pd: 1.0
+    pp: 0.0
+    ac_m2: 1.131
+    ac_source: "π·R_human² with R_human = 0.6 m (NASA-STD-8719.14A §4.7.2)"
+    rho_pop_strategy: "UTTR West Range (recovery zone overflight; ρ_pop ≈ 0 in target landing ellipse)"
+    rho_pop_status: PRELIMINARY
+    rho_pop_pending: ~
+    rationale: >-
+      Recovery architecture (free_flyer_inhouse). Vehicle returns
+      intact via TPS + parachute recovery to UTTR West Range.
+      Pd=1.0 by mission design. The in-house architecture carries
+      the LOWEST programme risk for design-assurance evidence because
+      Lumai owns all evidence sources (TPS qualification campaign,
+      parachute reliability spec, ops procedures) without external
+      engagement dependencies. Independent Ac × ρ_pop evaluation
+      not performed at Phase A; UTTR bounding is the canonical
+      recovery-zone assumption.
+    mission_design_decision: "Free_Flyer_Inhouse — Lumai operator of record end-to-end; recovery via TPS + parachute to UTTR"
+    source_path: "app/domain/uq/ec_pipeline.py::compute_ec_pipeline (M3 + architecture=free_flyer_inhouse)"

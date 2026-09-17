@@ -1,0 +1,46 @@
+architectures:
+  - tag: stage_ride
+    commanding_authority: rocket_lab
+    ground_station_model: shared
+    contact_windows_per_day: null
+    anomaly_response_required: false
+    team_headcount_fte: 0.5
+    recovery_vessel_required: false
+    recovery_lead_time_days: null
+    ops_cost_gbp: null
+  - tag: hosted_cubelab_iod
+    commanding_authority: host_operator
+    ground_station_model: shared
+    contact_windows_per_day: null
+    anomaly_response_required: false
+    team_headcount_fte: 0.25
+    recovery_vessel_required: false
+    recovery_lead_time_days: null
+    ops_cost_gbp: null
+  - tag: free_flyer_tug
+    commanding_authority: lumai
+    ground_station_model: svalbard_ksat
+    contact_windows_per_day: 4.5
+    anomaly_response_required: true
+    team_headcount_fte: 2.0
+    recovery_vessel_required: true
+    recovery_lead_time_days: 90
+    ops_cost_gbp: null
+  - tag: free_flyer_bus
+    commanding_authority: tbd
+    ground_station_model: tbd
+    contact_windows_per_day: null
+    anomaly_response_required: null
+    team_headcount_fte: null
+    recovery_vessel_required: true
+    recovery_lead_time_days: 90
+    ops_cost_gbp: null
+  - tag: free_flyer_inhouse
+    commanding_authority: lumai
+    ground_station_model: svalbard_ksat
+    contact_windows_per_day: 4.5
+    anomaly_response_required: true
+    team_headcount_fte: 3.25
+    recovery_vessel_required: true
+    recovery_lead_time_days: 90
+    ops_cost_gbp: null

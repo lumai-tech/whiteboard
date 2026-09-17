@@ -1,0 +1,74 @@
+# data/catalogue/programme/capability_staircase.yaml
+#
+# Capability staircase per v6/DATA-MODEL.md §2.1.
+# Typed entries (CONTEXT D-24): each entry has type=validation_objective | capability.
+# Content drawn from CAA pack §2.2 + DDD validation objectives (CONTEXT D-25).
+#
+# Consumed by: app/views/programme_overview.py (Plan 27-07)
+
+staircase:
+  M1:
+    inherited_from: null            # M1 is the base of the staircase
+    entries:
+      - type: validation_objective
+        id: m1_su_thermal
+        title: "SU thermal survivability"
+        description: "Validate Ti/Pyrogel + cork TPS through host-led re-entry"
+      - type: validation_objective
+        id: m1_data_chain
+        title: "Iridium science data chain"
+        description: "Validate post-re-entry telemetry path"
+      - type: validation_objective
+        id: m1_biology_survival
+        title: "Biology payload survival"
+        description: "Validate organoid survival across all mission phases"
+      - type: capability
+        id: m1_passive_su
+        title: "Passive SU design"
+      - type: capability
+        id: m1_iridium_modem
+        title: "Iridium post-re-entry telemetry"
+
+  M2:
+    inherited_from: M1              # M2 inherits all M1 entries by default
+    entries:
+      - type: validation_objective
+        id: m2_stage_separation
+        title: "Stage separation at EIP"
+      - type: validation_objective
+        id: m2_freeflight_entry
+        title: "Capsule free-flight re-entry"
+      - type: validation_objective
+        id: m2_entry_telemetry
+        title: "Re-entry telemetry through blackout"
+      - type: capability
+        id: m2_lumai_capsule
+        title: "Lumai-owned re-entry capsule"
+      - type: capability
+        id: m2_separation_mechanism
+        title: "EIP separation mechanism"
+      - type: capability
+        id: m2_acs_post_separation
+        title: "Capsule ACS post-separation (TBC)"
+
+  M3:
+    inherited_from: M2              # M3 inherits all M2 entries (transitively M1)
+    entries:
+      - type: validation_objective
+        id: m3_full_biology
+        title: "90-day in-orbit biology mission"
+      - type: validation_objective
+        id: m3_controlled_recovery
+        title: "Controlled de-orbit to Azores"
+      - type: validation_objective
+        id: m3_sample_return
+        title: "Physical sample return"
+      - type: capability
+        id: m3_bus_ops
+        title: "Lumai spacecraft bus operations"
+      - type: capability
+        id: m3_deorbit_propulsion
+        title: "Capsule-integrated de-orbit Δv (~70–90 m/s)"
+      - type: capability
+        id: m3_recovery_chain
+        title: "Recovery, custody, lab-handover chain"

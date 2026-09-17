@@ -1,0 +1,253 @@
+# data/catalogue/system/M1/logical_elements.yaml
+# Phase 28 / Plan 05 — M1 System Design content set A
+# Source: lumai-m1-design-description.md §6.2 + §6.3
+# Source SHA-256 prefix: e9980f172bda892a
+# Schema: schema/system_architecture_schema.py — LogicalElement
+# Inheritance: all entries inherit from mission-specific scope (Phase 28 — no _common yet, CONTEXT D-31).
+#
+# `manages:` cross-references resolve to Function IDs from functions.yaml; the
+# SystemArchitecture model_validator (Plan 28-01) raises ValidationError on any
+# dangling reference. `receives:` / `sends:` encode the DDD §6.3 Logical
+# Interaction Narrative verbatim (CONTEXT D-20 + ISSUE-04) so the Logical BDD
+# (Plan 28-08) has real edges to draw and is not a flat alphabetical row.
+# `position_hint:` per CONTEXT D-20 + DDD §6.3 layer ordering.
+
+logical_elements:
+  - id: logical.sample_zone
+    name: Sample Zone
+    description: the logical locus of biological viability and science value.
+    manages:
+      - F-01
+      - F-02
+    # DDD §6.3 — "The Sample Zone is served by the Wet-Path Manager and
+    # Environmental Control Manager." Containment Boundary Manager wraps the
+    # Sample Zone per §6.2 + §6.3 boundary discipline; Power Manager supplies
+    # all active logical elements. Sample Zone is "measured" by
+    # Observability/Imaging — the BDD edge is sample_zone -> measure-feeds.
+    receives:
+      - logical.wet_path_manager
+      - logical.environmental_control_manager
+      - logical.containment_boundary_manager
+      - logical.power_manager
+    sends:
+      - logical.observability_manager
+      - logical.imaging_manager
+    inherited_from: mission_specific
+    position_hint: 0
+    cite:
+      source: "DDD §6.2 — Sample Zone (item 1)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "1. Sample Zone – the logical locus of biological viability and science value."
+
+  - id: logical.containment_boundary_manager
+    name: Containment Boundary Manager
+    description: the logical mechanism by which the biological payload remains isolated from the external environment and servicing actions.
+    manages:
+      - F-01
+    # DDD §6.3 — Containment boundary wraps the Sample Zone.
+    receives: []
+    sends:
+      - logical.sample_zone
+    inherited_from: mission_specific
+    position_hint: 1
+    cite:
+      source: "DDD §6.2 — Containment Boundary Manager (item 2)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "2. Containment Boundary Manager – the logical mechanism by which the biological payload remains isolated from the external environment and servicing actions."
+
+  - id: logical.wet_path_manager
+    name: Wet-Path Manager
+    description: the logical element that stores, routes, meters, and isolates media / fluids / gas exchange.
+    manages:
+      - F-03
+    # DDD §6.3 — "The Sample Zone is served by the Wet-Path Manager ..."
+    # Safe-State Manager interacts with Wet-Path Manager to place SU into
+    # passive state. Power Manager supplies all active logical elements.
+    receives:
+      - logical.power_manager
+      - logical.safe_state_manager
+    sends:
+      - logical.sample_zone
+    inherited_from: mission_specific
+    position_hint: 2
+    cite:
+      source: "DDD §6.2 — Wet-Path Manager (item 3)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "3. Wet-Path Manager – the logical element that stores, routes, meters, and isolates media / fluids / gas exchange."
+
+  - id: logical.environmental_control_manager
+    name: Environmental Control Manager
+    description: the logical element that regulates temperature and other local ambient conditions in the biological zone.
+    manages:
+      - F-02
+    # DDD §6.3 — "... Environmental Control Manager" serves the Sample Zone.
+    # Safe-State Manager interacts with Environmental Control Manager.
+    # Power Manager supplies all active logical elements.
+    receives:
+      - logical.power_manager
+      - logical.safe_state_manager
+    sends:
+      - logical.sample_zone
+    inherited_from: mission_specific
+    position_hint: 3
+    cite:
+      source: "DDD §6.2 — Environmental Control Manager (item 4)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "4. Environmental Control Manager – the logical element that regulates temperature and other local ambient conditions in the biological zone."
+
+  - id: logical.observability_manager
+    name: Observability Manager
+    description: the logical element that converts CTQs and mission questions into measurements, images, and state estimates.
+    manages:
+      - F-04
+    # DDD §6.3 — "The Observability Manager and Imaging Manager measure the
+    # Sample Zone and feed data to the Time and Evidence Manager".
+    # Power Manager supplies all active logical elements.
+    receives:
+      - logical.sample_zone
+      - logical.power_manager
+    sends:
+      - logical.time_and_evidence_manager
+    inherited_from: mission_specific
+    position_hint: 4
+    cite:
+      source: "DDD §6.2 — Observability Manager (item 5)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "5. Observability Manager – the logical element that converts CTQs and mission questions into measurements, images, and state estimates."
+
+  - id: logical.imaging_manager
+    name: Imaging Manager
+    description: the logical element that performs image acquisition scheduling, exposure control, and image transfer into the evidence chain.
+    manages:
+      - F-04
+    # DDD §6.3 — "... Imaging Manager measure the Sample Zone and feed data
+    # to the Time and Evidence Manager".
+    # Power Manager supplies all active logical elements.
+    receives:
+      - logical.sample_zone
+      - logical.power_manager
+    sends:
+      - logical.time_and_evidence_manager
+    inherited_from: mission_specific
+    position_hint: 5
+    cite:
+      source: "DDD §6.2 — Imaging Manager (item 6)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "6. Imaging Manager – the logical element that performs image acquisition scheduling, exposure control, and image transfer into the evidence chain."
+
+  - id: logical.power_manager
+    name: Power Manager
+    description: the logical element that conditions power, allocates reserve, and drives degraded-power behaviour.
+    manages:
+      - F-05
+    # DDD §6.3 — "The Power Manager supplies all active logical elements ..."
+    # Host Interface Manager mediates host-facing power exchange (power into
+    # the Lumai side). Safe-State Manager interacts with Power Manager.
+    receives:
+      - logical.host_interface_manager
+      - logical.safe_state_manager
+    sends:
+      - logical.sample_zone
+      - logical.wet_path_manager
+      - logical.environmental_control_manager
+      - logical.observability_manager
+      - logical.imaging_manager
+      - logical.time_and_evidence_manager
+      - logical.host_interface_manager
+      - logical.safe_state_manager
+    inherited_from: mission_specific
+    position_hint: 6
+    cite:
+      source: "DDD §6.2 — Power Manager (item 7)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "7. Power Manager – the logical element that conditions power, allocates reserve, and drives degraded-power behaviour."
+
+  - id: logical.time_and_evidence_manager
+    name: Time and Evidence Manager
+    description: the logical element that owns timebase, logging, integrity checks, reconstruction, and packaging of evidence.
+    manages:
+      - F-06
+      - F-07
+    # DDD §6.3 — Observability + Imaging "feed data to the Time and Evidence
+    # Manager". Host Interface Manager is the host-side data crossing.
+    # Power Manager supplies all active logical elements.
+    receives:
+      - logical.observability_manager
+      - logical.imaging_manager
+      - logical.power_manager
+      - logical.host_interface_manager
+    sends:
+      - logical.host_interface_manager
+    inherited_from: mission_specific
+    position_hint: 7
+    cite:
+      source: "DDD §6.2 — Time and Evidence Manager (item 8)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "8. Time and Evidence Manager – the logical element that owns timebase, logging, integrity checks, reconstruction, and packaging of evidence."
+
+  - id: logical.safe_state_manager
+    name: Safe-State Manager
+    description: the logical element that transitions the SU into passive / survival / pre-burn safe states.
+    manages:
+      - F-10
+    # DDD §6.3 — "The Safe-State Manager interacts with the Power Manager,
+    # Wet-Path Manager, Environmental Control Manager, and Host Interface
+    # Manager to place the SU into the required passive or survival state".
+    # Host Interface Manager mediates the host-led de-orbit trigger.
+    receives:
+      - logical.host_interface_manager
+    sends:
+      - logical.power_manager
+      - logical.wet_path_manager
+      - logical.environmental_control_manager
+      - logical.host_interface_manager
+    inherited_from: mission_specific
+    position_hint: 8
+    cite:
+      source: "DDD §6.2 — Safe-State Manager (item 9)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "9. Safe-State Manager – the logical element that transitions the SU into passive / survival / pre-burn safe states."
+
+  - id: logical.host_interface_manager
+    name: Host Interface Manager
+    description: the logical element that mediates all host-facing electrical, data, timing, and status exchanges.
+    manages:
+      - F-09
+    # DDD §6.3 — "The Host Interface Manager is the sole logical crossing
+    # point between the Lumai payload architecture and the host spacecraft
+    # architecture." Mediates host-facing power, data, timing, status —
+    # bridges Power Manager, Time and Evidence Manager, Safe-State Manager.
+    receives:
+      - logical.power_manager
+      - logical.safe_state_manager
+      - logical.time_and_evidence_manager
+    sends:
+      - logical.power_manager
+      - logical.time_and_evidence_manager
+      - logical.safe_state_manager
+    inherited_from: mission_specific
+    position_hint: 9
+    cite:
+      source: "DDD §6.2 — Host Interface Manager (item 10)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "10. Host Interface Manager – the logical element that mediates all host-facing electrical, data, timing, and status exchanges."
+
+  - id: logical.structure_and_protection_manager
+    name: Structure and Protection Manager
+    description: the logical element that provides packaging, mechanical load path, thermal protection, and coupling to the host environment.
+    manages:
+      - F-08
+      - F-11
+    # DDD §6.3 — "The Structure and Protection Manager does not control
+    # other elements logically, but it constrains them all by providing the
+    # internal volume, structural mounting, thermal path, attachment
+    # boundary, and protection against the host-led EDL environment."
+    # Intentional isolate: constraint envelope, not BDD-edge participant.
+    receives: []
+    sends: []
+    inherited_from: mission_specific
+    position_hint: 10
+    cite:
+      source: "DDD §6.2 — Structure and Protection Manager (item 11)"
+      source_sha: "e9980f172bda892a"
+      verbatim: "11. Structure and Protection Manager – the logical element that provides packaging, mechanical load path, thermal protection, and coupling to the host environment."

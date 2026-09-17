@@ -1,0 +1,157 @@
+# data/catalogue/safety_case/return_vehicle/open_items.yaml
+# P34.Bundle-A — M3 Regulatory Open Items (structured paraphrase).
+# Schema: schema/regulatory_posture_schema.py::OpenItem (list)
+# Source: CAA PRE-APPLICATION MEETING PACK.md (Draft 0.2):
+#   §3.3 — In-house bus backup path note (lines 201) → OI-M3-01
+#   §3.4 — Sequencing (lines 205-211) → OI-M3-02 (shared framing)
+#   §4.1 — LV selection (export-control flow-through) → OI-M3-03
+#   §5.5 — Biological Payload Classification → OI-M3-04 (M3 is THE
+#          biology mission with live-sample recovery — central, not
+#          incidental as in M1)
+#   §5.6 — Safety Case Maturity at Application → OI-M3-05
+#   §5.7 — OSA 1986 applicability → OI-M3-06 (shared framework)
+#
+# Discipline (mirrors P33 M2 catalogue):
+#   - Structured paraphrases of pack §3.3 / §5.x. Verbatim
+#     transcription is in outcomes.yaml + osa_applicability.yaml.
+#   - All system_links use TODO_xref: prefix — no M3-specific
+#     System Design catalogue exists yet.
+#   - Fewer items than M1 (6) or M2 (7) because M3 licensing is
+#     unambiguous (no Q1-Q9 spawning blocking items). M3 carries
+#     6 open items.
+#
+# Note on biosafety positioning:
+#   M1 OI-M1-03 (biosafety classification) is framed as "incidental
+#   to host's primary mission" — M1 has biology but no recovery.
+#   M3 OI-M3-04 is the central biosafety item: M3 is the full
+#   90-day biology mission with live-sample recovery to Azores.
+#   BSL classification + UKHSA / HSE engagement are CDR-blocking.
+
+open_items:
+  - id: OI-M3-01
+    title: "In-house bus dual manufacturer/operator role"
+    category: licensing
+    description: |
+      If Lumai develops and integrates the spacecraft bus in-house
+      (backup path per §2.5 / §3.3), the SIA 2018 safety case scope
+      may broaden because Lumai assumes both the manufacturer role
+      (designing and producing the bus) and the operator role
+      (operating it in orbit). The pack §3.3 closing note explicitly
+      seeks CAA guidance on whether this dual role changes the
+      application requirements compared to the primary path
+      (procuring a commercial bus from an ESPA-class supplier).
+      Resolution gates the in-house backup path's regulatory
+      timeline and may affect overall application strategy.
+    blocking: false
+    next_action: "Resolve §3.3 in-house bus question with CAA in pre-application meeting; if in-house path is selected, factor any broadened safety case scope into the M3 schedule and resource plan."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m3-in-house-bus-path"
+      - "TODO_xref:m3-manufacturer-operator-dual-role"
+    cite: "CAA §3.3 closing note"
+
+  - id: OI-M3-02
+    title: "Application sequencing — single dossier vs separate M1/M2/M3 filings"
+    category: licensing
+    description: |
+      Whether M1, M2, and M3 require separate licence applications or
+      can be addressed within a single application dossier is
+      unresolved per CAA §3.4 (shared with M1 OI-M1-05 and M2
+      OI-M2-07 in framing; M3-specific aspect tracked here). M3 is
+      the structurally clearest of the three — single unambiguous
+      outcome per §3.3 — but a single-dossier approach would couple
+      M3 timing to resolution of M1 + M2 ambiguities. Programme
+      structure (each mission de-risks the next) may favour
+      sequential filings.
+    blocking: false
+    next_action: "Confirm CAA sequencing expectations in pre-application meeting; decide M3 application strategy once §3.4 is resolved."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m3-application-sequencing"
+    cite: "CAA §3.4"
+
+  - id: OI-M3-03
+    title: "Export-control flow-through from LVO selection (M3)"
+    category: export_control
+    description: |
+      ITAR / EAR / UK export-control obligations for M3 flow from the
+      LVO selection (SpaceX Falcon 9 Bandwagon primary; Ariane 6
+      ASAP-6 secondary per §4.1). M3 differs from M1 and M2 in that
+      Lumai owns the spacecraft bus AND operates the full mission
+      including controlled recovery to Azores — Reg 10(2) / 9(5)
+      obligations attach to Lumai as the spacecraft operator AND
+      potentially as the recovery operator. The eventual LVO
+      selection and origin of bus + capsule components determine
+      which export-control regime applies; in-house bus path may
+      add UK export-control obligations on outgoing technology
+      transfers.
+    blocking: true
+    next_action: "Track LVO selection + bus-path decision (primary/backup); assess Lumai's M3 export-control posture per LV and bus path; coordinate with CAA on Reg 10(2) / 9(5) flow-through."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m3-lvo-selection"
+      - "TODO_xref:m3-bus-path-selection"
+      - "TODO_xref:m3-export-control-flow-through"
+    cite: "CAA §4.1 + §5.10"
+
+  - id: OI-M3-04
+    title: "Biological payload classification — live-sample recovery (CDR blocker)"
+    category: biological
+    description: |
+      M3 is the full 90-day biology mission with live-sample
+      recovery to Azores — biosafety classification is structurally
+      central (vs M1 where it was incidental per §5.5). The human
+      iPSC-derived neural organoid payload requires biosafety-
+      authority confirmation (HSE / UKHSA per CAA pack §5.5), and
+      recovery operations require sample-containment protocols that
+      do not apply to M1 (passive uncontrolled re-entry) or M2 (no
+      biology). CAA's interest in biological payload classification
+      for recovered live samples is unclear, as are interactions
+      with Reg 29 safety case scope and any additional mandatory
+      information requirements for recovered-biological-material
+      missions.
+    blocking: true
+    next_action: "Confirm BSL classification with HSE / UKHSA early in M3 planning; coordinate sample-containment protocols with recovery operations plan; flag to CAA in pre-application meeting per §5.5."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m3-biosafety-classification"
+      - "TODO_xref:m3-recovery-sample-containment"
+    cite: "CAA §5.5"
+
+  - id: OI-M3-05
+    title: "Safety case maturity at M3 application"
+    category: safety_case
+    description: |
+      The expected Regulation 29 safety-case maturity at the M3
+      licence application is unclear per CAA §5.6 (shared framing
+      with M1 OI-M1-04). For M3 specifically, the safety case must
+      cover orbital operations (Ch. 6), controlled de-orbit (Ch. 8),
+      atmospheric re-entry, AND recovery operations with live
+      biological samples — broader scope than M1's hosted-payload
+      passive re-entry or M2's expended-capsule non-recovery.
+      Whether the broader scope changes the maturity bar at
+      application drives M3 schedule and resource planning.
+    blocking: false
+    next_action: "Confirm CAA expectations on M3 safety-case maturity at filing in pre-application meeting; clarify whether M3's broader scope (recovery + biology) changes the bar vs M1."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m3-safety-case-maturity"
+    cite: "CAA §5.6"
+
+  - id: OI-M3-06
+    title: "OSA 1986 applicability to M3 (in addition to or instead of SIA)"
+    category: licensing
+    description: |
+      OSA 1986 overseas-activity applicability shared in framing
+      with M1 and M2 (§5.7); M3-specific aspect is whether OSA
+      applies IN ADDITION TO the unambiguous SIA Ch. 6 + Ch. 8
+      licences (vs M1's "in addition to or instead of" framing
+      where SIA chapter applicability is itself uncertain). See
+      osa_applicability.yaml for the structural analysis; this open
+      item tracks the M3-specific CAA dialogue.
+    blocking: true
+    next_action: "Resolve §5.7 OSA applicability with CAA for the M3 spacecraft-operator case; clarify whether OSA layers on top of SIA chapters or is mutually exclusive."
+    mission_links: []
+    system_links:
+      - "TODO_xref:osa-1986-applicability-m3"
+    cite: "CAA §5.7"

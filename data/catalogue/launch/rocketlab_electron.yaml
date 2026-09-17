@@ -1,0 +1,48 @@
+# Rocket Lab Electron launch vehicle — full Product schema replacing Phase 18 stub.
+# CRITICAL: stage_disposal.disposal_alt_km=300 and nominal_disposal_fpa_deg=-1.5 PRESERVED
+# (SHA-256 parity per 18-CONTEXT.md Decision 2 + ARCH-03). Phase 19 SUPPLY-04.
+category: launch_vehicle
+
+suppliers:
+  - tag: rocket_lab
+    entity: "Rocket Lab USA Inc."
+    country: US
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify launch campaign manager and request rideshare T&Cs"
+
+products:
+  - tag: rocketlab_electron
+    supplier_tag: rocket_lab
+    model: "Electron (dedicated small satellite)"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 6500000.0
+    lead_time_weeks: 52
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "Rocket_Lab_Motorised_Separation_System"
+      electrical: "spacecraft_interface_plate"
+      data: "RS422_EGSE"
+      thermal: null
+    performance:
+      nominal_inclination_deg: 97.5
+      inclination_min_deg: 45.0
+      inclination_max_deg: 98.0
+      nominal_altitude_km: 550
+      altitude_min_km: 400
+      altitude_max_km: 1000
+      max_payload_mass_kg: 300
+      launch_site: "LC-1 Mahia NZ"
+      launch_site_lat_deg: -39.26
+      launch_site_lon_deg: 177.87
+      cadence_per_year: 12
+      stage_disposal:
+        disposal_alt_km: 300
+        nominal_disposal_fpa_deg: -1.5
+        fpa_1sigma_deg: 0.3
+        targeting_1sigma_km: 150
+    heritage: "40+ missions flown; dedicated small-sat rideshare pioneer"
+    notes: null

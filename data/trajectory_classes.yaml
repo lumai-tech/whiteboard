@@ -1,0 +1,44 @@
+# Authoritative trajectory class table from workbook_spec_v2.json TrajectoryClassTable
+# All values locked per CONTEXT.md D-15
+# Field names match knowledge/thermal.py hybrid_hbi_recession() parameter keys
+
+trajectory_classes:
+  - name: LEO_Benign
+    entry_velocity_kms: 7.8
+    nominal_efpa_deg: -1.1
+    shallow_deg: -0.8
+    steep_deg: -1.6
+    HBI_Effective_Pulse_s: 240
+    Net_Load_Equivalent_s: 95
+    HBI_CalFactor: 2.2
+    Shear_Coeff: 0.02
+
+  - name: LEO_Nominal
+    entry_velocity_kms: 7.8
+    nominal_efpa_deg: -1.4
+    shallow_deg: -0.9
+    steep_deg: -2.0
+    HBI_Effective_Pulse_s: 220
+    Net_Load_Equivalent_s: 110
+    HBI_CalFactor: 2.5
+    Shear_Coeff: 0.025
+
+  - name: LEO_Harsh
+    entry_velocity_kms: 7.9
+    nominal_efpa_deg: -1.9
+    shallow_deg: -1.2
+    steep_deg: -2.4
+    HBI_Effective_Pulse_s: 180
+    Net_Load_Equivalent_s: 105
+    HBI_CalFactor: 2.8
+    Shear_Coeff: 0.03
+
+  - name: Reference_HighEnergy
+    entry_velocity_kms: 12.8
+    nominal_efpa_deg: -8.2
+    shallow_deg: -7.5
+    steep_deg: -9.0
+    HBI_Effective_Pulse_s: 120
+    Net_Load_Equivalent_s: 70
+    HBI_CalFactor: 3.3
+    Shear_Coeff: 0.04

@@ -1,0 +1,145 @@
+# data/catalogue/regulatory/M1/open_items.yaml
+# Phase 30 / Plan 30-02 — M1 Regulatory Open Items.
+# Schema: schema/regulatory_posture_schema.py::OpenItem (list)
+# Source: CAA PRE-APPLICATION MEETING PACK.md §5 (Draft 0.2):
+#   §5.1 — Hosted-Payload Licensing Framework (lines 250-252)
+#   §5.3 — Passive SU Re-entry Classification (lines 258-260)
+#   §5.5 — Biological Payload Classification (lines 266-272)
+#   §5.6 — Safety Case Maturity at Application (lines 274-279)
+#   §5.7 — Outer Space Act 1986 Applicability (lines 281-283)
+#   §5.10 — Regulation 10(2) / 9(5) Applicability (lines 297-303)
+#
+# Discipline (CONTEXT D-03, D-11, D-12):
+#   - Open items are STRUCTURED paraphrases of pack §5 sections — no
+#     verbatim blocks (per D-03 boundary; full §5.x verbatim transcription
+#     is not in this plan's scope and would duplicate the §5.7 verbatim
+#     already in osa_applicability.yaml).
+#   - Each item declares a `category` (Literal in schema) and `blocking`
+#     bool flag.
+#   - `system_links:` references decision IDs from
+#     data/catalogue/system/M1/decisions.yaml when a semantically matching
+#     DJ-XX exists in the live System Design catalogue; otherwise uses
+#     `TODO_xref:<descriptive-slug>` per Phase 21c convention (CONTEXT
+#     §risks #3). Loader (Plan 30-03) tracks TODO_xref count vs baseline.
+#   - `mission_links:` left empty for now — Mission Design driver IDs
+#     have not yet been published as a public catalogue (CONTEXT D-14:
+#     discovery during plan execution; not all references will resolve).
+#
+# Cross-track verification (performed during plan authoring against
+# data/catalogue/system/M1/decisions.yaml):
+#   - DJ-03 "SU Treated as Passive Through EDL" — RESOLVED (OI-M1-02 §5.3)
+#   - DJ-01 "Hosted-Payload Mission Form" — RESOLVED (OI-M1-01 §5.1)
+#   - DJ-02 "De-orbit and Re-entry Authority Remain Host-Owned" — RESOLVED
+#     (OI-M1-01 §5.1; reinforces hosted-payload posture)
+#   - All other system_links use TODO_xref: prefix.
+
+open_items:
+  - id: OI-M1-01
+    title: "Hosted-payload licensing framework for M1"
+    category: licensing
+    description: |
+      The licensing classification of the hosted-payload configuration
+      (Outcomes A/B/C/D per outcomes.yaml) is unresolved. CAA's
+      interpretation of SIA 2018 against the hosted-payload posture
+      determines which chapters of CAP 2221 apply to Lumai for M1, and
+      whether the OSA 1986 framework applies in addition to or instead of
+      SIA licences. This is the foundational regulatory question for M1
+      and gates host-provider commitment.
+    blocking: true
+    next_action: "Engage CAA in pre-application meeting; secure written response on Q1–Q5 (licensing_questions.yaml)."
+    mission_links: []
+    system_links:
+      - "DJ-01"
+      - "DJ-02"
+    cite: "CAA §5.1"
+
+  - id: OI-M1-02
+    title: "Passive SU re-entry classification (Q3)"
+    category: licensing
+    description: |
+      Whether the SU's passive survival of re-entry (no propulsion, no
+      separation mechanism, no trajectory control) constitutes "return of
+      a space object" under SIA 2018 Ch. 8 / CAP 2221 Ch. 8 is unresolved.
+      The SU has no active de-orbit capability and survives by thermal-
+      protection design alone. CAA's classification of this passive-
+      survival regime against the Ch. 8 return-operator framework gates
+      Outcomes A and B.
+    blocking: true
+    next_action: "Secure CAA position on §3.1 Q3; document SU passive-re-entry safety case."
+    mission_links: []
+    system_links:
+      - "DJ-03"
+    cite: "CAA §5.3"
+
+  - id: OI-M1-03
+    title: "Biological payload classification (BSL-1/2 TBC)"
+    category: biological
+    description: |
+      The provisional BSL-1/2 classification for the human iPSC-derived
+      neural organoid payload requires biosafety-authority confirmation
+      (HSE / UKHSA per CAA pack §5.5). CAA's interest in biosafety
+      classification for re-entering biological material is unclear, as is
+      whether biological payload classification affects the Regulation 29
+      safety case scope or triggers additional mandatory information beyond
+      standard CAP 2221 requirements.
+    blocking: true
+    next_action: "Confirm BSL classification with HSE / UKHSA; flag to CAA in pre-application meeting per §5.5."
+    mission_links: []
+    system_links:
+      - "TODO_xref:biosafety-classification"
+    cite: "CAA §5.5"
+
+  - id: OI-M1-04
+    title: "Safety case maturity at application"
+    category: safety_case
+    description: |
+      The expected level of Regulation 29 safety-case maturity at the M1
+      licence application is unclear per CAA pack §5.6. Whether a safety
+      case architecture document (approach, scope, top-level claims,
+      framework) is sufficient, or whether a full preliminary safety case
+      (complete hazard log, ALARP arguments, safety requirements) is
+      required pre-application, drives M1 schedule and resource planning.
+      Non-blocking: M1 application can be filed once the maturity bar is
+      agreed; the bar itself does not gate other regulatory work.
+    blocking: false
+    next_action: "Confirm CAA expectations on safety-case maturity at filing in pre-application meeting."
+    mission_links: []
+    system_links:
+      - "TODO_xref:safety-case-maturity"
+    cite: "CAA §5.6"
+
+  - id: OI-M1-05
+    title: "OSA 1986 applicability to M1 (Q5)"
+    category: licensing
+    description: |
+      The Outer Space Act 1986 overseas-activity obligation may apply to
+      Lumai as a UK entity procuring foreign-site launch of a UK-connected
+      payload (the SU). Resolution gates Outcome D ("OSA only") and
+      potentially intersects all four outcomes (OSA may apply in addition
+      to or instead of SIA licences). See osa_applicability.yaml for the
+      structural analysis; this open_item tracks the CAA dialogue itself.
+    blocking: true
+    next_action: "Resolve §3.1 Q5 with CAA; cross-reference §5.7 OSA applicability analysis (osa_applicability.yaml)."
+    mission_links: []
+    system_links:
+      - "TODO_xref:osa-1986-applicability"
+    cite: "CAA §5.7"
+
+  - id: OI-M1-06
+    title: "Regulation 10(2) / 9(5) applicability (export control)"
+    category: export_control
+    description: |
+      ITAR / EAR / UK export-control obligations flow from the host
+      provider's launch vehicle selection (Ariane 6 ASAP-6 / SpaceX Falcon 9
+      Bandwagon / Transporter rideshare per CAA pack §4.1). Lumai's
+      obligations under Reg 10(2) / 9(5) depend on the eventual launch
+      vehicle and on the origin of SU components. CAA confirmation needed
+      on whether export-control attaches to Lumai as payload customer when
+      the host provider, not Lumai, contracts the launch.
+    blocking: true
+    next_action: "Track host provider LV selection; assess Lumai's export-control posture per LV; confirm with CAA whether export-control attaches to Lumai as payload customer."
+    mission_links: []
+    system_links:
+      - "TODO_xref:launch-vehicle-selection"
+      - "TODO_xref:host-provider-selection"
+    cite: "CAA §5.10"

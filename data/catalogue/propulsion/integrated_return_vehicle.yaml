@@ -1,0 +1,102 @@
+schema_version: "1.0"
+mission_basis:
+  vehicle_mass_limit_kg: 160.0
+  payload_mass_limit_kg: 40.0
+  total_mass_limit_kg: 200.0
+  orbital_operations_days: 183.0
+  vehicle_non_propulsive_mass_allocation_kg: 110.0
+  generated_power_allocation_W: 750.0
+  power_allocation_basis: Phase-A IRV EPS design allocation; qualification evidence pending
+  downlink:
+    link_type: S-band
+    allocated_downlink_kbps: 100.0
+    contact_windows_per_day: 4.0
+    contact_duration_min: 10.0
+    storage_gb: 32.0
+    source: Phase-A IRV communications design allocation; ground-network coverage validation pending
+
+options:
+  - key: dawn_sd70
+    label: Dawn Aerospace SD70 SatDrive
+    vendor: Dawn Aerospace
+    model: SD70
+    technology: green_bipropellant
+    execution_model: impulsive_burn
+    prop_system: biprop
+    thrust_N: 83.5
+    isp_s: 265.0
+    total_impulse_Ns: 70000.0
+    system_dry_mass_kg: 20.0
+    system_wet_mass_kg: 50.0
+    propellant_mass_kg: 30.0
+    burn_power_W: null
+    power_basis: Manufacturer publishes supply interfaces but not total firing power; EPS closure remains open pending ICD
+    maturity: commercial_turnkey
+    source_url: https://www.dawnaerospace.com/green-propulsion-2025
+    source_title: Dawn Aerospace high-performance satellite propulsion — SD70
+    source_accessed: 2026-07-20
+    source_claim: 70 kN.s total impulse; 20 kg dry / 50 kg wet; five B20 thrusters; 83.5 N assumes all five operate together at the published 16.7 N maximum; system Isp 250–280 s
+
+  - key: exotrail_spaceware_micro
+    label: Exotrail spaceware micro
+    vendor: Exotrail
+    model: spaceware micro
+    technology: hall_effect
+    execution_model: continuous_low_thrust_spiral
+    prop_system: hall_effect
+    thrust_N: 0.007
+    isp_s: 1000.0
+    total_impulse_Ns: 60000.0
+    system_dry_mass_kg: 4.9
+    system_wet_mass_kg: 11.02
+    propellant_mass_kg: 6.12
+    burn_power_W: 150.0
+    power_basis: Manufacturer system power; wet mass is a conservative derivation using 60 kN.s / (1000 s * g0) plus maximum published dry mass
+    maturity: commercial_flight_heritage
+    source_url: https://www.exotrail.com/product/hall-thrusters-spaceware
+    secondary_source_url: https://cdn.exotrail.com/img/Small_Sat_08-2020/5efb4caf37835_ExoMG.pdf
+    source_title: Exotrail spaceware propulsion range and ExoMG product overview
+    source_accessed: 2026-07-20
+    source_claim: 7 mN thrust; 150 W; up to 60 kN.s; greater than 1000 s Isp; 2.8–4.9 kg dry depending on tank
+
+  - key: enpulsion_nexus_dual
+    label: ENPULSION Nexus Dual
+    vendor: ENPULSION
+    model: Nexus Dual
+    technology: field_emission_electric
+    execution_model: continuous_low_thrust_spiral
+    prop_system: feep
+    thrust_N: 0.0035
+    isp_s: 2352.0
+    total_impulse_Ns: 60000.0
+    system_dry_mass_kg: 7.2
+    system_wet_mass_kg: 9.8
+    propellant_mass_kg: 2.6
+    burn_power_W: 300.0
+    power_basis: Manufacturer maximum system power; representative Isp is derived from published total impulse and propellant load within the published 500–4500 s range
+    maturity: commercial_orderable_2026
+    source_url: https://www.enpulsion.com/products/nexus/
+    source_title: ENPULSION Nexus product specification
+    source_accessed: 2026-07-20
+    source_claim: Dual configuration 0.7–3.5 mN; 60 kN.s; 7.2 kg dry / 9.8 kg wet; 2.6 kg indium; 70–300 W
+
+  - key: busek_bht_200
+    label: Busek BHT-200 integrated system
+    vendor: Busek
+    model: BHT-200
+    technology: hall_effect
+    execution_model: continuous_low_thrust_spiral
+    prop_system: hall_effect
+    thrust_N: 0.013
+    isp_s: 1390.0
+    total_impulse_Ns: 140000.0
+    system_dry_mass_kg: null
+    system_wet_mass_kg: null
+    propellant_mass_kg: 10.27
+    burn_power_W: 200.0
+    power_basis: Thruster discharge power; complete PPU, tank, feed-system mass and auxiliary power require supplier ICD
+    maturity: flight_heritage
+    source_url: https://www.busek.com/bht200
+    source_title: Busek BHT-200 Hall Effect Thruster
+    source_accessed: 2026-07-20
+    source_claim: 13 mN; 1390 s; greater than 140 kN.s predicted total impulse; 200 W; integrated Hall system available; complete system mass not published

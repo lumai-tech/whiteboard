@@ -1,0 +1,7 @@
+science_return:
+  l0_health_kbps: 0.05
+  l1_fraction_of_science: 0.15
+  l2_fraction_of_science: 0.60
+  l3_fraction_of_science: 0.25
+  default_contact_duration_min: 12.0
+  source: "Phase-5 aggregate split placeholder until per-source generation rates are declared."

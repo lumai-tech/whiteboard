@@ -1,0 +1,62 @@
+# Legacy adcs_bundle catalogue — backward-compat for knowledge/adcs.py select_adcs().
+# performance.mode is preserved verbatim. Phase 19 SUPPLY-04.
+category: adcs_bundle
+
+suppliers:
+  - tag: newspace_systems
+    entity: "NewSpace Systems"
+    country: ZA
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify primary technical contact and request datasheet"
+  - tag: blue_canyon_technologies
+    entity: "Blue Canyon Technologies"
+    country: US
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify primary technical contact and request datasheet"
+
+products:
+  - tag: adcs_bundle_spin_representative
+    supplier_tag: newspace_systems
+    model: "Spin-Stabilised ADCS Bundle (representative)"
+    mass_kg: 1.5
+    volume_m3: 5.0e-4
+    cost_gbp: 15000.0
+    lead_time_weeks: 16
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "CubeSat_PC104"
+      electrical: "+5V_1A"
+      data: "CAN"
+      thermal: null
+    performance:
+      mode: spin
+      avg_power_W: 2.0
+      peak_power_W: 15.0
+    heritage: null
+    notes: "Representative COTS (e.g. NewSpace NMRW + MAG-3)"
+
+  - tag: adcs_bundle_3axis_representative
+    supplier_tag: blue_canyon_technologies
+    model: "3-Axis Integrated ADCS Unit (representative)"
+    mass_kg: 2.5
+    volume_m3: 8.0e-4
+    cost_gbp: 25000.0
+    lead_time_weeks: 20
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "CubeSat_PC104"
+      electrical: "+5V_2A"
+      data: "CAN"
+      thermal: null
+    performance:
+      mode: 3axis
+      avg_power_W: 5.0
+      peak_power_W: 15.0
+    heritage: null
+    notes: "Representative COTS (e.g. Blue Canyon XACT-50)"

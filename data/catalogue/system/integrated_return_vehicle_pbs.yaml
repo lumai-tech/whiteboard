@@ -1,0 +1,86 @@
+schema_version: "1.0"
+source: User-supplied IRV draft PBS, structured as a Phase-A flight-system hierarchy
+mass_basis:
+  vehicle_limit_kg: 160.0
+  payload_limit_kg: 40.0
+  total_limit_kg: 200.0
+power_basis:
+  available_power_w: 750.0
+  source: Phase-A IRV EPS design allocation; component sizing and duty cycles require subsystem qualification
+  maturity: screening
+  modes:
+    commissioning:
+      duty_cycle_frac: 0.05
+      average_components_w: {bus: 60.0, comms: 35.0, adcs: 55.0, thermal: 100.0, payload: 70.0}
+      peak_components_w: {bus: 80.0, comms: 60.0, adcs: 90.0, thermal: 160.0, payload: 130.0}
+    nominal_science:
+      duty_cycle_frac: 0.55
+      average_components_w: {bus: 60.0, comms: 20.0, adcs: 45.0, thermal: 110.0, payload: 140.0}
+      peak_components_w: {bus: 80.0, comms: 35.0, adcs: 80.0, thermal: 180.0, payload: 200.0}
+    comms_pass:
+      duty_cycle_frac: 0.15
+      average_components_w: {bus: 60.0, comms: 80.0, adcs: 55.0, thermal: 100.0, payload: 120.0}
+      peak_components_w: {bus: 80.0, comms: 140.0, adcs: 90.0, thermal: 160.0, payload: 180.0}
+    safe:
+      duty_cycle_frac: 0.25
+      average_components_w: {bus: 45.0, comms: 15.0, adcs: 15.0, thermal: 60.0, payload: 0.0}
+      peak_components_w: {bus: 60.0, comms: 25.0, adcs: 25.0, thermal: 100.0, payload: 0.0}
+    deorbit_propulsion:
+      duty_cycle_frac: derived_from_selected_propulsion_burn
+      average_components_w: {bus: 60.0, comms: 30.0, adcs: 90.0, thermal: 80.0, payload: 20.0}
+      peak_components_w: {bus: 80.0, comms: 50.0, adcs: 140.0, thermal: 120.0, payload: 40.0}
+      propulsion_power_w: selected_propulsion_catalogue
+items:
+  - {code: "1.0", name: Return Vehicle System, parent: null, domain: system, rollup: true}
+  - {code: "1.1", name: Flight Vehicle, parent: "1.0", domain: vehicle, rollup: true}
+  - {code: "1.2", name: Ground & Operations Segment, parent: "1.0", domain: ground, mass_kg: 0.0}
+
+  - {code: "2.0", name: Structure & Mechanisms, parent: "1.1", domain: structures, rollup: true}
+  - {code: "2.1", name: Primary Structure, parent: "2.0", domain: structures, mass_kg: 12.0}
+  - {code: "2.2", name: Secondary Structure, parent: "2.0", domain: structures, mass_kg: 8.0}
+  - {code: "2.3", name: Mechanisms, parent: "2.0", domain: mechanisms, mass_kg: 8.0}
+
+  - {code: "3.0", name: Thermal Protection & Entry System, parent: "1.1", domain: entry, rollup: true}
+  - {code: "3.1", name: Thermal Protection System, parent: "3.0", domain: entry, mass_kg: 22.0, required_for_return: true}
+  - {code: "3.2", name: TPS Instrumentation, parent: "3.0", domain: instrumentation, mass_kg: 3.0}
+  - {code: "3.3", name: Entry Aerodynamics, parent: "3.0", domain: aerodynamics, mass_kg: 5.0}
+
+  - {code: "4.0", name: Propulsion & Fluid Systems, parent: "1.1", domain: propulsion, rollup: true}
+  - {code: "4.1", name: Main Propulsion System, parent: "4.0", domain: propulsion, mass_source: selected_propulsion_wet}
+  - {code: "4.2", name: Reaction Control System, parent: "4.0", domain: propulsion, mass_kg: 0.0}
+  - {code: "4.3", name: Pressurised Gas Systems, parent: "4.0", domain: propulsion, mass_kg: 0.0}
+  - {code: "4.4", name: Payload Fluidics Interfaces, parent: "4.0", domain: payload, mass_kg: 0.0}
+
+  - {code: "5.0", name: Guidance, Navigation & Control, parent: "1.1", domain: gnc, rollup: true}
+  - {code: "5.1", name: Navigation Sensors, parent: "5.0", domain: gnc, mass_kg: 4.0, required_for_return: true}
+  - {code: "5.2", name: Attitude Determination & Control, parent: "5.0", domain: gnc, mass_kg: 3.0, required_for_return: true}
+  - {code: "5.3", name: Entry, Descent & Landing Control, parent: "5.0", domain: gnc, mass_kg: 3.0, required_for_return: true}
+
+  - {code: "6.0", name: Electrical Power System, parent: "1.1", domain: power, rollup: true}
+  - {code: "6.1", name: Power Generation, parent: "6.0", domain: power, mass_kg: 6.0}
+  - {code: "6.2", name: Energy Storage, parent: "6.0", domain: power, mass_kg: 5.0, required_for_return: true}
+  - {code: "6.3", name: Power Distribution & Control, parent: "6.0", domain: power, mass_kg: 3.0, required_for_return: true}
+
+  - {code: "7.0", name: Thermal Control System, parent: "1.1", domain: thermal, rollup: true}
+  - {code: "7.1", name: Vehicle Thermal Control, parent: "7.0", domain: thermal, mass_kg: 6.0}
+  - {code: "7.2", name: Payload Thermal Control, parent: "7.0", domain: thermal, mass_kg: 2.0}
+
+  - {code: "8.0", name: Avionics, Flight Software & Data, parent: "1.1", domain: avionics, rollup: true}
+  - {code: "8.1", name: Flight Avionics, parent: "8.0", domain: avionics, mass_kg: 3.0, required_for_return: true}
+  - {code: "8.2", name: Flight Software, parent: "8.0", domain: software, mass_kg: 2.0, required_for_return: true}
+  - {code: "8.3", name: Data Handling & Storage, parent: "8.0", domain: data, mass_kg: 3.0}
+
+  - {code: "9.0", name: Communications & RF, parent: "1.1", domain: comms, rollup: true}
+  - {code: "9.1", name: TT&C Communications, parent: "9.0", domain: comms, mass_kg: 4.0}
+  - {code: "9.2", name: Re-entry & Recovery Communications, parent: "9.0", domain: comms, mass_kg: 2.0, required_for_return: true}
+  - {code: "9.3", name: Payload Communications Interfaces, parent: "9.0", domain: payload, mass_kg: 0.0}
+
+  - {code: "10.0", name: Payload Accommodation System, parent: "1.1", domain: payload, rollup: true}
+  - {code: "10.1", name: Payload Carrier Assembly, parent: "10.0", domain: payload, mass_kg: 3.0}
+  - {code: "10.2", name: Payload Module, parent: "10.0", domain: payload, mass_source: payload}
+  - {code: "10.3", name: Payload Utilities & Monitoring, parent: "10.0", domain: payload, mass_kg: 0.0}
+
+  - {code: "11.0", name: Entry, Descent & Recovery, parent: "1.1", domain: recovery, rollup: true}
+  - {code: "11.1", name: Entry Configuration, parent: "11.0", domain: recovery, mass_kg: 1.0}
+  - {code: "11.2", name: Parachute & Descent Systems, parent: "11.0", domain: recovery, mass_kg: 1.5, required_for_return: true}
+  - {code: "11.3", name: Landing Attenuation & Recovery Aids, parent: "11.0", domain: recovery, mass_kg: 0.5, required_for_return: true}

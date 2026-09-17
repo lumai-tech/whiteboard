@@ -1,0 +1,53 @@
+# P47 system_design catalogue — M3 free_flyer_inhouse
+# (architecture=free_flyer_inhouse). Lumai-built smallsat bus.
+#
+# M3 capsule sizing (80–120 kg) requires a smallsat-class bus. The
+# in-house variant is a Lumai-designed smallsat, so host limits are
+# programme-defined rather than vendor-constrained.
+#
+# Loader: app.domain.system_design.load_system_design_catalogue.
+
+architecture: free_flyer_inhouse
+mission_id: M3
+assumption_class: "first_pass_scoping"
+
+mass:
+  # In-house smallsat bus: programme-defined mass envelope. M3 entry
+  # capsule CBE 120 kg per MISSION.yaml + ancillaries.
+  host_limit_kg: 200.0
+  allocated_kg: 140.0
+  current_best_estimate_kg: 125.0
+  uncertainty_pct: 3.0
+
+power:
+  # In-house bus designed to Lumai needs: 400 W avg / 600 W peak.
+  host_availability_W: 400.0
+  peak_draw_W: 60.0
+  average_draw_W: 40.0
+  peak_draw_uncertainty_pct: 10.0
+  duty_cycle_uncertainty_pct: 15.0
+
+icd:
+  # In-house can specify any data bus; UART for entry-kit / payload
+  # interface continuity with M1.
+  mass_kg: 200.0
+  volume_U: 150.0
+  cg_offset_mm: 50.0
+  vibration_g: 14.0
+  power_W: 400.0
+  voltage_V: 28.0
+  data_bus_type: "uart"
+  timing_accuracy_s: 0.5
+
+geometry:
+  available_volume_U: 150.0
+  occupied_volume_U: 60.0
+  cg_offset_mm: 20.0
+  keep_out_clearance_mm: 20.0
+
+thermal:
+  node_yaml: null
+  coupling_yaml: null
+  biology_hot_limit_K: 313.15
+  biology_cold_limit_K: 307.15
+  biology_limits_source: "first_pass_scoping"

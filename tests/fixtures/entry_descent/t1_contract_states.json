@@ -1,0 +1,101 @@
+{
+  "identity": {
+    "run_id": "run-001",
+    "scenario_key": "hosted_reentry",
+    "body_id": "reentry_cubesat",
+    "launch_product_id": "falcon9_transporter",
+    "recovery_package_id": "synthetic:koonibba_region_demo_v0",
+    "model_versions": ["entry-descent-t1"],
+    "dependency_digests": [
+      {"name": "environment", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      {"name": "recovery", "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+    ]
+  },
+  "complete_dispersed_case": {
+    "case_id": "case-001",
+    "sample_weight": 1.0,
+    "dispersion": {
+      "source_insertion_lineage_id": "q1-case-001",
+      "density_log_scale": 0.0,
+      "canopy_cda_fraction": 0.0,
+      "wind_north_m_s": 0.0,
+      "wind_east_m_s": 0.0
+    },
+    "terminal_outcome": "preferred_target_zone",
+    "terminal_reason": "landed and classified",
+    "atmospheric_interface": {
+      "epoch_utc": "2030-01-01T00:00:00Z",
+      "latitude_deg": -31.0,
+      "longitude_deg": 133.0,
+      "altitude_m": 120000.0,
+      "velocity_m_s": 7500.0,
+      "flight_path_angle_deg": -6.0,
+      "heading_deg": 180.0,
+      "reference_frame": "WGS84_EARTH_FIXED"
+    },
+    "entry_response": {
+      "peak_heating_proxy_w_m2": 20.0,
+      "peak_deceleration_m_s2": 4.0,
+      "integrated_heat_load_proxy_j_m2": 30.0,
+      "time_to_subsonic_s": 120.0
+    },
+    "stability_accepted": true,
+    "parachute_deployed": true,
+    "landing": {
+      "epoch_utc": "2030-01-01T00:00:00Z",
+      "latitude_deg": -31.1,
+      "longitude_deg": 133.1,
+      "speed_m_s": 4.0,
+      "elapsed_time_s": 900.0
+    },
+    "containment": "preferred_target_zone",
+    "aerothermal_history": {
+      "lineage_id": "case-001",
+      "storage": "inline",
+      "time_s": [0.0, 2.0],
+      "heating_rate_w_m2": [10.0, 20.0],
+      "altitude_m": [120000.0, 110000.0],
+      "speed_m_s": [7500.0, 7000.0],
+      "density_kg_m3": [0.0, 0.01],
+      "peak_heat_flux_w_m2": 20.0,
+      "integrated_heat_load_j_m2": 30.0,
+      "integration_grid_version": "entry-grid-v1",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "is_lossless": true
+    }
+  },
+  "blocked_recovery_level": {
+    "level": 5,
+    "name": "permitted interface corridor",
+    "state": "blocked",
+    "source_ids": ["open:koonibba_region_australia"],
+    "quantities": [],
+    "blocked_reason": "recovery polygon authority is unavailable",
+    "limitations": ["No surrogate recovery geometry is permitted."]
+  },
+  "no_solution_insertion": {
+    "state": "no_solution",
+    "launch_delivery": {
+      "quoted_nominal_altitude_m": 500000.0,
+      "quoted_nominal_inclination_deg": 97.5,
+      "altitude_m": {"lower": 490000.0, "upper": 510000.0, "unit": "m"},
+      "inclination_deg": {"lower": 97.0, "upper": 98.0, "unit": "deg"},
+      "bound_basis": "catalogue_quoted",
+      "source": "data/catalogue/launch/falcon9_transporter.yaml"
+    },
+    "acceptance_rule": {
+      "no_plane_change": true,
+      "permitted_interface_corridor_record_id": "mission.recovery_requirements.reentry_cubesat",
+      "target_perigee_altitude_m": 40000.0,
+      "maximum_committed_perigee_altitude_m": 80000.0,
+      "minimum_viable_opportunity_count": 1,
+      "nominal_duration_s": 604800.0,
+      "minimum_duration_s": 86400.0,
+      "maximum_duration_s": 604800.0
+    },
+    "attempted_case_count": 12,
+    "accepted_case_count": 0,
+    "blocked_reason": "no accepted opportunity reaches the permitted interface corridor",
+    "limitations": ["No provider or recovery value has been substituted."]
+  }
+}

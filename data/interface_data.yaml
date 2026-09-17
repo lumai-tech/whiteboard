@@ -1,0 +1,13 @@
+# Ejection covariance — Rana analogue placeholder values for OQ-001
+# Replace when launch vehicle ICD is available (expiry: CoDR)
+# Schema per DATA-04 (FOUND-04)
+
+separation_interface:
+  id: OQ-001
+  description: "Ejection covariance at separation from upper stage"
+  angular_rate_rad_s: TBD
+  position_uncertainty_m: TBD
+  owner: mission_architect
+  expiry: CoDR
+  source: "Rana 2017 analogue placeholder — not flight-verified"
+  note: "When TBD sentinel present, landing_ellipse() returns feasible=False with constraint_violated='interface_data_unavailable_OQ-001'"

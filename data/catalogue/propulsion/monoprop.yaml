@@ -1,0 +1,65 @@
+# Monopropellant thruster catalogue — migrated from data/propulsion_deck.yaml. Phase 19 SUPPLY-04.
+# performance keys thrust_N, isp_s, mass_dry_kg preserved verbatim.
+# Product tags are lowercase per catalogue convention.
+category: propulsion_monoprop
+
+suppliers:
+  - tag: aerojet_rocketdyne
+    entity: "Aerojet Rocketdyne"
+    country: US
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify primary technical contact and request datasheet"
+  - tag: bradford_ecaps
+    entity: "Bradford ECAPS AB"
+    country: SE
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify primary technical contact and request datasheet"
+
+products:
+  - tag: gpim_af_m315e
+    supplier_tag: aerojet_rocketdyne
+    model: "AF-M315E Green Monopropellant Thruster"
+    mass_kg: 0.32
+    volume_m3: 3.5e-4
+    cost_gbp: 18000.0
+    lead_time_weeks: 26
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "M5_thread_mount"
+      electrical: "+28V_solenoid"
+      data: "discrete_command"
+      thermal: null
+    performance:
+      thrust_N: 1.0
+      isp_s: 250
+      mass_dry_kg: 0.32
+      mass_propellant_kg: 2.5
+    heritage: "Aerojet Rocketdyne datasheet; GPIM mission heritage (2019)"
+    notes: null
+
+  - tag: bradford_ecaps_1n
+    supplier_tag: bradford_ecaps
+    model: "1 N HPGP Thruster"
+    mass_kg: 0.29
+    volume_m3: 3.0e-4
+    cost_gbp: 22000.0
+    lead_time_weeks: 32
+    trl: 8
+    export_classification: EAR99
+    interface:
+      mechanical: "M5_thread_mount"
+      electrical: "+28V_solenoid"
+      data: "discrete_command"
+      thermal: null
+    performance:
+      thrust_N: 1.0
+      isp_s: 235
+      mass_dry_kg: 0.29
+      mass_propellant_kg: 2.5
+    heritage: "Bradford ECAPS product datasheet; PRISMA mission heritage"
+    notes: null

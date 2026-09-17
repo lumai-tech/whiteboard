@@ -1,0 +1,43 @@
+# P45 science_envelope catalogue — M3 Free_Flyer_Tug (architecture=free_flyer_tug).
+#
+# Lumai payload rides on a D-Orbit ION-class tug as independent
+# spacecraft; recovery via TPS + parachute.
+
+architecture: free_flyer_tug
+mission_id: M3
+assumption_class: "first_pass_scoping"
+
+mu_g_quality:
+  band: "steady"
+  rationale: |
+    Free Flyer Tug: D-Orbit ION delivers Lumai payload to target orbit
+    then separates for independent free flight. Once independent, the
+    payload is in pure LEO free-fall with no host bus disturbances.
+    Background acceleration in science windows < 1e-5 g (better than
+    Hosted_IOD because no shared bus disturbances).
+
+science_cadence:
+  windows_per_orbit: 1
+  window_duration_s: 3600.0   # 60 min nominal — full orbit available
+  rationale: |
+    Independent spacecraft can use the entire orbital period for
+    science (no host bus events to gate around). Nominal 1 window/
+    orbit × ~60 min duration; the remaining ~36 min covers payload
+    thermal stabilisation + downlink pointing.
+
+downlink:
+  contacts_per_day: 8
+  contact_duration_min: 12.0
+  freq_band: "S-band"
+  nominal_downlink_kbps: 256.0
+  ground_station_network: "Lumai independent S-band link"
+  rationale: |
+    Independent S-band link (per F-signal-Q3 regulatory analysis:
+    Lumai operator of record, OFCOM filing required). Higher
+    bandwidth + more passes than hosted_iod because Lumai owns
+    the radio and the ground-station booking.
+
+orbital:
+  period_min: 96.0
+  altitude_km: 550.0
+  inclination_deg: 97.5

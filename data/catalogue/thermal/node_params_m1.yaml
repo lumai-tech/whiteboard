@@ -1,0 +1,496 @@
+# P44B node catalogue — M1 Hosted IOD architecture (30-node).
+#
+# Source: Thermal_model.md §Node table + thermal_30node_nodes.csv.
+# Status: first-pass scoping values; flagged for breadboard correlation.
+#
+# Per-mode power dispatch resolves Thermal_model.md §Operating modes
+# ambiguities ("low", "at nominal cadence", "max duty", "periodic") to
+# specific numeric values. Each ModePower entry carries a mandatory
+# `power_source` annotation naming the resolution rule — this is the
+# cp_source discipline (D6) applied to power. No silent conventions.
+#
+# Locked interpretations at step 3 activation:
+#
+#   HK = node 10 (heater controller) + 15, 16 (avionics A/B) + 17
+#        (sensor suite). All at CSV nominal power. "Low" in mode table
+#        for node 17 is interpreted as full HK load (the sensor is on,
+#        just running its baseline routine — not throttled below nominal).
+#
+#   SCI_L = HK + node 11 (imaging detector) + 13 (illumination) +
+#           14 (imaging processor). "At nominal cadence" means CSV
+#           nominal (the §Node table values already reflect duty-cycle-
+#           averaged nominal load).
+#
+#   SCI_H = HK + 11, 13, 14 at "max duty" + 18, 19 (actuators) at
+#           "periodic" peak. For 11/13/14 the §Node table nominal value
+#           IS the max-duty value — there is no "boost" knob in the
+#           lumped scoping model. For 18/19, "periodic" interpreted as
+#           100% peak load (worst-case bound) — the lumped model has no
+#           sub-orbit duty-cycle resolution, so the peak is the
+#           conservative envelope.
+#
+#   SAFE = node 10 + 17 only at CSV nominal (powered survival branch).
+#          The §Operating modes table allows "or fully unpowered" as a
+#          variant — that variant is a case-level flag (Case C2 unpowered
+#          variant, Case D2), NOT a node-level parameter.
+#
+# cp values per D6 advisory (engineering-estimate categorisation):
+#
+#   Biology nodes (1-3):          4182 J/kgK   (water at 37°C)
+#   Structural / aluminium (4-7,
+#       22-23, 27-28, 29):         900 J/kgK   (Al alloy)
+#   PCB / electronics (10-17,
+#       except heaters):           840 J/kgK   (FR-4 laminate)
+#   Heater / actuator elements
+#       (8, 9, 18, 19):            500 J/kgK   (resistive element composite)
+#   Fluidics block (20):           900 J/kgK   (metal block per low ε=0.10)
+#   Reservoir / waste (21):       4182 J/kgK   (water-dominated thermal mass)
+#   Radiation shield (24):         900 J/kgK   (thin Al foil)
+#   Insulation (25-26):            840 J/kgK   (composite/laminate)
+#   Host boundary (30):           null         (sentinel — no thermal mass)
+
+metadata:
+  source: "Thermal_model.md §Node table + thermal_30node_nodes.csv"
+  architecture: "M1 Hosted IOD"
+  assumption_class: "first_pass_scoping"
+  pending_correlation: "breadboard cp + power measurements"
+  version: "P44B-1"
+
+nodes:
+
+  # ── Sample assembly (1-7) ────────────────────────────────────────────
+
+  - id: 1
+    name: "Sample core A"
+    physical_representation: "organoid/sample bulk"
+    mass_kg: 0.0008
+    area_m2: 0.00050
+    emissivity: 0.95
+    cp_J_per_kgK: 4182.0
+    cp_source: "engineering_estimate — water at 37°C, biology bulk"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — sample core has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — sample core has no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — sample core has no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — sample core has no internal load"}
+
+  - id: 2
+    name: "Sample core B"
+    physical_representation: "organoid/sample bulk (gradient half)"
+    mass_kg: 0.0008
+    area_m2: 0.00050
+    emissivity: 0.95
+    cp_J_per_kgK: 4182.0
+    cp_source: "engineering_estimate — water at 37°C, biology bulk"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — sample core has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — sample core has no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — sample core has no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — sample core has no internal load"}
+
+  - id: 3
+    name: "Sample chamber fluid/headspace"
+    physical_representation: "media + gas local volume"
+    mass_kg: 0.0020
+    area_m2: 0.00120
+    emissivity: 0.95
+    cp_J_per_kgK: 4182.0
+    cp_source: "engineering_estimate — water-dominated media, headspace gas mass negligible"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — chamber fluid has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — chamber fluid has no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — chamber fluid has no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — chamber fluid has no internal load"}
+
+  - id: 4
+    name: "Inner chamber wall"
+    physical_representation: "biocompatible chamber wall"
+    mass_kg: 0.010
+    area_m2: 0.0030
+    emissivity: 0.80
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium alloy structural"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — chamber wall has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — chamber wall has no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — chamber wall has no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — chamber wall has no internal load"}
+
+  - id: 5
+    name: "Chamber base/spreader"
+    physical_representation: "main heater spreader plate"
+    mass_kg: 0.020
+    area_m2: 0.0040
+    emissivity: 0.10
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium spreader plate"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — spreader has no own dissipation (heater bonds at nodes 8/9 deliver heat)"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — heater dissipation is at the heater nodes, not the spreader"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — heater dissipation is at the heater nodes, not the spreader"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — spreader has no own dissipation"}
+
+  - id: 6
+    name: "Chamber lid/window"
+    physical_representation: "top path and optical interface"
+    mass_kg: 0.015
+    area_m2: 0.0030
+    emissivity: 0.90
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium lid frame (optical window contribution to bulk cp negligible)"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — lid has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — lid has no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — lid has no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — lid has no internal load"}
+
+  - id: 7
+    name: "Sample temperature sensor mount"
+    physical_representation: "sensor offset node"
+    mass_kg: 0.003
+    area_m2: 0.0006
+    emissivity: 0.10
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium sensor mount"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — sensor mount has no internal load (the sensor itself is at node 17)"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — sensor mount has no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — sensor mount has no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — sensor mount has no internal load"}
+
+  # ── Heater elements (8-9) — power controlled at runtime by bang-bang ─
+
+  - id: 8
+    name: "Heater element 1"
+    physical_representation: "primary heater"
+    mass_kg: 0.002
+    area_m2: 0.0004
+    emissivity: 0.85
+    cp_J_per_kgK: 500.0
+    cp_source: "engineering_estimate — resistive element composite (foil + dielectric)"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "controlled by heater closure at runtime — not a mode-dispatch parameter (bang-bang at setpoint ±0.5 K)"}
+      SCI_L: {value_W: 0.0, power_source: "controlled by heater closure at runtime — not a mode-dispatch parameter"}
+      SCI_H: {value_W: 0.0, power_source: "controlled by heater closure at runtime — not a mode-dispatch parameter"}
+      SAFE:  {value_W: 0.0, power_source: "controlled by heater closure at runtime; SAFE may disable heater (case-level flag, not node-level)"}
+
+  - id: 9
+    name: "Heater element 2"
+    physical_representation: "trim or redundant heater"
+    mass_kg: 0.002
+    area_m2: 0.0004
+    emissivity: 0.85
+    cp_J_per_kgK: 500.0
+    cp_source: "engineering_estimate — resistive element composite"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "controlled by heater closure at runtime — not a mode-dispatch parameter"}
+      SCI_L: {value_W: 0.0, power_source: "controlled by heater closure at runtime — not a mode-dispatch parameter"}
+      SCI_H: {value_W: 0.0, power_source: "controlled by heater closure at runtime — not a mode-dispatch parameter"}
+      SAFE:  {value_W: 0.0, power_source: "controlled by heater closure at runtime; SAFE may disable heater (case-level flag, not node-level)"}
+
+  # ── Electronics + payload (10-19) ────────────────────────────────────
+
+  - id: 10
+    name: "Heater controller PCB zone"
+    physical_representation: "closed-loop control board"
+    mass_kg: 0.008
+    area_m2: 0.0015
+    emissivity: 0.90
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — FR-4 PCB laminate"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.2, power_source: "CSV nominal — HK includes heater controller (closed-loop runs in housekeeping)"}
+      SCI_L: {value_W: 0.2, power_source: "CSV nominal — heater controller always on when payload is powered"}
+      SCI_H: {value_W: 0.2, power_source: "CSV nominal — heater controller always on when payload is powered"}
+      SAFE:  {value_W: 0.2, power_source: "CSV nominal — SAFE powered branch keeps heater controller running (per §Operating modes 'SAFE = 10, 17 only')"}
+
+  - id: 11
+    name: "Imaging detector"
+    physical_representation: "camera heat source"
+    mass_kg: 0.006
+    area_m2: 0.0010
+    emissivity: 0.90
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — sensor IC bonded to FR-4"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "off in HK — only avionics + sensors active"}
+      SCI_L: {value_W: 0.6, power_source: "CSV nominal — 'at nominal cadence' = §Node table nominal value (duty-cycle-averaged)"}
+      SCI_H: {value_W: 0.6, power_source: "CSV nominal — 'max duty' in §Operating modes resolves to CSV nominal for this node (the nominal IS the duty-cycled max)"}
+      SAFE:  {value_W: 0.0, power_source: "off in SAFE — science loads disabled (per §Operating modes 'SAFE = 10, 17 only')"}
+
+  - id: 12
+    name: "Imaging optics barrel"
+    physical_representation: "lens mount thermal mass"
+    mass_kg: 0.012
+    area_m2: 0.0018
+    emissivity: 0.10
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — composite optics mount; cp dominated by mount structure, not glass"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — optics barrel has no internal load (detector at node 11 dissipates separately)"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — optics barrel has no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — optics barrel has no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — optics barrel has no internal load"}
+
+  - id: 13
+    name: "Illumination source"
+    physical_representation: "LED or excitation source"
+    mass_kg: 0.004
+    area_m2: 0.0008
+    emissivity: 0.85
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — LED package on PCB substrate"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "off in HK — only avionics + sensors active"}
+      SCI_L: {value_W: 0.8, power_source: "CSV nominal — 'at nominal cadence' = §Node table nominal value"}
+      SCI_H: {value_W: 0.8, power_source: "CSV nominal — 'max duty' resolves to CSV nominal (illumination duty already at max during science)"}
+      SAFE:  {value_W: 0.0, power_source: "off in SAFE — science loads disabled"}
+
+  - id: 14
+    name: "Imaging processor"
+    physical_representation: "image compute"
+    mass_kg: 0.010
+    area_m2: 0.0015
+    emissivity: 0.90
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — FR-4 PCB laminate"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "off in HK — only avionics + sensors active"}
+      SCI_L: {value_W: 1.0, power_source: "CSV nominal — 'at nominal cadence' = §Node table nominal value"}
+      SCI_H: {value_W: 1.0, power_source: "CSV nominal — 'max duty' resolves to CSV nominal (processor pipeline runs at max throughput during science)"}
+      SAFE:  {value_W: 0.0, power_source: "off in SAFE — science loads disabled"}
+
+  - id: 15
+    name: "Main avionics PCB zone A"
+    physical_representation: "compute and data handling"
+    mass_kg: 0.018
+    area_m2: 0.0030
+    emissivity: 0.90
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — FR-4 PCB laminate"
+    internal_power_W_per_mode:
+      HK:    {value_W: 1.2, power_source: "CSV nominal — HK keeps main compute online (per §Operating modes 'HK = 10, 15, 16, 17')"}
+      SCI_L: {value_W: 1.2, power_source: "CSV nominal — main compute load constant across science modes (compute baseline does not change with sensor mode)"}
+      SCI_H: {value_W: 1.2, power_source: "CSV nominal — main compute load constant across science modes"}
+      SAFE:  {value_W: 0.0, power_source: "off in SAFE powered branch — §Operating modes lists only 10 + 17 in SAFE; main compute powered down"}
+
+  - id: 16
+    name: "Main avionics PCB zone B"
+    physical_representation: "power and comms conversion"
+    mass_kg: 0.020
+    area_m2: 0.0035
+    emissivity: 0.90
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — FR-4 PCB laminate"
+    internal_power_W_per_mode:
+      HK:    {value_W: 1.5, power_source: "CSV nominal — HK keeps power/comms online"}
+      SCI_L: {value_W: 1.5, power_source: "CSV nominal — power/comms baseline constant across science modes"}
+      SCI_H: {value_W: 1.5, power_source: "CSV nominal — power/comms baseline constant across science modes"}
+      SAFE:  {value_W: 0.0, power_source: "off in SAFE powered branch — §Operating modes lists only 10 + 17 in SAFE"}
+
+  - id: 17
+    name: "Sensor suite PCB"
+    physical_representation: "housekeeping sensing"
+    mass_kg: 0.008
+    area_m2: 0.0012
+    emissivity: 0.90
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — FR-4 PCB laminate"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.2, power_source: "CSV nominal — 'low' in §Operating modes interpreted as full HK load (sensor is on at baseline routine; not throttled below nominal)"}
+      SCI_L: {value_W: 0.2, power_source: "CSV nominal — sensor load constant across modes"}
+      SCI_H: {value_W: 0.2, power_source: "CSV nominal — sensor load constant across modes"}
+      SAFE:  {value_W: 0.2, power_source: "CSV nominal — SAFE powered branch keeps sensors running (per §Operating modes 'SAFE = 10, 17 only')"}
+
+  - id: 18
+    name: "Actuator 1"
+    physical_representation: "pump or valve"
+    mass_kg: 0.007
+    area_m2: 0.0010
+    emissivity: 0.85
+    cp_J_per_kgK: 500.0
+    cp_source: "engineering_estimate — coil + housing composite"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "off in HK — actuators not used in housekeeping"}
+      SCI_L: {value_W: 0.0, power_source: "off in SCI_L — actuators not used at nominal cadence per §Operating modes (only 'periodic' in SCI_H)"}
+      SCI_H: {value_W: 0.8, power_source: "CSV nominal — 'periodic' in §Operating modes interpreted as 100% peak load (lumped scoping model has no sub-orbit duty-cycle resolution; the peak is the conservative envelope)"}
+      SAFE:  {value_W: 0.0, power_source: "off in SAFE — actuators not used in safe mode"}
+
+  - id: 19
+    name: "Actuator 2"
+    physical_representation: "second pump or valve"
+    mass_kg: 0.007
+    area_m2: 0.0010
+    emissivity: 0.85
+    cp_J_per_kgK: 500.0
+    cp_source: "engineering_estimate — coil + housing composite"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "off in HK — actuators not used in housekeeping"}
+      SCI_L: {value_W: 0.0, power_source: "off in SCI_L — actuators not used at nominal cadence"}
+      SCI_H: {value_W: 0.8, power_source: "CSV nominal — 'periodic' interpreted as 100% peak load (conservative envelope)"}
+      SAFE:  {value_W: 0.0, power_source: "off in SAFE — actuators not used in safe mode"}
+
+  # ── Fluidics + structure (20-23) ─────────────────────────────────────
+
+  - id: 20
+    name: "Fluidics block"
+    physical_representation: "local fluidics mass"
+    mass_kg: 0.025
+    area_m2: 0.0035
+    emissivity: 0.10
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium fluidics manifold (low ε=0.10 supports metal-block interpretation)"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — fluidics block has no internal load (dissipation is at the actuators, not the manifold)"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  - id: 21
+    name: "Reservoir/waste block"
+    physical_representation: "reservoir inertia"
+    mass_kg: 0.060
+    area_m2: 0.0060
+    emissivity: 0.85
+    cp_J_per_kgK: 4182.0
+    cp_source: "engineering_estimate — water-dominated thermal mass (reservoir holds liquid media; container shell contribution to bulk cp negligible)"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — reservoir has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  - id: 22
+    name: "Structural frame upper"
+    physical_representation: "support structure around core"
+    mass_kg: 0.050
+    area_m2: 0.0080
+    emissivity: 0.10
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium alloy frame"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — structural frame has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  - id: 23
+    name: "Structural frame lower"
+    physical_representation: "main path to host interface"
+    mass_kg: 0.070
+    area_m2: 0.0100
+    emissivity: 0.10
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium alloy frame"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — structural frame has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  # ── Radiation shield + insulation + cartridge shell (24-28) ──────────
+
+  - id: 24
+    name: "Internal radiation shield"
+    physical_representation: "low-emissivity cavity shield"
+    mass_kg: 0.025
+    area_m2: 0.0120
+    emissivity: 0.05
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — thin aluminium foil over substrate"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — radiation shield has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  - id: 25
+    name: "Insulation shell inner face"
+    physical_representation: "warm-side insulation face"
+    mass_kg: 0.030
+    area_m2: 0.0150
+    emissivity: 0.05
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — composite/laminate insulation layup"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — insulation has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  - id: 26
+    name: "Insulation shell outer face"
+    physical_representation: "cold-side insulation face"
+    mass_kg: 0.030
+    area_m2: 0.0150
+    emissivity: 0.80
+    cp_J_per_kgK: 840.0
+    cp_source: "engineering_estimate — composite/laminate insulation layup (black-coated exterior accounts for high ε=0.80)"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — insulation has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  - id: 27
+    name: "Cartridge sidewall A"
+    physical_representation: "external shell side A"
+    mass_kg: 0.040
+    area_m2: 0.0120
+    emissivity: 0.80
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium sidewall (high ε=0.80 from external coating)"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — sidewall has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  - id: 28
+    name: "Cartridge sidewall B"
+    physical_representation: "external shell side B"
+    mass_kg: 0.040
+    area_m2: 0.0120
+    emissivity: 0.80
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium sidewall (high ε=0.80 from external coating)"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — sidewall has no internal load"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  # ── Host interface (29) ──────────────────────────────────────────────
+
+  - id: 29
+    name: "Host mounting foot/interface plate"
+    physical_representation: "primary conductive mount"
+    mass_kg: 0.050
+    area_m2: 0.0060
+    emissivity: 0.20
+    cp_J_per_kgK: 900.0
+    cp_source: "engineering_estimate — aluminium mounting plate"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "passive node — host mount has no internal load (it is a conduction path, not a heat source)"}
+      SCI_L: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SCI_H: {value_W: 0.0, power_source: "passive node — no internal load"}
+      SAFE:  {value_W: 0.0, power_source: "passive node — no internal load"}
+
+  # ── Boundary sentinel (30) ───────────────────────────────────────────
+  # cp_J_per_kgK = null EXCLUDES this node from the ODE state vector.
+  # Its temperature is imposed by the case-specific host_profile
+  # (constant for steady cases, cyclic for X1/X2/X3, etc.).
+
+  - id: 30
+    name: "Host boundary node"
+    physical_representation: "Boundary-condition node"
+    mass_kg: 999.0
+    area_m2: 999.0
+    emissivity: 1.00
+    cp_J_per_kgK: null
+    cp_source: "N/A — boundary node (excluded from ODE state vector)"
+    internal_power_W_per_mode:
+      HK:    {value_W: 0.0, power_source: "N/A — boundary node (temperature is imposed by host_profile, not solved)"}
+      SCI_L: {value_W: 0.0, power_source: "N/A — boundary node"}
+      SCI_H: {value_W: 0.0, power_source: "N/A — boundary node"}
+      SAFE:  {value_W: 0.0, power_source: "N/A — boundary node"}

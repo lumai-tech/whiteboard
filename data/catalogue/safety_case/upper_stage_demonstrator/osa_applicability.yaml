@@ -1,0 +1,50 @@
+# data/catalogue/safety_case/upper_stage_demonstrator/osa_applicability.yaml
+# P33 / Bundle B — M2 OSA 1986 Applicability Analysis.
+# Schema: schema/regulatory_posture_schema.py::OsaApplicability
+# Source: CAA PRE-APPLICATION MEETING PACK.md §5.7 (lines 281–283).
+#
+# D3 decision (P33 design): the §5.7 verbatim text in the CAA pack
+# explicitly names BOTH M1 and M2 ("Lumai's M1 hosted payload arrangement
+# and/or the M2 stage-riding arrangement"). This is therefore the same
+# source paragraph as M1's osa_applicability.yaml — verbatim.text and
+# verbatim.source_sha are identical (SHA 66be0b7cc5dc verified at P33.B-write
+# time against the live pack text). The schema field is named `m1_assessment`
+# because the model was written for M1 first; for M2 we populate it with the
+# M2-specific assessment. A schema rename to `mission_assessment` is deferred
+# to avoid churn ahead of P36/P40 where the OSA analysis will be revisited.
+#
+# M2-specific applicability distinction vs M1:
+#   - M1: Lumai is a hosted-payload customer (no spacecraft ownership).
+#   - M2: Lumai owns the re-entry capsule — the OSA overseas-activity trigger
+#     is potentially stronger because Lumai is procuring a space activity AND
+#     owns the space object involved. The §5.10 export-control analysis
+#     (OI-M2-06) further sharpens the obligation landscape.
+#   - The pack §5.7 text: "Does the OSA overseas activities licensing regime
+#     apply to Lumai's M1 hosted payload arrangement and/or the M2 stage-riding
+#     arrangement?" — covers both missions as a single cross-cutting question.
+
+osa_applicability:
+  trigger_conditions:
+    - "Lumai is a UK entity procuring space activity from a non-UK launch site."
+    - "Lumai owns and operates a UK-connected space object (the re-entry capsule) returning to Earth."
+    - "The de-orbit burn is executed by the LVO, but Lumai's capsule is the UK-connected object placed on the Earth-return trajectory."
+    - "OSA 1986 overseas-activity obligations may apply to Lumai as the capsule owner regardless of LVO de-orbit authority."
+    - "The capsule (intentionally expended on ocean impact) may trigger OSA obligations regardless of recovery intent — open pending §5.7 resolution."
+  m1_assessment: |
+    M2 OSA applicability is potentially stronger than M1 because Lumai
+    owns the re-entry capsule (as opposed to M1 where Lumai is a
+    hosted-payload customer with no spacecraft). Lumai (a UK entity)
+    procures and owns a space object that is launched from a non-UK
+    site and returns to Earth. Whether the OSA overseas-activity licence
+    is required in addition to or instead of SIA 2018 licences (Ch. 6 /
+    Ch. 8 — open per Q6–Q8) is unresolved. The §5.7 text covers both
+    M1 and M2 as a single cross-cutting question; resolution for M2
+    follows the same CAA dialogue route but under the sharper framing of
+    spacecraft ownership rather than hosted-payload procurement.
+  status: open
+  linked_questions: ["Q6", "Q7", "Q8", "Q9"]
+  cite: "CAA §5.7"
+  verbatim:
+    # Identical to M1: §5.7 pack text explicitly covers both M1 and M2.
+    text: "Does the OSA overseas activities licensing regime apply to Lumai's M1 hosted payload arrangement and/or the M2 stage-riding arrangement? If so, does Lumai require an OSA licence in addition to or instead of SIA licences? Does the OSA obligation attach to the capsule as a UK-connected object returning to Earth, regardless of the de-orbit authority position?"
+    source_sha: "66be0b7cc5dc"

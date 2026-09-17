@@ -1,0 +1,28 @@
+{
+  "body_id": "vehicle",
+  "recovery_package": {
+    "body_id": "vehicle",
+    "recovery_area_reference": "synthetic:capsule_recovery_reference",
+    "maturity": "screening",
+    "limitations": ["Synthetic comparison fixture; not a recovery-area authority input."]
+  },
+  "nominal_state": {
+    "epoch_utc": "2030-01-01T00:00:00Z",
+    "reference_frame": "J2000",
+    "position_m": [6491000.0, 250.0, 0.0],
+    "velocity_m_s": [0.0, 7525.0, -115.0]
+  },
+  "covariance": {
+    "epoch_utc": "2030-01-01T00:00:00Z",
+    "reference_frame": "J2000",
+    "component_order": ["x", "y", "z", "vx", "vy", "vz"],
+    "matrix": [
+      [144.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 144.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 144.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 1.44, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 1.44, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 1.44]
+    ]
+  }
+}

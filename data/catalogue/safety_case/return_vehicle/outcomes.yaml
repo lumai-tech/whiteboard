@@ -1,0 +1,55 @@
+# data/catalogue/safety_case/return_vehicle/outcomes.yaml
+# P34.Bundle-A — M3 Licensing Outcomes (single unambiguous outcome).
+# Schema: schema/regulatory_posture_schema.py::OutcomeOption (list) +
+#         outcomes_top_callout (Verbatim | None)
+# Source: CAA PRE-APPLICATION MEETING PACK.md §3.3 (Draft 0.2):
+#   line 192 — top callout (unambiguous framing)
+#   lines 193-198 — outcome description (second sentence verbatim)
+#   lines 195-198 — §3.3 table (Ch. 6 + Ch. 8 rows) → implications
+#
+# Design rationale (per P33 D1 pattern):
+#   M1 §3.1 has 4 alternative outcomes A/B/C/D + top callout.
+#   M2 §3.2 has 0 outcomes + top callout (§3.2 framing).
+#   M3 §3.3 has 1 unambiguous outcome — Ch. 6 orbital + Ch. 8 return
+#   both apply. Schema accepts list[OutcomeOption] of length 1.
+#
+#   The §3.3 table rows (Orbital | Ch. 6 | trigger / Return | Ch. 8 |
+#   trigger) are not structurally "outcome alternatives" — they're
+#   "licence types that all apply". Single OutcomeOption captures
+#   the combined outcome; implications + evidence_required carry the
+#   per-licence detail from the table rows.
+#
+# SHAs computed at write time against live pack:
+#   outcomes_top_callout: 49598b47ce76 (§3.3 first sentence)
+#   outcomes[0].verbatim: 1d2ff8135152 (§3.3 second sentence)
+
+outcomes_top_callout:
+  text: "For M3, the licensing picture is unambiguous."
+  source_sha: "49598b47ce76"
+
+outcomes:
+  - id: U
+    label: "Full SIA 2018 licensing"
+    orbital_licence: yes_ch6
+    return_licence: yes_ch8
+    rationale: |
+      Lumai owns and operates the spacecraft bus and capsule, and
+      holds full de-orbit authority. Both CAP 2221 Chapter 6 (orbital
+      operator) and Chapter 8 (return operator) triggers are clear
+      under both the primary (commercially procured bus) and backup
+      (in-house bus) paths.
+    cite: "CAA §3.3 licensing-types table + paragraph 2"
+    verbatim:
+      text: "Lumai owns and operates the spacecraft bus and capsule, and holds full de-orbit authority. SIA 2018 orbital operator and return operator licence triggers are clear under both the primary (commercially procured bus) and backup (in-house bus) paths."
+      source_sha: "1d2ff8135152"
+    implications:
+      - "CAP 2221 Chapter 6 orbital operator licence required — operating the spacecraft bus in orbit."
+      - "CAP 2221 Chapter 8 return operator licence required — controlled de-orbit, atmospheric re-entry, and recovery of the capsule (Azores target)."
+      - "Launch operator licence (Chapter 7) is NOT sought — launch service procured from a third-party LV operator (SpaceX Falcon 9 Bandwagon primary; Ariane 6 ASAP-6 secondary)."
+      - "Highest regulatory burden of the three mission classes — both Ch. 6 and Ch. 8 apply, plus potentially OSA 1986 (see osa_applicability.yaml)."
+    evidence_required:
+      - "Spacecraft bus operations safety case under CAP 2221 Chapter 6."
+      - "Return safety case for controlled de-orbit + atmospheric re-entry + capsule recovery under CAP 2221 Chapter 8."
+      - "Recovery operations plan for the Azores landing zone (centre lat 36.97°, lon -25.17°, max radius 50.0 km per MISSION.yaml recovery_zone)."
+      - "In-house bus backup path: additional manufacturer/operator dual-role evidence per OI-M3-01 if the in-house path is selected."
+    gated_questions: []

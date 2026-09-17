@@ -1,0 +1,3 @@
+schema_version: "1.0"
+name: "native scenario execution test stack"
+modules: {}

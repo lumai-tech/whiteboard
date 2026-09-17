@@ -1,0 +1,52 @@
+# Programme cost anchors.
+#
+# Arc B2 relocated these from module constants in process/platform/api/ into the
+# catalogue, so the numbers the Programme board renders carry provenance rather
+# than being asserted in code where nothing could cite them.
+#
+# Every entry here is currently a PLACEHOLDER: `is_placeholder: true` and a
+# `source` beginning `{placeholder}`, matching the convention already used in
+# data/catalogue/power/kit_budgets.yaml. That is deliberate and it is the honest
+# state — these were first-pass scoping figures with no primary source, and
+# relocating them does not make them sourced. The values are unchanged, so the
+# boards render exactly what they rendered before; what is new is that the lack
+# of a source is now recorded in the data rather than invisible.
+#
+# Replacing a placeholder means: set the real value, replace `source` with the
+# primary citation, and set `is_placeholder: false`. Nothing else needs to change.
+#
+# Not to be confused with Wave 3's scenario-native cost model
+# (docs/platform/specs/PROGRAMME-COST-MODEL-*.md), which replaces the calculation these
+# anchors feed. This file gives that work a single sourced-shaped input to migrate
+# rather than four constants buried in the projection layer.
+
+category: programme_cost_anchors
+
+launch_cost_per_kg:
+  # Consumed by the Programme board's launch-cost contribution as a two-edge band
+  # (low/high multiplied by the launch mass basis). It is NOT a distribution and
+  # must not be presented as one.
+  low_gbp: 8000.0
+  high_gbp: 15000.0
+  unit: GBP_per_kg
+  source: >-
+    {placeholder} first-pass scoping band carried over from the pre-catalogue
+    projection layer. No primary source. The launch catalogues
+    (data/catalogue/launch/*.yaml) carry sourced per-vehicle cost_gbp figures and
+    are the intended replacement basis once payload-capacity figures are
+    confirmed for each vehicle.
+  is_placeholder: true
+
+hosted_all_up_anchor:
+  # Reference point the hosted top-down cost estimate is compared against on the
+  # Programme board. The half-range is a presentation band around the anchor, not
+  # a modelled uncertainty.
+  value_gbp: 1200000.0
+  half_range_gbp: 300000.0
+  unit: GBP
+  source: >-
+    {placeholder} first-pass hosted all-up programme anchor carried over from the
+    pre-catalogue projection layer. No primary source. Replace with a quoted or
+    bottom-up figure traceable to the hosted-mission programme scalars in
+    MISSION.yaml.
+  is_placeholder: true

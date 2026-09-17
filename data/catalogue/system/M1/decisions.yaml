@@ -1,0 +1,382 @@
+# data/catalogue/system/M1/decisions.yaml
+# Phase 28 / Plan 07 — M1 System Design content set C
+# Source: lumai-m1-design-justification-file.md §4.1–§4.12
+# Source SHA-256 prefix: 01ef988a5464bf34
+# Schema: schema/system_architecture_schema.py — Decision + RejectedAlternative
+# Mission-link tolerance: every mission_links entry pointing at a driver ID that does
+#   not yet exist uses the TODO_xref: prefix per CONTEXT D-22 + D-39. Phase 29 / Phase 30
+#   will replace these with real Mission Design driver IDs as those drivers land.
+#   Plan 28-09 records the baseline TODO_xref count and gates that later phases drive
+#   it monotonically down.
+
+decisions:
+  - id: DJ-01
+    title: Hosted-Payload Mission Form
+    decision: M1 shall be implemented as a hosted payload inside a third-party modified cubesat re-entry platform.
+    rationale: |
+      This decision reduces first-mission scope, schedule, and licensing ambiguity on
+      spacecraft ownership while still allowing M1 to generate the intended risk-retirement
+      evidence. It avoids forcing Lumai to close spacecraft platform development, bus
+      operations, and de-orbit control before the SU and evidence architecture have been
+      validated.
+    rejected_alternatives:
+      - description: Lumai-owned spacecraft for M1.
+        why_rejected: |
+          A Lumai-owned spacecraft would pull spacecraft bus ownership, ADCS, de-orbit
+          authority, communications, and full return architecture into the first mission.
+          That would dilute the purpose of M1 and turn the mission into an integration
+          programme rather than a focused risk-reduction step.
+    required_evidence:
+      - Host provider selection
+      - Modification-scope freeze
+      - Signed host-modification ICD
+      - SU engineering-model fit-check
+      - Host confirmation of re-entry compatibility
+    status: frozen
+    category: physical
+    mission_links:
+      - "TODO_xref:host-provider-selection"
+      - "TODO_xref:m1-scope-freeze"
+    cite:
+      source: "DJF §4.1 — Decision DJ-01: Hosted-Payload Mission Form"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        M1 shall be implemented as a hosted payload inside a third-party modified cubesat
+        re-entry platform.
+
+  - id: DJ-02
+    title: De-orbit and Re-entry Authority Remain Host-Owned
+    decision: Lumai shall not own de-orbit or re-entry command authority for M1.
+    rationale: |
+      The M1 architecture is only coherent if sequence authority remains aligned with
+      the actual vehicle owner. The host provider controls the bus, the orbital state,
+      the de-orbit burn, and the re-entry carrier; therefore the host must own those
+      commands and responsibilities.
+    rejected_alternatives:
+      - description: Shared or partially transferred de-orbit command authority.
+        why_rejected: |
+          Shared authority creates ambiguous fault ownership, unclear licensing posture,
+          and incoherent failure response. It also contradicts the stated M1 sequence-ownership
+          baseline, which assigns Lumai only a safe-state timing confirmation prior to host
+          burn initiation.
+    required_evidence:
+      - De-orbit ownership map
+      - Sequence ownership map
+      - Timing and event-marker closure
+      - Signed ICD allocating every de-orbit responsibility crossing
+    status: frozen
+    category: physical
+    mission_links:
+      - "TODO_xref:deorbit-ownership-map"
+      - "TODO_xref:host-icd-status"
+    cite:
+      source: "DJF §4.2 — Decision DJ-02: De-orbit and Re-entry Authority Remain Host-Owned"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        Lumai shall not own de-orbit or re-entry command authority for M1.
+
+  - id: DJ-03
+    title: SU Treated as Passive Through EDL
+    decision: The SU shall be passive through de-orbit and atmospheric entry, with no propulsion, no attitude control, and no separation mechanism.
+    rationale: |
+      Passive survivability is the correct architectural posture for M1 because it is
+      compatible with the hosted-payload role and preserves strict ownership separation.
+      It limits Lumai authority during the hazardous EDL sequence and makes survival an
+      interface-bounded design problem instead of a vehicle-control problem.
+    rejected_alternatives:
+      - description: Active SU-controlled EDL behaviour.
+        why_rejected: |
+          Active EDL behaviour would require Lumai-owned guidance, control, and sequence
+          authority inconsistent with the hosted-payload mission form. It would also
+          increase verification burden while not contributing to the main M1 objective.
+    required_evidence:
+      - SU survival envelope
+      - Host-provided attitude-stability confirmation
+      - Re-entry load case delivery
+      - Fit-check evidence
+      - Post-impact survivability evidence against host ICD envelopes
+    status: frozen
+    category: functional
+    mission_links:
+      - "TODO_xref:su-survival-envelope"
+      - "TODO_xref:host-attitude-stability"
+    cite:
+      source: "DJF §4.3 — Decision DJ-03: SU Treated as Passive Through EDL"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        The SU shall be passive through de-orbit and atmospheric entry, with no
+        propulsion, no attitude control, and no separation mechanism.
+
+  - id: DJ-04
+    title: Ballistic Entry Assumption for M1
+    decision: M1 shall assume a ballistic re-entry profile provided by the host platform.
+    rationale: |
+      The ballistic assumption simplifies the entry trade space, keeps M1 aligned to
+      hosted-payload constraints, and allows Lumai to flow environment requirements to
+      the host without designing a lifting or controlled-return vehicle. It also aligns
+      with the wider Track D programme decision to baseline ballistic entry and formally
+      close lifting options.
+    rejected_alternatives:
+      - description: Lifting or actively controlled entry in M1.
+        why_rejected: |
+          Lifting entry would require a vehicle-level control and TPS optimisation problem
+          outside M1 scope. The benefits are not necessary for the M1 risk-retirement
+          objective.
+    required_evidence:
+      - Ballistic entry baseline closure
+      - Bounded peak heat-flux and integrated-load envelope
+      - Host ICD commitments on SU-bay environment and attachment load path
+    status: frozen
+    category: functional
+    mission_links:
+      - "TODO_xref:entry-corridor-closure"
+      - "TODO_xref:peak-heat-flux-envelope"
+    cite:
+      source: "DJF §4.4 — Decision DJ-04: Ballistic Entry Assumption for M1"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        M1 shall assume a ballistic re-entry profile provided by the host platform.
+
+  - id: DJ-05
+    title: Strict Core Lab Module / Wet-Path Boundary
+    decision: The Core Lab Module (CLM) and wet-path shall remain architecturally distinct with an explicit frozen boundary.
+    rationale: |
+      This boundary prevents responsibility drift between electronics/control functions
+      and biological fluid/gas functions. It allows each side to be designed, verified,
+      and fault-contained against its own criticality while preserving clear ownership
+      of what crosses the boundary.
+    rejected_alternatives:
+      - description: Monolithic mixed CLM / wet-path architecture.
+        why_rejected: |
+          A monolithic architecture obscures fault isolation, complicates contamination
+          and servicing logic, and weakens interface ownership. It also undermines
+          maintainable systems allocation between payload electronics and biological
+          handling functions.
+    required_evidence:
+      - Boundary freeze document
+      - Interface-crossing ownership map
+      - Consistency confirmation with the cartridge boundary
+    status: frozen
+    category: logical
+    mission_links:
+      - "TODO_xref:clm-wet-path-boundary-freeze"
+    cite:
+      source: "DJF §4.5 — Decision DJ-05: Strict Core Lab Module / Wet-Path Boundary"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        The Core Lab Module (CLM) and wet-path shall remain architecturally distinct
+        with an explicit frozen boundary.
+
+  - id: DJ-06
+    title: Capsule / Cartridge Responsibility Split
+    decision: The capsule-side (SU-side) and cartridge-side responsibilities shall be explicitly frozen before detailed design closure.
+    rationale: |
+      The biological article and the enclosing survival system have different
+      responsibilities, risks, and servicing constraints. Freezing the split prevents
+      hidden scope transfer and ensures every shared interface has a named owner.
+    rejected_alternatives:
+      - description: Deferred or partially implicit split.
+        why_rejected: |
+          An implicit split would create integration ambiguity, compromise verification
+          traceability, and increase the risk of late rework around containment,
+          atmosphere, thermal buffering, and extraction.
+    required_evidence:
+      - Capsule/cartridge responsibility-split document under change control and accepted by the relevant leads
+    status: frozen
+    category: logical
+    mission_links:
+      - "TODO_xref:capsule-cartridge-split-freeze"
+    cite:
+      source: "DJF §4.6 — Decision DJ-06: Capsule / Cartridge Responsibility Split"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        The capsule-side (SU-side) and cartridge-side responsibilities shall be
+        explicitly frozen before detailed design closure.
+
+  - id: DJ-07
+    title: Internal Environment as a System-Level Architectural Feature
+    decision: The biological internal environment shall be treated as a top-level architectural driver, not a local subsystem detail.
+    rationale: |
+      The biology-support environment determines thermal strategy, atmosphere strategy,
+      power reserve, dwell continuity, containment, and landed-state logic. It therefore
+      belongs at system-architecture level rather than being left to local design
+      optimisation.
+    rejected_alternatives:
+      - description: Defer environment closure to subsystem implementation.
+        why_rejected: |
+          That would allow downstream subsystems to optimise around inconsistent
+          assumptions, creating boundary churn and invalidating qualification evidence.
+    required_evidence:
+      - Environment concept selection
+      - Internal-environment requirements issue
+      - First-article thermal evidence
+      - TVac and dwell campaign
+      - Thermal-dwell baseline freeze
+    status: frozen
+    category: functional
+    mission_links:
+      - "TODO_xref:internal-environment-baseline"
+      - "TODO_xref:thermal-dwell-baseline"
+    cite:
+      source: "DJF §4.7 — Decision DJ-07: Internal Environment as a System-Level Architectural Feature"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        The biological internal environment shall be treated as a top-level
+        architectural driver, not a local subsystem detail.
+
+  - id: DJ-08
+    title: Power Architecture Prioritises Degraded Survival and Recovery Reserve
+    decision: The power architecture shall be justified against biology-critical continuity, degraded-power survival, and de-orbit / recovery reserve, not nominal science operations alone.
+    rationale: |
+      In M1 the value of the mission depends on preserving biology and evidence through
+      off-nominal phases and post-impact handover, not merely powering the payload during
+      normal orbital operations. Reserve and degraded-mode behaviour are therefore
+      architectural requirements.
+    rejected_alternatives:
+      - description: Nominal-operations-only power sizing.
+        why_rejected: |
+          Such an architecture would fail the M1 mission purpose by allowing late-phase
+          biology or data loss during the very phases M1 is intended to prove.
+    required_evidence:
+      - Power architecture trade closure
+      - Reserve allocation and brownout handling proof
+      - Degraded-power survival demonstration
+      - De-orbit and recovery reserve proof
+      - Power baseline freeze
+    status: frozen
+    category: logical
+    mission_links:
+      - "TODO_xref:power-baseline-freeze"
+      - "TODO_xref:degraded-power-survival-proof"
+    cite:
+      source: "DJF §4.8 — Decision DJ-08: Power Architecture Prioritises Degraded Survival and Recovery Reserve"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        The power architecture shall be justified against biology-critical continuity,
+        degraded-power survival, and de-orbit / recovery reserve, not nominal science
+        operations alone.
+
+  - id: DJ-09
+    title: Timebase and Evidence Integrity Are First-Class Architecture
+    decision: Timebase ownership, logging architecture, reconstruction logic, and evidence packaging shall be formally baselined as architecture.
+    rationale: |
+      M1 explicitly exists to prove the science data chain. If the timebase, logging,
+      reconstruction, and evidence ownership are not frozen as architecture, the mission
+      cannot claim interpretable evidence even if the biology survives.
+    rejected_alternatives:
+      - description: Treat evidence handling as downstream software implementation detail.
+        why_rejected: |
+          That would weaken accountability for drift budgets, record attribution, corruption
+          handling, and pack assembly. The result could be a mission that flies but cannot
+          defend the validity of its data products.
+    required_evidence:
+      - Timebase ownership closure
+      - Logging architecture prototype
+      - Clock-discipline proof
+      - Reconstruction and integrity proof
+      - Evidence Pack prototype
+      - Evidence ownership closure
+    status: frozen
+    category: logical
+    mission_links:
+      - "TODO_xref:timebase-baseline"
+      - "TODO_xref:evidence-ownership-closure"
+    cite:
+      source: "DJF §4.9 — Decision DJ-09: Timebase and Evidence Integrity Are First-Class Architecture"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        Timebase ownership, logging architecture, reconstruction logic, and evidence
+        packaging shall be formally baselined as architecture.
+
+  - id: DJ-10
+    title: Observability Allocation Derived from CTQ Basis
+    decision: Observability shall be derived from CTQ-driven mission questions and explicitly allocated across onboard and partner-owned channels.
+    rationale: |
+      This prevents instrumentation from becoming opportunistic or untraceable. Every
+      observable is justified by an underlying mission need and then assigned to a
+      sensing owner, preserving a complete and reviewable observability chain.
+    rejected_alternatives:
+      - description: Additive sensing without CTQ traceability.
+        why_rejected: |
+          It increases mass, power, and data burden without guaranteeing decision-relevant
+          evidence. It also risks leaving important observables unowned while collecting
+          low-value data.
+    required_evidence:
+      - Observability scope launch from CTQ basis
+      - Sensor-suite trade closure
+      - Science versus housekeeping allocation
+      - Onboard versus partner allocation
+      - Observability baseline freeze
+    status: frozen
+    category: logical
+    mission_links:
+      - "TODO_xref:observability-baseline-freeze"
+      - "TODO_xref:sensor-suite-trade-closure"
+    cite:
+      source: "DJF §4.10 — Decision DJ-10: Observability Allocation Derived from CTQ Basis"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        Observability shall be derived from CTQ-driven mission questions and explicitly
+        allocated across onboard and partner-owned channels.
+
+  - id: DJ-11
+    title: Safe-State Confirmation Is Lumai's Sole M1 Sequence Action
+    decision: Lumai's active role in the M1 de-orbit sequence shall be limited to confirming SU safe-state completion within the host burn window.
+    rationale: |
+      This is the minimum active role consistent with protecting the payload while
+      preserving host ownership of hazardous sequence control. It gives Lumai
+      responsibility for the state of its own payload without creating command ambiguity
+      over the spacecraft.
+    rejected_alternatives:
+      - description: Lumai participation in burn command, abort command, or in-EDL passivation control.
+        why_rejected: |
+          These actions require spacecraft authority that Lumai does not possess in M1.
+          They would blur the ownership model and create an unjustified operational
+          architecture.
+    required_evidence:
+      - Safe-state logic and timing confirmation evidence
+      - Event-marker closure
+      - Host acceptance of the timing interface in the ICD
+    status: frozen
+    category: functional
+    mission_links:
+      - "TODO_xref:safe-state-timing-confirmation"
+      - "TODO_xref:event-marker-closure"
+    cite:
+      source: "DJF §4.11 — Decision DJ-11: Safe-State Confirmation Is Lumai's Sole M1 Sequence Action"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        Lumai's active role in the M1 de-orbit sequence shall be limited to confirming
+        SU safe-state completion within the host burn window.
+
+  - id: DJ-12
+    title: Host Modification ICD Is the One-Way-Door Architectural Closure Item
+    decision: Host modification ICD execution shall be treated as the principal architecture-closure event for the M1 hosted mission.
+    rationale: |
+      Until the ICD is signed, the architecture remains partly conceptual because
+      accommodation, structural margin, thermal environment, RF line-of-sight, and
+      sequence ownership are not yet contractually closed. Once signed, the mission
+      boundary becomes real and change-controlled.
+    rejected_alternatives:
+      - description: Treat host engagement as an informal integration activity outside the architecture baseline.
+        why_rejected: |
+          Informal host integration would leave the most mission-critical assumptions
+          uncontrolled and would make justification dependent on verbal expectations
+          rather than frozen commitments.
+    required_evidence:
+      - Signed ICD
+      - SU engineering-model fit-check
+      - RF line-of-sight verification
+      - Attitude-stability validation
+      - Modified-bus structural margin confirmation
+    status: frozen
+    category: physical
+    mission_links:
+      - "TODO_xref:host-icd-signed"
+      - "TODO_xref:su-engineering-model-fit-check"
+    cite:
+      source: "DJF §4.12 — Decision DJ-12: Host Modification ICD Is the One-Way-Door Architectural Closure Item"
+      source_sha: "01ef988a5464bf34"
+      verbatim: |
+        Host modification ICD execution shall be treated as the principal
+        architecture-closure event for the M1 hosted mission.

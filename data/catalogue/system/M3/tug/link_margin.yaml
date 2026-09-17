@@ -1,0 +1,18 @@
+# P48 link_margin catalogue — M3 free_flyer_tug (architecture=free_flyer_tug).
+#
+# D-Orbit ION-style tug provides S-band downlink for both telemetry
+# and science data. Smallsat-class link budget — larger EIRP and
+# higher data rate than M1 host-UHF.
+#
+# Loader: app.domain.comms.load_link_margin_catalogue.
+
+architecture: free_flyer_tug
+mission_id: M3
+assumption_class: "first_pass_scoping"
+
+freq_MHz: 2245.0          # S-band (D-Orbit ION typical)
+eirp_dBW: 12.0            # smallsat S-band tx
+gt_dB_K: 8.0              # ground-station S-band G/T (KSAT/RBC equivalents)
+data_rate_kbps: 256.0     # tug S-band downlink capacity
+range_km: 2200.0          # SSO 600 km zenith-pass slant range envelope
+eb_n0_req_dB: 10.0

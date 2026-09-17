@@ -1,0 +1,97 @@
+# data/catalogue/system/M1/telemetry_classes.yaml
+# P54.2 Bundle G2 - Wireframes §4.2 telemetry classes table.
+#
+# Per-stream entries (class × volume × cadence × owner). Drives the
+# link budget below (G3 sufficiency panel). Catalogue-incomplete rows
+# render `— undefined` + `○` per the §4.1/§4.2 sentinel convention.
+#
+# Schema:
+#   id: short identifier
+#   name: human-facing label
+#   class: safety | housekeeping | science | debug
+#   volume_kbps: average channel volume (kbps); null = sentinel
+#   cadence: per-orbit | continuous | on-demand | safe-mode-only
+#   owner: logical_element_id (logical.*)
+#   status: covered | sentinel
+#   notes: optional caveat
+#
+# Sources: lumai-m1-design-description.md §11 (priority packet ladder)
+# + compute_safety_case.comms (ChannelPrioritiesResult) where the
+# per-stream volume is currently derived for P48's link-budget
+# distribution. This catalogue is the structured surface; the
+# downstream link budget reads compute_link_margin_distribution for
+# its aggregate.
+
+telemetry_classes:
+  - id: safety
+    name: Safety-case telemetry
+    class: safety
+    volume_kbps: 0.8
+    cadence: continuous
+    owner: logical.observability_manager
+    status: covered
+    notes: "Highest-priority packet ladder rung; never dropped under
+            degraded power."
+
+  - id: viability
+    name: Biology viability flag
+    class: safety
+    volume_kbps: 0.2
+    cadence: continuous
+    owner: logical.wet_path_manager
+    status: covered
+    notes: "Regulator-tracked output (the M1 biology-survival proof
+            stream). Latency budget: <60s contact-to-receipt."
+
+  - id: housekeeping
+    name: Housekeeping
+    class: housekeeping
+    volume_kbps: 1.5
+    cadence: continuous
+    owner: logical.observability_manager
+    status: covered
+    notes: "Power / thermal / structure / time-and-evidence rolling
+            window. Demoted under degraded-power mode (see TD-...)."
+
+  - id: science_summary
+    name: Science summary
+    class: science
+    volume_kbps: 4.0
+    cadence: per-orbit
+    owner: logical.observability_manager
+    status: covered
+    notes: "Per-orbit biology-event summary digest (counts + flags);
+            full imagery sits in `science_imagery` for downlink-windowed
+            transmission."
+
+  - id: science_imagery
+    name: Science imagery
+    class: science
+    volume_kbps: 16.0
+    cadence: on-demand
+    owner: logical.imaging_manager
+    status: covered
+    notes: "Compressed JPEG2000; transmitted during ground contacts
+            only. NVRAM-buffered between contacts (72h ring per DDD §11)."
+
+  - id: safe_state_proof
+    name: Safe-state confirmation packet
+    class: safety
+    volume_kbps: 0.3
+    cadence: safe-mode-only
+    owner: logical.safe_state_manager
+    status: covered
+    notes: "DJ-11: Lumai's sole sequence action in M1. Emitted on
+            safe_state_manager transition + on every contact while
+            in pre_burn_safe_state."
+
+  - id: debug_trace
+    name: Debug trace
+    class: debug
+    volume_kbps: null
+    cadence: on-demand
+    owner: logical.observability_manager
+    status: sentinel
+    notes: "Debug stream sized + cadence-defined post-flight-software
+            integration. Sentinel ○ until the FSW debug payload is
+            specified by the FSW vendor (DDD §11 placeholder)."

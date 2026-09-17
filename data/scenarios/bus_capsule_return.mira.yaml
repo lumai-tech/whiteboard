@@ -1,0 +1,126 @@
+key: {slug: bus_capsule_return, configuration: mira}
+legacy_adapter_contract: {adapters: [controlled_return_v1]}
+bodies:
+  - {kind: propagated, id: bus, role: mira_otv}
+  - {kind: propagated, id: capsule, role: lumai_return_capsule}
+phases:
+  - id: p_bus_attached
+    body_id: bus
+    kind: attached
+    services:
+      environment: {kind: on_orbit_flux}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: solar_battery}
+      data: {kind: nominal_downlink}
+    roles: {owner: propulsion_tug_contractor, operator: propulsion_tug_contractor, manoeuvre_executor: propulsion_tug_contractor, licence_holder: propulsion_tug_contractor}
+    state: {mass_kg: 300.0, thermal_energy_j: 1100000.0, battery_energy_wh: 300.0, available_power_w: 180.0, navigation_covariance_trace_m2: 24.0}
+  - id: p_capsule_attached
+    body_id: capsule
+    kind: attached
+    services:
+      environment: {kind: on_orbit_flux, provider: bus}
+      thermal_boundary: {kind: provider_supplied, provider: bus}
+      power: {kind: provider_supplied, provider: bus}
+      data: {kind: nominal_downlink, provider: bus}
+    roles: {owner: Lumai, operator: propulsion_tug_contractor, manoeuvre_executor: propulsion_tug_contractor, licence_holder: Lumai}
+    state: {mass_kg: 120.0, thermal_energy_j: 200000.0, battery_energy_wh: 40.0, available_power_w: 20.0, navigation_covariance_trace_m2: 8.0}
+  - id: p_bus_deorbit
+    body_id: bus
+    kind: deorbit_burn
+    predecessors: [t_separation]
+    services:
+      environment: {kind: on_orbit_flux}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: solar_battery}
+      data: {kind: nominal_downlink}
+    roles: {owner: propulsion_tug_contractor, operator: propulsion_tug_contractor, manoeuvre_executor: propulsion_tug_contractor, licence_holder: propulsion_tug_contractor}
+  - id: p_bus_disposal
+    body_id: bus
+    kind: disposal
+    predecessors: [p_bus_deorbit]
+    services:
+      environment: {kind: aeroheating}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: none}
+      data: {kind: none}
+    roles: {owner: propulsion_tug_contractor, operator: propulsion_tug_contractor, manoeuvre_executor: propulsion_tug_contractor, licence_holder: propulsion_tug_contractor}
+  - id: p_capsule_entry
+    body_id: capsule
+    kind: entry
+    predecessors: [t_separation]
+    services:
+      environment: {kind: aeroheating}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: primary_battery}
+      data: {kind: blackout_telemetry}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: propulsion_tug_contractor, licence_holder: Lumai}
+  - id: p_capsule_descent
+    body_id: capsule
+    kind: descent
+    predecessors: [p_capsule_entry]
+    services:
+      environment: {kind: aeroheating}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: primary_battery}
+      data: {kind: blackout_telemetry}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: Lumai, licence_holder: Lumai}
+  - id: p_capsule_recovery
+    body_id: capsule
+    kind: recovery
+    predecessors: [p_capsule_descent]
+    services:
+      environment: {kind: ground}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: primary_battery}
+      data: {kind: store_and_forward}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: Lumai, licence_holder: Lumai}
+transitions:
+  - id: t_separation
+    kind: separation
+    participants: [bus, capsule]
+    predecessors: [p_bus_attached, p_capsule_attached]
+    parameters:
+      screening_partition_basis: >
+        300 kg configured-wet-mass screening estimate for the propulsion tug plus
+        120 kg Lumai return capsule; replace the carrier estimate with a provider
+        configuration sheet before design freeze.
+      post_states:
+        bus: {mass_kg: 300.0, thermal_energy_j: 1100000.0, battery_energy_wh: 300.0, available_power_w: 180.0, navigation_covariance_trace_m2: 24.0}
+        capsule: {mass_kg: 120.0, thermal_energy_j: 200000.0, battery_energy_wh: 40.0, available_power_w: 20.0, navigation_covariance_trace_m2: 8.0}
+      conserved_quantities: [mass_kg, thermal_energy_j, battery_energy_wh]
+      continuity_quantities: [available_power_w, navigation_covariance_trace_m2]
+policy: {reuse: false, return_objective: object}
+conops_trace_bindings:
+  - trace_key: payload-thermal
+    phase_ids: [p_capsule_attached, p_capsule_entry]
+  - trace_key: comms-downlink
+    phase_ids: [p_capsule_attached]
+  - trace_key: entry-survivability
+    phase_ids: [p_capsule_entry, p_capsule_descent, p_capsule_recovery]
+terminal_dispositions:
+  - {body_id: bus, terminal_node_id: p_bus_disposal, kind: passive_decay, evidence_version: '1.0'}
+  - {body_id: capsule, terminal_node_id: p_capsule_recovery, kind: controlled_recovery, evidence_version: '1.0', recovery_zone_ref: mission.recovery_zone}
+wiring:
+  body_dispositions: [{body_id: bus, kind: passive_decay}, {body_id: capsule, kind: controlled_recovery}]
+  active_modules: [mission.visibility_contact_windows.low, mission.entry_trajectory.low, mission.entry_corridor.low, mission.entry_tps.low, mission.deorbit_disposal.low, mission.recovery_targeting.low, system.comms_link_margin.low, system.science_return.low, system.power_budget.low, system.mass_budget.low, system.return_vehicle_mass_fraction.low, system.pointing_budget.low, system.payload_thermal_control.low, system.return_vehicle_subsystem_survivability.screening, regulatory.spectrum_posture.screening, regulatory.operator_licensing_posture.low, safety.reentry_dispersion.low, safety.return_vehicle_guidance_targeting.screening, safety.expected_casualty_ec.low, programme.cost_topdown.low, programme.schedule_critical_path.low, programme.risk_gate_readiness.screening]
+  inactive_modules: [mission.orbital_lifetime.low, regulatory.debris_lifetime.low]
+  critical_path: [{producer: scenario.terminal_disposition.execution, consumer: api.v2.mission.terminal_dispositions}]
+  forbidden_bindings: [{body_id: bus, prohibited_input_ref: recovery_zone.centre_lat_deg}]
+  surfaces: [{evidence_id: mission.terminal_disposition.bus.p_bus_disposal, surface: mission.terminal_dispositions}, {evidence_id: mission.terminal_disposition.capsule.p_capsule_recovery, surface: mission.terminal_dispositions}]
+dependencies:
+  - id: d_mira_disposal
+    provider: bus
+    obligation: mira_separation_and_disposal_service
+    governs: [p_bus_deorbit]
+    status: unproven
+    evidence_ref: M3.arch_evidence.deorbit_executor
+    affected_claims: [mission_execution]
+    contingency: hold_capsule_attached_and_delay_return_sequence
+success:
+  claims:
+    - {id: mission_execution, required_outputs: [mission.entry_trajectory]}
+    - {id: payload_environment, required_outputs: [system.payload_thermal_control]}
+    - {id: science_return, required_outputs: [system.science_return]}
+    - {id: public_safety, required_outputs: [safety.expected_casualty_ec]}
+    - {id: programme_readiness, required_outputs: [programme.risk_gate_readiness]}
+  required_claim_ids: [mission_execution, payload_environment, science_return, public_safety, programme_readiness]

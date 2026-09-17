@@ -1,0 +1,22 @@
+# P48 link_margin catalogue — M1 Hosted_IOD (architecture=hosted_cubelab_iod).
+#
+# Per-arch deterministic link parameters consumed by
+# app.domain.comms.compute_link_margin_distribution. Combined with the
+# 4 link_budget sigmas in data/uncertainty_models.yaml to produce the
+# closed-form analytic FORM reliability P(margin ≥ 0).
+#
+# Per D-P48-4 of the §14.9.6 P48 activation pre-flight. UHF link via
+# the host CubeSat bus radio (typical 12U commercial platform). Values
+# match the M1 mission_design catalogue downlink_kbps (9.6) and the
+# M1 host_platforms.yaml HyperCurie / Stellar entries.
+
+architecture: hosted_cubelab_iod
+mission_id: M1
+assumption_class: "first_pass_scoping"
+
+freq_MHz: 437.0           # UHF amateur band (typical cubesat downlink)
+eirp_dBW: 4.0             # ~2.5 W TX × 4 dBi patch antenna
+gt_dB_K: 0.0              # mid-latitude UHF ground station G/T
+data_rate_kbps: 9.6       # matches M1 mission_design downlink_kbps
+range_km: 1500.0          # SSO 550 km zenith-pass slant range envelope
+eb_n0_req_dB: 10.0        # QPSK BER ~1e-6

@@ -1,0 +1,28 @@
+# P46 mission_design catalogue — M3 free_flyer_bus (architecture=free_flyer_bus).
+#
+# Free-flyer commercial bus architecture: GomSpace / Endurosat / similar
+# COTS bus integrated with Lumai payload + entry kit. Longer mission
+# duration than M1; bus provides full on-orbit IOC.
+#
+# Loader: app.domain.mission_design.load_mission_design_catalogue.
+
+architecture: free_flyer_bus
+mission_id: M3
+assumption_class: "first_pass_scoping"
+
+payload_requirements:
+  temperature_setpoint_K: 310.15
+  temperature_tolerance_K: 0.5
+  co2_fraction: 0.05
+  co2_tolerance: 0.01
+  biology_min_duration_days: 180
+  media_pump_power_W: 3.5
+  co2_controller_power_W: 1.5
+  thermal_heater_daylight_W: 3.0
+  thermal_heater_eclipse_W: 8.0
+  avionics_power_W: 2.0
+
+timeline:
+  launch_phase_days: 0.021
+  checkout_phase_days: 14.0
+  entry_phase_days: 0.015

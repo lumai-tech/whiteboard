@@ -1,0 +1,53 @@
+# P47 system_design catalogue — M3 free_flyer_bus
+# (architecture=free_flyer_bus). Primary commercial smallsat bus.
+#
+# M3 capsule sizing (80–120 kg) requires a smallsat-class host
+# (Surrey SSTL-150, AAC Clyde Sirius, Astrocast etc.) — beyond the
+# cubesat class that hosts M1.
+#
+# Loader: app.domain.system_design.load_system_design_catalogue.
+
+architecture: free_flyer_bus
+mission_id: M3
+assumption_class: "first_pass_scoping"
+
+mass:
+  # Smallsat commercial bus ~200 kg wet; payload allowance ~150 kg
+  # accommodates the M3 entry capsule (120 kg per MISSION.yaml) +
+  # science cradle.
+  host_limit_kg: 150.0
+  allocated_kg: 140.0
+  current_best_estimate_kg: 125.0
+  uncertainty_pct: 3.0
+
+power:
+  # Commercial smallsat bus 300 W avg / 500 W peak payload allowance.
+  host_availability_W: 300.0
+  peak_draw_W: 60.0
+  average_draw_W: 40.0
+  peak_draw_uncertainty_pct: 10.0
+  duty_cycle_uncertainty_pct: 15.0
+
+icd:
+  # Smallsat commercial ICD: SpaceWire common; 28 V rail.
+  mass_kg: 150.0
+  volume_U: 120.0
+  cg_offset_mm: 50.0
+  vibration_g: 14.0
+  power_W: 300.0
+  voltage_V: 28.0
+  data_bus_type: "spi"
+  timing_accuracy_s: 0.5
+
+geometry:
+  available_volume_U: 120.0
+  occupied_volume_U: 60.0
+  cg_offset_mm: 20.0
+  keep_out_clearance_mm: 20.0
+
+thermal:
+  node_yaml: null
+  coupling_yaml: null
+  biology_hot_limit_K: 313.15
+  biology_cold_limit_K: 307.15
+  biology_limits_source: "first_pass_scoping"

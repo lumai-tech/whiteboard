@@ -1,0 +1,35 @@
+# Cold gas thruster catalogue — migrated from data/propulsion_deck.yaml. Phase 19 SUPPLY-04.
+# performance keys thrust_N, isp_s, mass_dry_kg preserved verbatim.
+category: propulsion_cold_gas
+
+suppliers:
+  - tag: moog_space
+    entity: "Moog Space and Defense Group"
+    country: US
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify primary technical contact and request datasheet"
+
+products:
+  - tag: moog_58e_cold_gas
+    supplier_tag: moog_space
+    model: "58E Series Cold Gas (N2)"
+    mass_kg: 0.18
+    volume_m3: 2.0e-4
+    cost_gbp: 8000.0
+    lead_time_weeks: 20
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "M4_mounting_flange"
+      electrical: "+12V_solenoid"
+      data: "discrete_command"
+      thermal: null
+    performance:
+      thrust_N: 0.45
+      isp_s: 65
+      mass_dry_kg: 0.18
+      mass_propellant_kg: 1.5
+    heritage: "Moog Space catalog; widely flown small satellite heritage"
+    notes: null

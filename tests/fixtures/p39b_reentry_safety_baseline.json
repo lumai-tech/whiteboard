@@ -1,0 +1,56 @@
+{
+  "domain_snapshot": {
+    "destructive_entry": {
+      "expected_casualty_Ec": 2.1531450946021577e-05,
+      "ground_impact_velocity_ms": 56.48181502502028,
+      "heat_load_J": 527477444.97681,
+      "peak_decel_g": 9.182235522310961,
+      "peak_heating_rate_W_m2": 5539200.610789602,
+      "recession_depth_m": 0.07073553026306459,
+      "surviving_mass_kg": 0.0,
+      "trajectory_points": 551
+    },
+    "stability": {
+      "label": "CLOSED",
+      "static_margin": 0.04783333333333339
+    }
+  },
+  "metric_cards": {
+    "Ac / fragment": "1.13 m\u00b2",
+    "Ac total": "0.00 m\u00b2",
+    "Classification": "CLOSED",
+    "Ec mean (MC)": "2.15e-05",
+    "Ec p95": "3.98e-05",
+    "FAA limit": "1e-04",
+    "Fragment count": "0",
+    "Heat load": "527.5 MJ/m\u00b2",
+    "Margin": "4.6\u00d7",
+    "Peak decel.": "9.2 g",
+    "Peak heating": "5.54 MW/m\u00b2",
+    "Recession": "70.7 mm",
+    "Static margin": "0.048",
+    "Surviving mass": "0 g"
+  },
+  "mission_id": "M1",
+  "section_headers": [
+    "ON-GROUND CASUALTY RISK (Ec)",
+    "FRAGMENT SURVIVABILITY",
+    "RE-ENTRY TRAJECTORY",
+    "ENTRY STABILITY",
+    "GROUND-TRACK FOOTPRINT",
+    "ASSUMPTIONS"
+  ],
+  "status_badges": [
+    "PASS \u2014 below FAA limit",
+    "windward-stable",
+    "low",
+    "high",
+    "medium",
+    "high",
+    "medium",
+    "medium",
+    "high",
+    "medium"
+  ],
+  "view_class": "track-safety-case-mode safety-case-reentry-ground-safety-view"
+}

@@ -1,0 +1,23 @@
+# ADCS component catalogue (DATA-01, PHYS-33)
+# Two integrated bundles representing MCR-fidelity Representative COTS values.
+# Field key `mode` matches knowledge/adcs.py _VALID_MODES = ("spin", "3axis")
+# and is what select_adcs() filters on. Do NOT change the key name.
+
+adcs_components:
+  - name: "Spin-Stabilised ADCS Bundle"
+    mode: spin
+    mass_kg: 1.5
+    avg_power_W: 2.0
+    peak_power_W: 15.0
+    trl: 9
+    source: "Representative COTS (e.g., NewSpace Systems NMRW + MAG-3)"
+    description: "3-axis magnetorquers + magnetometer for Stage-Ride spin-stabilised control"
+
+  - name: "3-Axis Integrated ADCS Unit"
+    mode: 3axis
+    mass_kg: 2.5
+    avg_power_W: 5.0
+    peak_power_W: 15.0
+    trl: 9
+    source: "Representative COTS (e.g., Blue Canyon XACT-50)"
+    description: "4x reaction wheels + star tracker + IMU + sun sensors + desaturation torquers"

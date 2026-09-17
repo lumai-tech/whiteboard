@@ -1,0 +1,116 @@
+key: {slug: integrated_return_vehicle, configuration: replaceable_tps}
+legacy_adapter_contract: {adapters: [controlled_return_v1]}
+bodies:
+  - {kind: propagated, id: vehicle, role: lumai_integrated_return_vehicle}
+onboard_capability:
+  capability_role: integrated_vehicle_bus
+  maturity: screening
+  source: Integrated Return Vehicle Phase-A vehicle design allocation plus selected propulsion catalogue option
+  dry_mass_kg: 130.0
+  prop_system: biprop
+  isp_s: 265.0
+  max_prop_kg: 30.0
+  thrust_N: 83.5
+  burn_power_W: null
+  avg_power_W: 750.0
+  form_factor: integrated_return_vehicle
+  available_payload_volume_U: 40.0
+  max_payload_mass_kg: 40.0
+  orbit_alt_km: 550.0
+  onorbit_comms:
+    bus_link_type: S-band
+    allocated_downlink_kbps: 100.0
+    contact_windows_per_day: 4.0
+    contact_duration_min: 10.0
+    storage_gb: 32.0
+    freq_MHz: 2200.0
+    tx_power_W: 2.0
+    tx_gain_dBi: 4.0
+    gs_gt_dB_K: 10.0
+    evidence_quality: SCREENING
+phases:
+  - id: p_orbit
+    body_id: vehicle
+    kind: on_orbit
+    services:
+      environment: {kind: on_orbit_flux}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: solar_battery}
+      data: {kind: nominal_downlink}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: Lumai, licence_holder: Lumai}
+    state: {mass_kg: 200.0, payload_mass_kg: 40.0, thermal_energy_j: 1250000.0, battery_energy_wh: 340.0}
+  - id: p_deorbit
+    body_id: vehicle
+    kind: deorbit_burn
+    predecessors: [p_orbit]
+    services:
+      environment: {kind: on_orbit_flux}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: solar_battery}
+      data: {kind: nominal_downlink}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: Lumai, licence_holder: Lumai}
+  - id: p_entry
+    body_id: vehicle
+    kind: entry
+    predecessors: [p_deorbit]
+    services:
+      environment: {kind: aeroheating}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: primary_battery}
+      data: {kind: blackout_telemetry}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: Lumai, licence_holder: Lumai}
+  - id: p_descent
+    body_id: vehicle
+    kind: descent
+    predecessors: [p_entry]
+    services:
+      environment: {kind: aeroheating}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: primary_battery}
+      data: {kind: blackout_telemetry}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: Lumai, licence_holder: Lumai}
+  - id: p_recovery
+    body_id: vehicle
+    kind: recovery
+    predecessors: [p_descent]
+    services:
+      environment: {kind: ground}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: primary_battery}
+      data: {kind: store_and_forward}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: Lumai, licence_holder: Lumai}
+    state: {tps_strategy: replaceable, qualified_reflight_cycles: 1, refurbishment_calendar_days: 14.0, refurbishment_cost_gbp: 0.0, replacement_cost_gbp: 32000.0}
+policy: {reuse: true, return_objective: object}
+conops_trace_bindings:
+  - trace_key: payload-thermal
+    phase_ids: [p_orbit, p_deorbit]
+  - trace_key: comms-downlink
+    phase_ids: [p_orbit]
+  - trace_key: entry-survivability
+    phase_ids: [p_deorbit, p_entry, p_descent, p_recovery]
+terminal_dispositions:
+  - {body_id: vehicle, terminal_node_id: p_recovery, kind: controlled_recovery, evidence_version: '1.0', recovery_zone_ref: mission.recovery_zone}
+wiring:
+  body_dispositions: [{body_id: vehicle, kind: controlled_recovery}]
+  active_modules: [mission.visibility_contact_windows.low, mission.entry_trajectory.low, mission.entry_corridor.low, mission.entry_tps.low, mission.deorbit_disposal.low, mission.recovery_targeting.low, system.comms_link_margin.low, system.science_return.low, system.power_budget.low, system.mass_budget.low, system.return_vehicle_mass_fraction.low, system.pointing_budget.low, system.payload_thermal_control.low, system.return_vehicle_subsystem_survivability.screening, regulatory.spectrum_posture.screening, regulatory.operator_licensing_posture.low, safety.reentry_dispersion.low, safety.return_vehicle_guidance_targeting.screening, safety.expected_casualty_ec.low, programme.cost_topdown.low, programme.schedule_critical_path.low, programme.risk_gate_readiness.screening]
+  inactive_modules: [mission.orbital_lifetime.low, regulatory.debris_lifetime.low]
+  critical_path: [{producer: scenario.terminal_disposition.execution, consumer: api.v2.mission.terminal_dispositions}]
+  forbidden_bindings: []
+  surfaces: [{evidence_id: mission.terminal_disposition.vehicle.p_recovery, surface: mission.terminal_dispositions}]
+dependencies:
+  - id: d_integrated_return_tps_qualification
+    provider: vehicle
+    obligation: arc_jet_bondline_and_recovery_qualification
+    governs: [p_entry, p_recovery]
+    status: unproven
+    evidence_ref: M3.arch_evidence.tps_arc_jet_qual
+    affected_claims: [mission_execution, public_safety]
+    contingency: restrict_to_one_flight_replaceable_tps_until_qualification
+success:
+  claims:
+    - {id: mission_execution, required_outputs: [mission.entry_trajectory]}
+    - {id: payload_environment, required_outputs: [system.payload_thermal_control]}
+    - {id: science_return, required_outputs: [system.science_return]}
+    - {id: public_safety, required_outputs: [safety.expected_casualty_ec]}
+    - {id: programme_readiness, required_outputs: [programme.risk_gate_readiness]}
+  required_claim_ids: [mission_execution, payload_environment, science_return, public_safety, programme_readiness]

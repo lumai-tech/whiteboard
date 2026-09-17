@@ -1,0 +1,103 @@
+# data/catalogue/regulatory/M1/outcomes.yaml
+# Phase 30 / Plan 30-02 — M1 Licensing Outcomes A/B/C/D + top-of-page callout.
+# Schema: schema/regulatory_posture_schema.py::OutcomeOption (list of 4) +
+#         schema/regulatory_posture_schema.py::Verbatim (outcomes_top_callout)
+# Source: CAA PRE-APPLICATION MEETING PACK.md §3.1 (Draft 0.2):
+#   Outcomes table — pack lines 169-172
+#   Top-of-page callout — pack line 174
+#
+# Transcription discipline (CONTEXT D-09):
+#   - Each `verbatim.text` is the pipe-separated row content from the §3.1
+#     outcomes table with `Ch. 6\)` / `Ch. 8\)` markdown-escapes rendered as
+#     `Ch. 6)` / `Ch. 8)`. Row text is otherwise pack-verbatim.
+#   - `outcomes_top_callout.text` is the §3.1 callout "Lumai does not have
+#     a working hypothesis on which outcome is correct." (markdown bold
+#     markers stripped).
+#   - `verbatim.source_sha` is the 12-char SHA-256 hex prefix of the bytes
+#     in verbatim.text, computed by tests/schema/_compute_m1_source_shas.py.
+#   - Side-panel fields (implications, evidence_required, gated_questions)
+#     are derived from the structured outcome metadata (rationale +
+#     orbital_licence + return_licence) per CONTEXT D-21; not verbatim.
+
+outcomes_top_callout:
+  text: "Lumai does not have a working hypothesis on which outcome is correct."
+  source_sha: "7147315704e6"
+
+outcomes:
+  - id: A
+    label: "Full licensing"
+    orbital_licence: yes_ch6
+    return_licence: yes_ch8
+    rationale: |
+      Conservative: Lumai is the "operator" because it procures the mission
+      and its payload returns.
+    cite: "CAA §3.1 outcomes table"
+    verbatim:
+      text: 'A: Full licensing | Yes (Ch. 6) | Yes (Ch. 8) | Conservative: Lumai is the "operator" because it procures the mission and its payload returns'
+      source_sha: "2b0e2aa172cb"
+    implications:
+      - "Both Ch. 6 orbital operator licence and Ch. 8 return operator licence required for M1."
+      - "Highest regulatory burden of the four outcomes."
+      - "Lumai assumes full SIA 2018 operator responsibilities despite hosted-payload posture."
+    evidence_required:
+      - "Evidence Lumai meets the SIA 2018 'operator' definition despite hosted-payload posture."
+      - "Return-operator safety case for a passive payload-fragment re-entry."
+      - "Host provider ICD demonstrating Lumai retains 'operator' responsibilities through SU return."
+    gated_questions: ["Q1", "Q2", "Q3"]
+
+  - id: B
+    label: "Orbital only"
+    orbital_licence: yes_ch6
+    return_licence: "no"
+    rationale: |
+      SU survival is incidental; Lumai has no active "return" authority.
+    cite: "CAA §3.1 outcomes table"
+    verbatim:
+      text: 'B: Orbital only | Yes (Ch. 6) | No | SU survival is incidental; Lumai has no active "return" authority'
+      source_sha: "0b43f92d1fe4"
+    implications:
+      - "Ch. 6 orbital operator licence only; Ch. 8 return operator licence does not apply."
+      - "Re-entry treated as fragment incidental to host bus's de-orbit, not a regulated 'return' of a space object."
+    evidence_required:
+      - "Demonstration that SU survival is not a planned 'return' of a space object under SIA 2018 Ch. 8."
+      - "Host provider takes responsibility for the controlled de-orbit phase; Lumai's payload is incidental."
+    gated_questions: ["Q1", "Q2", "Q3"]
+
+  - id: C
+    label: "Neither"
+    orbital_licence: "no"
+    return_licence: "no"
+    rationale: |
+      Lumai is a payload customer, not an operator; host provider holds any
+      applicable licences.
+    cite: "CAA §3.1 outcomes table"
+    verbatim:
+      text: "C: Neither | No | No | Lumai is a payload customer, not an operator; host provider holds any applicable licences"
+      source_sha: "63d2d55e5072"
+    implications:
+      - "No SIA 2018 licences required of Lumai; host provider's licences cover the entire mission lifecycle."
+      - "Lowest regulatory burden but depends on CAA accepting the hosted-payload-customer carve-out."
+    evidence_required:
+      - "Host provider's licence(s) demonstrably cover the SU's orbital + re-entry phases."
+      - "CAA acceptance of payload-customer carve-out for a UK entity procuring a re-entering payload."
+    gated_questions: ["Q1", "Q2", "Q3"]
+
+  - id: D
+    label: "OSA only"
+    orbital_licence: osa_overseas
+    return_licence: "no"
+    rationale: |
+      SIA does not apply; OSA overseas activity obligation may apply to
+      Lumai as UK entity procuring space activity.
+    cite: "CAA §3.1 outcomes table"
+    verbatim:
+      text: "D: OSA only | OSA overseas activity | No SIA | SIA does not apply; OSA overseas activity obligation may apply to Lumai as UK entity procuring space activity"
+      source_sha: "41df6a16312c"
+    implications:
+      - "Outer Space Act 1986 overseas-activity licence required; no SIA 2018 licences."
+      - "Directly gated by Q5 — connects to osa_applicability.yaml analysis."
+      - "UK procurement of overseas space activity treated as the regulated act, not orbital operation."
+    evidence_required:
+      - "OSA 1986 applicability analysis (see osa_applicability.yaml)."
+      - "Confirmation from CAA that OSA overseas-activity licence framework applies to hosted-payload procurement."
+    gated_questions: ["Q5"]

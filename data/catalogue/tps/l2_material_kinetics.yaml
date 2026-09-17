@@ -1,0 +1,52 @@
+schema_version: "1.0"
+name: "L2 decomposing-solid material kinetics placeholders"
+category: "tps_ablative"
+notes:
+  - "Placeholder catalogue for dec_braun_decomposing readiness gating."
+  - "Entries are intentionally incomplete until validated kinetics datasets are available."
+
+materials:
+  HARLEM:
+    material_kinetics:
+      virgin_density_kg_m3: 270.0
+      char_density_kg_m3: 182.0
+      recession_threshold_k: 2000.0
+      component_mass_fractions:
+        resin: 0.42
+        fiber: 0.58
+      arrhenius:
+        resin:
+          pre_exponential_1_s: 1200000.0
+          activation_energy_j_mol: 98000.0
+        fiber:
+          pre_exponential_1_s: 850000.0
+          activation_energy_j_mol: 121000.0
+      state_property_curves:
+        temperature_k: [300.0, 600.0, 900.0, 1200.0, 1500.0]
+        k_virgin_w_mk: [0.28, 0.30, 0.33, 0.36, 0.40]
+        k_char_w_mk: [0.16, 0.18, 0.20, 0.22, 0.24]
+        cp_virgin_j_kgk: [1200.0, 1275.0, 1350.0, 1425.0, 1500.0]
+        cp_char_j_kgk: [880.0, 930.0, 980.0, 1030.0, 1080.0]
+    boundary_conditions:
+      emissivity: 0.88
+      absorptivity: 0.92
+    limits:
+      bondline_allowable_temperature_k: 523.15
+
+  ZURAM:
+    material_kinetics:
+      virgin_density_kg_m3: 290.0
+      component_mass_fractions:
+        resin: 0.40
+        fiber: 0.60
+    boundary_conditions:
+      emissivity: 0.87
+
+  ASTERM:
+    material_kinetics:
+      virgin_density_kg_m3: 315.0
+    limits:
+      bondline_allowable_temperature_k: 523.15
+
+  P50:
+    material_kinetics: {}

@@ -1,0 +1,670 @@
+{
+  "architecture_budgets": {
+    "Bus + Capsule Return": {
+      "cog_budget": {
+        "cog_from_datum_m": 0.2858069787387049,
+        "cog_margin_m": null,
+        "cog_wet_from_datum_m": 0.2837745165840568,
+        "cp_from_datum_m": null,
+        "total_dry_mass_kg": 93.23160412746758,
+        "total_wet_mass_kg": 94.91185701389854
+      },
+      "conops_segments": [
+        {
+          "duration_label": "90.0 days",
+          "key_outputs": {
+            "battery_kg": 0.3,
+            "pwr_margin": 0.2
+          },
+          "platform": null,
+          "status": "CLOSED",
+          "type": "on_orbit"
+        },
+        {
+          "duration_label": "34 min",
+          "key_outputs": {
+            "prop_kg": 1.68,
+            "\u0394V_ms": 176.9
+          },
+          "platform": null,
+          "status": "CLOSED",
+          "type": "deorbit_burn"
+        },
+        {
+          "duration_label": null,
+          "key_outputs": {
+            "peak_g": 8.1,
+            "tps_m": 0.548
+          },
+          "platform": null,
+          "status": "CLOSED",
+          "type": "entry"
+        },
+        {
+          "duration_label": null,
+          "key_outputs": {},
+          "platform": null,
+          "status": "CLOSED",
+          "type": "recovery"
+        }
+      ],
+      "entry_analysis": {
+        "ablated_mass_fraction": null,
+        "cd_band_heat_load_ratio": null,
+        "cd_band_peak_decel_ratio": null,
+        "ec_mc_mean": null,
+        "ec_mc_p95": null,
+        "expected_casualty_Ec": null,
+        "ground_impact_velocity_ms": null,
+        "heat_load_J": null,
+        "peak_decel_g": null,
+        "peak_heating_rate_W_m2": null,
+        "stability_fidelity_caveat": null,
+        "stability_stable": null,
+        "stability_static_margin": null,
+        "stability_x_cg_m": null,
+        "stability_x_cp_m": null,
+        "surviving_mass_kg": null
+      },
+      "link_budget": {
+        "data_rate_kbps": null,
+        "data_volume_per_day_MB": null,
+        "downlink_margin_dB": null,
+        "freq_MHz": null,
+        "gs_passes_per_day": null,
+        "pass_duration_min": null,
+        "uplink_margin_dB": null
+      },
+      "mass_budget": {
+        "adcs_mass_kg": 2.5,
+        "battery_mass_kg": 0.3065208680550612,
+        "budgeted_total_kg": 160.2230470508742,
+        "comms_mass_kg": 0.4,
+        "dry_mass_kg": 133.5192058757285,
+        "entry_mass_kg": 120.0,
+        "harness_mass_kg": 0.33319257084485937,
+        "mass_margin_kg": -40.223047050874186,
+        "payload_mass_kg": 15.0,
+        "solar_mass_kg": 0.1254048403935328,
+        "structure_mass_kg": null,
+        "subsystem_mass_kg": 3.665118279293453,
+        "system_contingency_kg": 26.703841175145698,
+        "thermal_ctrl_mass_kg": 0.0,
+        "total_mass_kg": 135.19945876215945,
+        "tps_backshell_mass_kg": 0.006521863833129489,
+        "tps_forebody_mass_kg": 0.009782795749694232,
+        "tps_mass_kg": 70.59606142825649
+      },
+      "pointing_budget": {
+        "margin_deg": 0.807069331645113,
+        "method": "gravity_gradient + reaction_wheel",
+        "pointing_accuracy_deg": 0.19293066835488698,
+        "pointing_requirement_deg": 1.0,
+        "within_limits": true
+      },
+      "power_budget": {
+        "_pl_avionics_W": null,
+        "_pl_co2_controller_W": null,
+        "_pl_media_pump_W": null,
+        "_pl_thermal_heater_W": null,
+        "battery_capacity_Wh": 45.978130208259174,
+        "comms_tx_W": null,
+        "eclipse_energy_Wh": 11.494532552064793,
+        "payload_active_W": null,
+        "power_margin_fraction": 0.2,
+        "quiescent_W": null,
+        "solar_array_power_W": 15.600000000000001,
+        "solar_eol_factor": 0.78
+      },
+      "thermal_budget": {
+        "biology_req_max_K": 310.0,
+        "biology_req_min_K": 274.0,
+        "cruise_T_max_K": 349.97422079971716,
+        "cruise_T_min_K": 319.97422079971716,
+        "descent_T_min_K": 278.0,
+        "entry_bondline_T_K": -28205244.8511877,
+        "launch_T_max_K": 293.0,
+        "launch_T_min_K": 283.0,
+        "recovery_T_max_K": 308.0,
+        "within_limits": false
+      },
+      "volume_budget": {
+        "claim": null,
+        "constraint_class": "bus_constrained",
+        "evidence_quality": null,
+        "payload_volume_m3": 0.002
+      }
+    },
+    "Hosted Demonstrator": {
+      "cog_budget": {
+        "cog_from_datum_m": 0.125,
+        "cog_margin_m": null,
+        "cog_wet_from_datum_m": 0.125,
+        "cp_from_datum_m": null,
+        "total_dry_mass_kg": 4.5,
+        "total_wet_mass_kg": 4.5
+      },
+      "conops_segments": [
+        {
+          "duration_label": "30.0 days",
+          "key_outputs": {
+            "battery_kg": 0.0,
+            "pwr_margin": 0.2
+          },
+          "platform": null,
+          "status": "CLOSED",
+          "type": "on_orbit"
+        },
+        {
+          "duration_label": "not modelled",
+          "key_outputs": {
+            "alt_km": 550.0
+          },
+          "platform": null,
+          "status": "CLOSED",
+          "type": "natural_decay"
+        },
+        {
+          "duration_label": null,
+          "key_outputs": {},
+          "platform": null,
+          "status": "CLOSED",
+          "type": "destructive_entry"
+        }
+      ],
+      "entry_analysis": {
+        "ablated_mass_fraction": 1.0,
+        "cd_band_heat_load_ratio": 1.5216785418983225,
+        "cd_band_peak_decel_ratio": 1.0514741473393943,
+        "ec_mc_mean": 2.130200625338068e-05,
+        "ec_mc_p95": 3.981057877882934e-05,
+        "expected_casualty_Ec": 2.130200625338068e-05,
+        "ground_impact_velocity_ms": 56.51948321734981,
+        "heat_load_J": 553514204.2160012,
+        "peak_decel_g": 8.59133559157167,
+        "peak_heating_rate_W_m2": 5250222.257107495,
+        "stability_fidelity_caveat": "Flat-plate Newtonian, valid Mach > 5 (~above 55 km only). Base pressure, corner flow, and aft-panel effects are NOT modelled. Results show CG-sensitivity direction only \u2014 do not use to close stability case.",
+        "stability_stable": false,
+        "stability_static_margin": 0.0,
+        "stability_x_cg_m": 0.15,
+        "stability_x_cp_m": 0.15,
+        "surviving_mass_kg": 0.0
+      },
+      "link_budget": {
+        "data_rate_kbps": 0.5,
+        "data_volume_per_day_MB": 0.344,
+        "downlink_margin_dB": 14.435707121351072,
+        "freq_MHz": 2200.0,
+        "gs_passes_per_day": 10.0,
+        "pass_duration_min": 9.4,
+        "uplink_margin_dB": 28.64389466087482
+      },
+      "mass_budget": {
+        "adcs_mass_kg": null,
+        "battery_mass_kg": 0.5,
+        "budgeted_total_kg": 7.199999999999999,
+        "comms_mass_kg": null,
+        "dry_mass_kg": 6.0,
+        "entry_mass_kg": 6.0,
+        "harness_mass_kg": null,
+        "mass_margin_kg": -1.1999999999999993,
+        "payload_mass_kg": 2.0,
+        "solar_mass_kg": null,
+        "structure_mass_kg": 2.0,
+        "subsystem_mass_kg": null,
+        "system_contingency_kg": 1.2000000000000002,
+        "thermal_ctrl_mass_kg": null,
+        "total_mass_kg": null,
+        "tps_backshell_mass_kg": 0.005794819164611968,
+        "tps_forebody_mass_kg": 0.00869222874691795,
+        "tps_mass_kg": 0.014487047911529919
+      },
+      "pointing_budget": {
+        "margin_deg": 0.9988374887604304,
+        "method": "gravity_gradient + reaction_wheel",
+        "pointing_accuracy_deg": 0.0011625112395695486,
+        "pointing_requirement_deg": 1.0,
+        "within_limits": true
+      },
+      "power_budget": {
+        "_pl_avionics_W": 2.0,
+        "_pl_co2_controller_W": 1.5,
+        "_pl_media_pump_W": 3.5,
+        "_pl_thermal_heater_W": 2.3,
+        "battery_capacity_Wh": 75.0,
+        "comms_tx_W": 0.0,
+        "eclipse_energy_Wh": 5.51,
+        "payload_active_W": 9.3,
+        "power_margin_fraction": 0.2,
+        "quiescent_W": 2.0,
+        "solar_array_power_W": 0.0,
+        "solar_eol_factor": null
+      },
+      "thermal_budget": {
+        "biology_req_max_K": null,
+        "biology_req_min_K": null,
+        "cruise_T_max_K": null,
+        "cruise_T_min_K": null,
+        "descent_T_min_K": null,
+        "entry_bondline_T_K": null,
+        "launch_T_max_K": null,
+        "launch_T_min_K": null,
+        "recovery_T_max_K": null,
+        "within_limits": null
+      },
+      "volume_budget": {
+        "claim": "Hosted payload form factor must fit within host payload bay. CubeLab bay accommodates 6U at \u22646 kg. Lumai capsule (6 kg, 0.20 m diameter) is at the compatibility boundary.",
+        "constraint_class": "host_constrained",
+        "evidence_quality": "PRELIMINARY",
+        "payload_volume_m3": 0.005
+      }
+    },
+    "Integrated Return Vehicle": {
+      "cog_budget": {
+        "cog_from_datum_m": 0.3259434733827935,
+        "cog_margin_m": null,
+        "cog_wet_from_datum_m": 0.3218172313010159,
+        "cp_from_datum_m": null,
+        "total_dry_mass_kg": 133.3448782361893,
+        "total_wet_mass_kg": 136.99309033517352
+      },
+      "conops_segments": [
+        {
+          "duration_label": "183.0 days",
+          "key_outputs": {
+            "battery_kg": 0.3,
+            "pwr_margin": 0.2
+          },
+          "platform": null,
+          "status": "CLOSED",
+          "type": "on_orbit"
+        },
+        {
+          "duration_label": "34 min",
+          "key_outputs": {
+            "prop_kg": 3.65,
+            "\u0394V_ms": 176.9
+          },
+          "platform": null,
+          "status": "CLOSED",
+          "type": "deorbit_burn"
+        },
+        {
+          "duration_label": null,
+          "key_outputs": {
+            "peak_g": 8.4,
+            "tps_m": 0.6556
+          },
+          "platform": null,
+          "status": "CLOSED",
+          "type": "entry"
+        },
+        {
+          "duration_label": null,
+          "key_outputs": {},
+          "platform": null,
+          "status": "CLOSED",
+          "type": "recovery"
+        }
+      ],
+      "entry_analysis": {
+        "ablated_mass_fraction": null,
+        "cd_band_heat_load_ratio": null,
+        "cd_band_peak_decel_ratio": null,
+        "ec_mc_mean": null,
+        "ec_mc_p95": null,
+        "expected_casualty_Ec": null,
+        "ground_impact_velocity_ms": null,
+        "heat_load_J": null,
+        "peak_decel_g": null,
+        "peak_heating_rate_W_m2": null,
+        "stability_fidelity_caveat": null,
+        "stability_stable": null,
+        "stability_static_margin": null,
+        "stability_x_cg_m": null,
+        "stability_x_cp_m": null,
+        "surviving_mass_kg": null
+      },
+      "link_budget": {
+        "data_rate_kbps": null,
+        "data_volume_per_day_MB": null,
+        "downlink_margin_dB": null,
+        "freq_MHz": null,
+        "gs_passes_per_day": null,
+        "pass_duration_min": null,
+        "uplink_margin_dB": null
+      },
+      "mass_budget": {
+        "adcs_mass_kg": 2.5,
+        "battery_mass_kg": 0.3065208680550612,
+        "budgeted_total_kg": 233.08979370932863,
+        "comms_mass_kg": 0.4,
+        "dry_mass_kg": 194.24149475777386,
+        "entry_mass_kg": 200.0,
+        "harness_mass_kg": 0.33319257084485937,
+        "mass_margin_kg": -33.08979370932863,
+        "payload_mass_kg": 40.0,
+        "solar_mass_kg": 0.1254048403935328,
+        "structure_mass_kg": null,
+        "subsystem_mass_kg": 3.665118279293453,
+        "system_contingency_kg": 38.848298951554774,
+        "thermal_ctrl_mass_kg": 0.0,
+        "total_mass_kg": 197.88970685675807,
+        "tps_backshell_mass_kg": 0.007771905425676452,
+        "tps_forebody_mass_kg": 0.011657858138514677,
+        "tps_mass_kg": 84.45570315223739
+      },
+      "pointing_budget": {
+        "margin_deg": 0.7240612230999359,
+        "method": "gravity_gradient + reaction_wheel",
+        "pointing_accuracy_deg": 0.27593877690006413,
+        "pointing_requirement_deg": 1.0,
+        "within_limits": true
+      },
+      "power_budget": {
+        "_pl_avionics_W": null,
+        "_pl_co2_controller_W": null,
+        "_pl_media_pump_W": null,
+        "_pl_thermal_heater_W": null,
+        "battery_capacity_Wh": 45.978130208259174,
+        "comms_tx_W": null,
+        "eclipse_energy_Wh": 11.494532552064793,
+        "payload_active_W": null,
+        "power_margin_fraction": 0.2,
+        "quiescent_W": null,
+        "solar_array_power_W": 15.600000000000001,
+        "solar_eol_factor": 0.78
+      },
+      "thermal_budget": {
+        "biology_req_max_K": 310.0,
+        "biology_req_min_K": 274.0,
+        "cruise_T_max_K": 349.97422079971716,
+        "cruise_T_min_K": 319.97422079971716,
+        "descent_T_min_K": 278.0,
+        "entry_bondline_T_K": -40475532.84226984,
+        "launch_T_max_K": 293.0,
+        "launch_T_min_K": 283.0,
+        "recovery_T_max_K": 308.0,
+        "within_limits": false
+      },
+      "volume_budget": {
+        "claim": null,
+        "constraint_class": "design_variable",
+        "evidence_quality": null,
+        "payload_volume_m3": 0.002
+      }
+    },
+    "Upper-stage Demonstrator": {
+      "cog_budget": {
+        "cog_from_datum_m": 0.2899971011691951,
+        "cog_margin_m": null,
+        "cog_wet_from_datum_m": 0.2899971011691951,
+        "cp_from_datum_m": null,
+        "total_dry_mass_kg": 20.698,
+        "total_wet_mass_kg": 20.698
+      },
+      "conops_segments": [
+        {
+          "duration_label": "7.0 days",
+          "key_outputs": {
+            "battery_kg": 9.2,
+            "pwr_margin": 0.2
+          },
+          "platform": null,
+          "status": "CLOSED",
+          "type": "on_orbit"
+        },
+        {
+          "duration_label": null,
+          "key_outputs": {},
+          "platform": null,
+          "status": "CLOSED",
+          "type": "stage_disposal_ride"
+        }
+      ],
+      "entry_analysis": {
+        "ablated_mass_fraction": null,
+        "cd_band_heat_load_ratio": null,
+        "cd_band_peak_decel_ratio": null,
+        "ec_mc_mean": null,
+        "ec_mc_p95": null,
+        "expected_casualty_Ec": null,
+        "ground_impact_velocity_ms": null,
+        "heat_load_J": null,
+        "peak_decel_g": null,
+        "peak_heating_rate_W_m2": null,
+        "stability_fidelity_caveat": null,
+        "stability_stable": null,
+        "stability_static_margin": null,
+        "stability_x_cg_m": null,
+        "stability_x_cp_m": null,
+        "surviving_mass_kg": null
+      },
+      "link_budget": {
+        "data_rate_kbps": null,
+        "data_volume_per_day_MB": null,
+        "downlink_margin_dB": null,
+        "freq_MHz": null,
+        "gs_passes_per_day": null,
+        "pass_duration_min": null,
+        "uplink_margin_dB": null
+      },
+      "mass_budget": {
+        "adcs_mass_kg": 1.5,
+        "battery_mass_kg": 9.198,
+        "budgeted_total_kg": 115.64047253306117,
+        "comms_mass_kg": 0.15,
+        "dry_mass_kg": 96.36706044421764,
+        "entry_mass_kg": 50.0,
+        "harness_mass_kg": 1.0848000000000002,
+        "mass_margin_kg": -65.64047253306117,
+        "payload_mass_kg": 10.0,
+        "solar_mass_kg": 0.0,
+        "structure_mass_kg": null,
+        "subsystem_mass_kg": 11.9328,
+        "system_contingency_kg": 19.27341208884353,
+        "thermal_ctrl_mass_kg": 0.0,
+        "total_mass_kg": 96.36706044421764,
+        "tps_backshell_mass_kg": 0.006388032648976601,
+        "tps_forebody_mass_kg": 0.0095820489734649,
+        "tps_mass_kg": 47.93760866169896
+      },
+      "pointing_budget": {
+        "margin_deg": null,
+        "method": null,
+        "pointing_accuracy_deg": null,
+        "pointing_requirement_deg": null,
+        "within_limits": null
+      },
+      "power_budget": {
+        "_pl_avionics_W": null,
+        "_pl_co2_controller_W": null,
+        "_pl_media_pump_W": null,
+        "_pl_thermal_heater_W": null,
+        "battery_capacity_Wh": 3679.2,
+        "comms_tx_W": null,
+        "eclipse_energy_Wh": null,
+        "payload_active_W": null,
+        "power_margin_fraction": 0.2,
+        "quiescent_W": null,
+        "solar_array_power_W": 0.0,
+        "solar_eol_factor": 0.78
+      },
+      "thermal_budget": {
+        "biology_req_max_K": null,
+        "biology_req_min_K": null,
+        "cruise_T_max_K": null,
+        "cruise_T_min_K": null,
+        "descent_T_min_K": null,
+        "entry_bondline_T_K": null,
+        "launch_T_max_K": null,
+        "launch_T_min_K": null,
+        "recovery_T_max_K": null,
+        "within_limits": null
+      },
+      "volume_budget": {
+        "claim": "Stage Ride capsule is host-constrained by Rocket Lab Electron Kick Stage payload bay envelope (\u22050.5 m \u00d7 0.65 m). Capsule diameter and length are non-tradeable design inputs once a host commitment is signed.",
+        "constraint_class": "host_constrained",
+        "evidence_quality": "PRELIMINARY",
+        "payload_volume_m3": 0.001
+      }
+    }
+  },
+  "blockers": [],
+  "external_dependencies": [
+    {
+      "country": "ZA",
+      "entity": "NewSpace Systems",
+      "health": "RED",
+      "status": "identified",
+      "tag": "newspace_systems"
+    },
+    {
+      "country": "US",
+      "entity": "Blue Canyon Technologies",
+      "health": "RED",
+      "status": "identified",
+      "tag": "blue_canyon_technologies"
+    },
+    {
+      "country": "CA",
+      "entity": "Sinclair Interplanetary",
+      "health": "RED",
+      "status": "identified",
+      "tag": "sinclair_interplanetary"
+    },
+    {
+      "country": "GB",
+      "entity": "MicroSpace",
+      "health": "RED",
+      "status": "identified",
+      "tag": "microspace"
+    },
+    {
+      "country": "BG",
+      "entity": "EnduroSat AD",
+      "health": "RED",
+      "status": "identified",
+      "tag": "endurosat"
+    },
+    {
+      "country": "DK",
+      "entity": "GomSpace A/S",
+      "health": "RED",
+      "status": "identified",
+      "tag": "gomspace"
+    },
+    {
+      "country": "FR",
+      "entity": "Arianespace SA",
+      "health": "RED",
+      "status": "identified",
+      "tag": "arianespace"
+    },
+    {
+      "country": "US",
+      "entity": "Space Exploration Technologies Corp.",
+      "health": "RED",
+      "status": "identified",
+      "tag": "spacex"
+    },
+    {
+      "country": "US",
+      "entity": "Rocket Lab USA Inc.",
+      "health": "RED",
+      "status": "identified",
+      "tag": "rocket_lab"
+    },
+    {
+      "country": "US",
+      "entity": "Moog Space and Defense Group",
+      "health": "RED",
+      "status": "identified",
+      "tag": "moog_space"
+    },
+    {
+      "country": "US",
+      "entity": "Aerojet Rocketdyne",
+      "health": "RED",
+      "status": "identified",
+      "tag": "aerojet_rocketdyne"
+    },
+    {
+      "country": "SE",
+      "entity": "Bradford ECAPS AB",
+      "health": "RED",
+      "status": "identified",
+      "tag": "bradford_ecaps"
+    },
+    {
+      "country": "US",
+      "entity": "Generic TPS Supplier (representative)",
+      "health": "RED",
+      "status": "identified",
+      "tag": "generic_tps_supplier"
+    }
+  ],
+  "gate_readiness": [
+    {
+      "description": "Entry physics feasibility confirmed",
+      "dimension": "physics",
+      "evidence": "physics_feasible=True",
+      "id": "CR-01",
+      "owner": "lumai",
+      "status": "CLOSED"
+    },
+    {
+      "description": "CAA operator licence / re-entry approval critical path assessed",
+      "dimension": "regulatory",
+      "evidence": null,
+      "id": "CR-02",
+      "owner": "lumai",
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "description": "Expected casualties Ec < 1e-4 (FAA AC 431.35-1)",
+      "dimension": "insurance",
+      "evidence": "Ec=4.350e-06 < 1e-04",
+      "id": "CR-03",
+      "owner": "lumai",
+      "status": "CLOSED"
+    },
+    {
+      "description": "Operations team headcount and commanding authority defined",
+      "dimension": "operations",
+      "evidence": "team_headcount_fte=None",
+      "id": "CR-04",
+      "owner": "lumai",
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "description": "NRE cost and schedule critical path assessed",
+      "dimension": "launch_integration",
+      "evidence": null,
+      "id": "CR-05",
+      "owner": "lumai",
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "description": "Programme cost and operations FTE evidence quality assessed",
+      "dimension": "programmatic",
+      "evidence": null,
+      "id": "CR-06",
+      "owner": "lumai",
+      "status": "NOT_ASSESSED"
+    }
+  ],
+  "schema_version": "4.0",
+  "this_lap": [],
+  "trusted_picture": {
+    "closed_cells": 1,
+    "gate_status": "NOT_ASSESSED",
+    "nominal_total_mass_kg": 135.19945876215945,
+    "open_cells": 0,
+    "physics_feasible": true,
+    "selected_scenario": {
+      "configuration": "pioneer",
+      "slug": "bus_capsule_return"
+    }
+  }
+}

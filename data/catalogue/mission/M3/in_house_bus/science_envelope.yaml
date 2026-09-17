@@ -1,0 +1,43 @@
+# P45 science_envelope catalogue — M3 Free_Flyer_Inhouse (architecture=free_flyer_inhouse).
+#
+# Lumai-built bus operated end-to-end by Lumai; recovery via TPS +
+# parachute to UTTR.
+
+architecture: free_flyer_inhouse
+mission_id: M3
+assumption_class: "first_pass_scoping"
+
+mu_g_quality:
+  band: "steady"
+  rationale: |
+    Free Flyer In-house: Lumai-built bus optimised end-to-end for
+    biology science. Bus operations can be scheduled around science
+    windows with no third-party constraints. Background acceleration
+    in science windows < 1e-5 g (equivalent to free_flyer_tug —
+    full control over disturbance environment).
+
+science_cadence:
+  windows_per_orbit: 1
+  window_duration_s: 4200.0   # 70 min nominal — full bus optimisation
+  rationale: |
+    In-house bus + payload designed together. Science cadence
+    maximised: 1 window/orbit × ~70 min duration (longest of all
+    architectures because Lumai owns the full bus operations
+    profile). Remaining ~26 min covers downlink + thermal cycling.
+
+downlink:
+  contacts_per_day: 8
+  contact_duration_min: 12.0
+  freq_band: "S-band"
+  nominal_downlink_kbps: 256.0
+  ground_station_network: "Lumai independent S-band link"
+  rationale: |
+    Lumai operates the radio + ground network end-to-end.
+    Equivalent downlink budget to free_flyer_tug (Lumai is operator
+    of record in both architectures). In-house bus carries the
+    OFCOM filing + KSAT contract directly.
+
+orbital:
+  period_min: 96.0
+  altitude_km: 550.0
+  inclination_deg: 97.5

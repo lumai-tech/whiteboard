@@ -1,0 +1,33 @@
+schema_version: "1.0"
+name: "Hosted Demonstrator Return TPS response profiles"
+category: "entry_descent_tps"
+notes:
+  - "These are F0 architecture-screening inputs, not TPS qualification or recovery authority."
+  - "The provisional TPS allocation is a partition of the declared 10 kg entry-body mass, not an addition to it."
+
+profiles:
+  - id: synthetic:hosted_reentry_harlem_l2_f0
+    scenario_keys: [hosted_reentry]
+    body_ids: [reentry_cubesat]
+    selected_material_id: harlem
+    requested_method: dec_braun_decomposing
+    allocated_tps_mass_kg: 0.5
+    allocation_basis: >-
+      Declared F0 screening allocation: reserve 0.5 kg (5 percent) within the
+      selected 10 kg entry-body mass for the forebody TPS system. This is a
+      provisional mass partition, not a qualified mass estimate; an exceeded
+      allocation requires a new mass-envelope run.
+    protected_area_basis: >-
+      Circular projected forebody area, pi times (reference_diameter_m / 2)^2.
+      It is a screening mass basis, not a mould-line or local-thickness model.
+    initial_temperature_k: 280.0
+    initial_thickness_m: 0.015
+    min_thickness_m: 0.002
+    max_thickness_m: 0.12
+    temperature_tolerance_k: 0.5
+    thickness_tolerance_m: 0.00005
+    max_iterations: 16
+    maturity: declared_screening
+    limitations:
+      - "The allocation is fixed across the T5 population; mass and TPS thickness are not yet jointly dispersed."
+      - "The 120 mm upper bound is a fail-closed numerical bracket, not an allowable design thickness."

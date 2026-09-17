@@ -1,0 +1,37 @@
+schema_version: "1.0"
+name: "platform default representative stack"
+selection_defaults:
+  uq_mode: distribution
+  thermal_fidelity: asserted_profile
+  entry_tps_fidelity: engineering_correlation
+  selected_tps_material: P50
+modules:
+  mission:
+    orbital_lifetime: mission.orbital_lifetime.low
+    visibility_contact_windows: mission.visibility_contact_windows.low
+    entry_trajectory: mission.entry_trajectory.low
+    entry_corridor: mission.entry_corridor.low
+    entry_tps: mission.entry_tps.low
+    deorbit_disposal: mission.deorbit_disposal.low
+    recovery_targeting: mission.recovery_targeting.low
+  system:
+    comms_link_margin: system.comms_link_margin.low
+    science_return: system.science_return.low
+    power_budget: system.power_budget.low
+    mass_budget: system.mass_budget.low
+    return_vehicle_mass_fraction: system.return_vehicle_mass_fraction.low
+    pointing_budget: system.pointing_budget.low
+    payload_thermal_control: system.payload_thermal_control.low
+    return_vehicle_subsystem_survivability: system.return_vehicle_subsystem_survivability.screening
+  regulatory:
+    debris_lifetime: regulatory.debris_lifetime.low
+    spectrum_posture: regulatory.spectrum_posture.screening
+    operator_licensing_posture: regulatory.operator_licensing_posture.low
+  safety:
+    reentry_dispersion: safety.reentry_dispersion.low
+    return_vehicle_guidance_targeting: safety.return_vehicle_guidance_targeting.screening
+    expected_casualty_ec: safety.expected_casualty_ec.low
+  programme:
+    cost_topdown: programme.cost_topdown.low
+    schedule_critical_path: programme.schedule_critical_path.low
+    risk_gate_readiness: programme.risk_gate_readiness.screening

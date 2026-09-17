@@ -1,0 +1,96 @@
+# data/catalogue/system/M1/interfaces.yaml
+# Phase 28 / Plan 06 — M1 System Design content set B
+# Source: lumai-m1-design-description.md §9.2 (Interface Classes)
+# Source SHA-256 prefix: e9980f172bda892a
+# Schema: schema/system_architecture_schema.py — Interface
+# Cross-refs: lumai_side_owner and host_side_owner resolve to logical.XX IDs
+# (logical_elements.yaml). The YAML key `class:` is the InterfaceClass enum
+# value; the Pydantic model uses AliasChoices to accept it as interface_class.
+#
+# icd_status: every interface is `open` for Phase 28 — DDD §12 / §4.4 frames
+# the host modification ICD as the closure item; not yet signed (CONTEXT default).
+#
+# intf.rf accommodation note: the RF interface is the SU's own antenna routing
+# through the host envelope. host_side_owner is set to logical.host_interface_manager
+# (the routing crossing point); lumai_side_owner is logical.host_interface_manager
+# because the SU mediates its own modem element through that crossing. Both fields
+# are required by schema (AliasChoices) — see CONTEXT D-07 cross-ref discipline.
+
+interfaces:
+  - id: intf.mechanical
+    class: mechanical
+    name: Mechanical interface
+    description: "accommodation envelope, mounting points, restraint/load path, extraction access, clearance, centre-of-gravity constraints."
+    lumai_side_owner: logical.structure_and_protection_manager
+    host_side_owner: logical.host_interface_manager
+    icd_status: open
+    cite:
+      source: "DDD §9.2 — Mechanical interface"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Mechanical interface: accommodation envelope, mounting points, restraint/load path, extraction access, clearance, centre-of-gravity constraints.
+
+  - id: intf.thermal
+    class: thermal
+    name: Thermal interface
+    description: "SU bay thermal environment, backface temperature limits, heat-rejection path assumptions, post-impact dwell envelope."
+    lumai_side_owner: logical.structure_and_protection_manager
+    host_side_owner: logical.host_interface_manager
+    icd_status: open
+    cite:
+      source: "DDD §9.2 — Thermal interface"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Thermal interface: SU bay thermal environment, backface temperature limits, heat-rejection path assumptions, post-impact dwell envelope.
+
+  - id: intf.electrical
+    class: electrical
+    name: Electrical interface
+    description: "power supply ingress, grounding, allowable bus conditions, brownout assumptions, inhibit status where applicable."
+    lumai_side_owner: logical.power_manager
+    host_side_owner: logical.host_interface_manager
+    icd_status: open
+    cite:
+      source: "DDD §9.2 — Electrical interface"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Electrical interface: power supply ingress, grounding, allowable bus conditions, brownout assumptions, inhibit status where applicable.
+
+  - id: intf.data
+    class: data
+    name: Data interface
+    description: "command/status and data routing, telemetry allocation, event markers, evidence ownership, data-rate constraints."
+    lumai_side_owner: logical.time_and_evidence_manager
+    host_side_owner: logical.host_interface_manager
+    icd_status: open
+    cite:
+      source: "DDD §9.2 — Data interface"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Data interface: command/status and data routing, telemetry allocation, event markers, evidence ownership, data-rate constraints.
+
+  - id: intf.operational
+    class: operational
+    name: Operational interface
+    description: "safe-state timing before host burn, handling constraints, integration sequence, servicing boundaries, recovery information handover."
+    lumai_side_owner: logical.safe_state_manager
+    host_side_owner: logical.host_interface_manager
+    icd_status: open
+    cite:
+      source: "DDD §9.2 — Operational interface"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Operational interface: safe-state timing before host burn, handling constraints, integration sequence, servicing boundaries, recovery information handover.
+
+  - id: intf.rf
+    class: rf
+    name: RF / interface accommodation
+    description: "Iridium antenna or RF line-of-sight placement and routing constraints in the agreed orientation."
+    lumai_side_owner: logical.host_interface_manager
+    host_side_owner: logical.host_interface_manager
+    icd_status: open
+    cite:
+      source: "DDD §9.2 — RF/interface accommodation"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        RF/interface accommodation: Iridium antenna or RF line-of-sight placement and routing constraints in the agreed orientation.

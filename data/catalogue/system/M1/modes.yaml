@@ -1,0 +1,156 @@
+# data/catalogue/system/M1/modes.yaml
+# Phase 28 / Plan 06 — M1 System Design content set B
+# Source: lumai-m1-design-description.md §10.2 (Payload Modes)
+# Source SHA-256 prefix: e9980f172bda892a
+# Schema: schema/system_architecture_schema.py — OperationalMode
+# Cross-refs: predecessors/successors resolve to mode.XX IDs; active_elements
+# resolves to logical.XX IDs. The SystemArchitecture model_validator (Plan 28-01)
+# raises ValidationError on any dangling reference.
+#
+# Mode chain (CONTEXT D-21):
+#   integration → transit → bio_ops → pre_burn_safe_state → passive_edl_survival → post_impact_survival
+#                                  └─→ degraded_power_survival (off-nominal branch)
+# Only mode.integration has predecessors=[].
+# Terminal modes: mode.post_impact_survival, mode.degraded_power_survival.
+# descriptions are the DDD §10.2 bullets verbatim (CONTEXT D-18).
+
+modes:
+  - id: mode.integration
+    name: Integration Mode
+    description: payload inactive or limited-function state for build, test, and host integration.
+    predecessors: []
+    successors:
+      - mode.transit
+    trigger: Power-on at integration facility
+    active_elements:
+      - logical.host_interface_manager
+      - logical.time_and_evidence_manager
+    # P54.1 Bundle F2 — pre-launch, not in any catalogued mission_phase.
+    active_in_phases: []
+    cite:
+      source: "DDD §10.2 — Integration Mode"
+      source_sha: "e9980f172bda892a"
+      verbatim: "Integration Mode: payload inactive or limited-function state for build, test, and host integration."
+
+  - id: mode.transit
+    name: Transit Mode
+    description: launch / ascent protected mode.
+    predecessors:
+      - mode.integration
+    successors:
+      - mode.bio_ops
+    trigger: Launch + 10 min
+    active_elements:
+      - logical.power_manager
+      - logical.safe_state_manager
+      - logical.time_and_evidence_manager
+    active_in_phases:
+      - launch
+    cite:
+      source: "DDD §10.2 — Transit Mode"
+      source_sha: "e9980f172bda892a"
+      verbatim: "Transit Mode: launch / ascent protected mode."
+
+  - id: mode.bio_ops
+    name: Biology Operations Mode
+    description: active environmental control, sensing, imaging, media-exchange, logging.
+    predecessors:
+      - mode.transit
+    successors:
+      - mode.pre_burn_safe_state
+      - mode.degraded_power_survival
+    trigger: Orbit insertion + checkout complete
+    active_elements:
+      - logical.environmental_control_manager
+      - logical.imaging_manager
+      - logical.observability_manager
+      - logical.power_manager
+      - logical.sample_zone
+      - logical.time_and_evidence_manager
+      - logical.wet_path_manager
+    active_in_phases:
+      - orbit
+    cite:
+      source: "DDD §10.2 — Biology Operations Mode"
+      source_sha: "e9980f172bda892a"
+      verbatim: "Biology Operations Mode: active environmental control, sensing, imaging, media-exchange, logging."
+
+  - id: mode.pre_burn_safe_state
+    name: Pre-Burn Safe-State Mode
+    description: Lumai-owned passive / safe transition completed before host de-orbit initiation.
+    predecessors:
+      - mode.bio_ops
+    successors:
+      - mode.passive_edl_survival
+    trigger: Host burn T-N minutes
+    active_elements:
+      - logical.host_interface_manager
+      - logical.power_manager
+      - logical.safe_state_manager
+    active_in_phases:
+      - orbit
+      - deorbit
+    cite:
+      source: "DDD §10.2 — Pre-Burn Safe-State Mode"
+      source_sha: "e9980f172bda892a"
+      verbatim: "Pre-Burn Safe-State Mode: Lumai-owned passive / safe transition completed before host de-orbit initiation."
+
+  - id: mode.passive_edl_survival
+    name: Passive EDL Survival Mode
+    description: no Lumai command authority; payload survives within host-provided envelope.
+    predecessors:
+      - mode.pre_burn_safe_state
+    successors:
+      - mode.post_impact_survival
+    trigger: Host burn ignition
+    active_elements:
+      - logical.containment_boundary_manager
+      - logical.power_manager
+      - logical.structure_and_protection_manager
+    active_in_phases:
+      - deorbit
+      - entry
+      - descent
+    cite:
+      source: "DDD §10.2 — Passive EDL Survival Mode"
+      source_sha: "e9980f172bda892a"
+      verbatim: "Passive EDL Survival Mode: no Lumai command authority; payload survives within host-provided envelope."
+
+  - id: mode.post_impact_survival
+    name: Post-Impact Survival / Handover Mode
+    description: preserve biology-critical state, preserve logs, and expose status required for downstream recovery interpretation.
+    predecessors:
+      - mode.passive_edl_survival
+    successors: []
+    trigger: Impact detected (g-switch or accelerometer threshold)
+    active_elements:
+      - logical.containment_boundary_manager
+      - logical.host_interface_manager
+      - logical.power_manager
+      - logical.time_and_evidence_manager
+    # P54.1 Bundle F2 — post-descent; outside the 5 catalogued mission_phases.
+    active_in_phases: []
+    cite:
+      source: "DDD §10.2 — Post-Impact Survival / Handover Mode"
+      source_sha: "e9980f172bda892a"
+      verbatim: "Post-Impact Survival / Handover Mode: preserve biology-critical state, preserve logs, and expose status required for downstream recovery interpretation."
+
+  - id: mode.degraded_power_survival
+    name: Degraded-Power Survival Mode
+    description: reduced-load mode preserving biology-critical heaters, sensors, and data logging.
+    predecessors:
+      - mode.bio_ops
+    successors: []
+    trigger: Brownout / reserve below threshold
+    active_elements:
+      - logical.environmental_control_manager
+      - logical.power_manager
+      - logical.time_and_evidence_manager
+    # P54.1 Bundle F2 — off-nominal; can fire from bio_ops at any
+    # point during the orbit phase.
+    active_in_phases:
+      - orbit
+    cite:
+      source: "DDD §10.2 — Degraded-Power Survival Mode"
+      source_sha: "e9980f172bda892a"
+      verbatim: "Degraded-Power Survival Mode: reduced-load mode preserving biology-critical heaters, sensors, and data logging."

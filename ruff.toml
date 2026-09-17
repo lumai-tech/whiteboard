@@ -1,0 +1,6 @@
+line-length = 120
+extend-exclude = ["capsule_ref", ".claude"]
+
+[lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = []

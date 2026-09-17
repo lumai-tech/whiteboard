@@ -1,0 +1,273 @@
+key: {slug: hosted_reentry, configuration: controlled_land_recovery}
+bodies:
+  - {kind: propagated, id: service_module, role: hosted_deorbit_service_module}
+  - {kind: propagated, id: reentry_cubesat, role: controlled_return_cubesat}
+phases:
+  - id: p_service_attached
+    body_id: service_module
+    kind: attached
+    services:
+      environment: {kind: on_orbit_flux}
+      thermal_boundary: {kind: provider_supplied}
+      power: {kind: provider_supplied}
+      data: {kind: nominal_downlink}
+    roles: {owner: hosted_service_provider, operator: hosted_service_provider, manoeuvre_executor: hosted_service_provider, licence_holder: hosted_service_provider}
+    state: {mass_kg: 60.0}
+  - id: p_cubesat_attached
+    body_id: reentry_cubesat
+    kind: attached
+    services:
+      environment: {kind: on_orbit_flux, provider: service_module}
+      thermal_boundary: {kind: provider_supplied, provider: service_module}
+      power: {kind: provider_supplied, provider: service_module}
+      data: {kind: nominal_downlink, provider: service_module}
+    roles: {owner: Lumai, operator: hosted_service_provider, manoeuvre_executor: hosted_service_provider, licence_holder: Lumai}
+    state: {mass_kg: 10.0}
+  - id: p_service_deorbit
+    body_id: service_module
+    kind: deorbit_burn
+    predecessors: [p_service_attached, p_cubesat_attached]
+    services:
+      environment: {kind: on_orbit_flux}
+      thermal_boundary: {kind: provider_supplied}
+      power: {kind: provider_supplied}
+      data: {kind: nominal_downlink}
+    roles: {owner: hosted_service_provider, operator: hosted_service_provider, manoeuvre_executor: hosted_service_provider, licence_holder: hosted_service_provider}
+    state:
+      orbital_access_screening:
+        body_id: reentry_cubesat
+        insertion_orbit:
+          epoch_utc: '2030-01-01T00:00:00Z'
+          semi_major_axis_m: 6771000.0
+          eccentricity: 0.001
+          inclination_deg: 97.5
+          raan_deg: 15.0
+          true_anomaly_deg: 0.0
+        mission_duration_s: 604800.0
+        candidate_spacing_s: 21600.0
+        retrograde_delta_v_m_s: 120.0
+        maximum_committed_perigee_altitude_m: 80000.0
+        entry_interface: {altitude_m: 120000.0, direction: descending, event_tolerance_m: 10.0}
+        corridor: {minimum_latitude_deg: -40.0, maximum_latitude_deg: -20.0, central_longitude_deg: 132.0, longitude_half_width_deg: 35.0}
+      geographic_entry:
+        vehicle:
+          mass_kg: 10.0
+          reference_diameter_m: 0.23
+          drag_coefficient: 1.5
+          nose_radius_m: 0.08
+          lift_to_drag_ratio: 0.0
+          maturity: declared_screening
+          source: P4 declared CubeSat architecture-envelope entry model; not an aerodynamic or stability qualification data set.
+          limitations: [Constant drag coefficient and zero lift are declared screening assumptions.]
+          stability_envelope:
+            minimum_fpa_deg: -15.0
+            maximum_fpa_deg: 0.0
+            minimum_speed_m_s: 6000.0
+            maximum_speed_m_s: 8500.0
+            maturity: declared_screening
+            source: P4 declared passive-stability screening envelope; wind-tunnel or flight correlation is not supplied.
+          limitations: ["Envelope acceptance is an input gate, not a 6-DoF stability prediction."]
+        environment:
+          gravity_model: point_mass
+          atmosphere_model: exponential
+          earth_shape: wgs84
+          gravitational_parameter_m3_s2: 398600441800000.0
+          earth_semi_major_axis_m: 6378137.0
+          earth_flattening: 0.0033528106647474805
+          earth_rotation_rate_rad_s: 0.00007292115
+          sea_level_density_kg_m3: 1.226
+          density_scale_height_m: 7256.0
+          density_scale: 1.0
+          maximum_duration_s: 2400.0
+          integration_step_s: 5.0
+          subsonic_speed_m_s: 343.0
+          maturity: declared_screening
+          source: P4 deterministic exponential-atmosphere and WGS-84 rotating-Earth screening basis.
+          limitations: ["No wind, weather epoch or correlated density perturbation is represented."]
+      geographic_descent:
+        descent_system:
+          mass_kg: 10.0
+          canopy_cda_m2: 10.0
+          canopy_rise_time_s: 8.0
+          deployment_envelope:
+            minimum_altitude_m: 500.0
+            maximum_altitude_m: 3000.0
+            minimum_mach: 0.05
+            maximum_mach: 0.6
+            minimum_dynamic_pressure_pa: 100.0
+            maximum_dynamic_pressure_pa: 10000.0
+          integration_step_s: 0.1
+          maximum_duration_s: 10000.0
+          maturity: declared_screening
+          source: P5 declared CubeSat canopy screening model; not a parachute qualification data set.
+          limitations: [Canopy horizontal speed is assumed to equal the declared wind immediately after deployment.]
+        wind_mode: calm
+        wind_layers: [{minimum_altitude_m: 0.0, maximum_altitude_m: 3000.0, north_m_s: 0.0, east_m_s: 0.0}]
+        wind_maturity: declared_screening
+        wind_source: P5 deliberately selected calm-wind screening case; no meteorological profile is represented.
+        wind_limitations: ["No wind layers are modelled beyond the explicitly declared calm-wind screening band."]
+        terrain:
+          elevation_m: 0.0
+          maturity: declared_screening
+          source: P5 declared flat-terrain screening datum; no Australian terrain data are loaded.
+          limitations: [Terrain and obstacle clearance remain open pending a source-controlled elevation interface.]
+        recovery_area:
+          area_id: open:koonibba_region_australia
+          status: open
+          source: P5 recovery geometry deliberately withheld pending an approved, source-controlled Australian package.
+          limitations: ["No polygon, exclusion or target is declared; containment and recovery-linked EIP envelope remain blocked."]
+      coupled_dispersion:
+        seed: 8
+        sample_count: 128
+        standard_deviations: [0.01, 0.02, 0.03, 0.05, 1.0, 1.0]
+        correlation_matrix:
+          - [1.0, 0.20, 0.0, 0.0, 0.0, 0.0]
+          - [0.20, 1.0, 0.0, 0.0, 0.0, 0.0]
+          - [0.0, 0.0, 1.0, 0.25, 0.0, 0.0]
+          - [0.0, 0.0, 0.25, 1.0, 0.15, 0.15]
+          - [0.0, 0.0, 0.0, 0.15, 1.0, 0.30]
+          - [0.0, 0.0, 0.0, 0.15, 0.30, 1.0]
+        confidence_level: 0.95
+        convergence_batch_size: 32
+        convergence_half_width: 0.10
+        maturity: declared_screening
+        source: P6 declared first-pass correlated architecture-screening sampler; not a provider covariance, weather forecast or flight calibration data set.
+        limitations:
+          - Declared first-pass correlation inputs support architecture screening only and must not be interpreted as flight probabilities.
+          - Injection and burn perturbations are re-executed from the declared P3 opportunity grid; this does not replace provider state or navigation covariance.
+      finite_burn_screening:
+        body_id: reentry_cubesat
+        injection_envelope:
+          cases:
+            - case_id: nominal
+              insertion_orbit: {epoch_utc: '2030-01-01T00:00:00Z', semi_major_axis_m: 6771000.0, eccentricity: 0.001, inclination_deg: 97.5, raan_deg: 15.0, true_anomaly_deg: 0.0}
+            - case_id: raan_plus_2_deg
+              insertion_orbit: {epoch_utc: '2030-01-01T00:00:00Z', semi_major_axis_m: 6771000.0, eccentricity: 0.001, inclination_deg: 97.5, raan_deg: 17.0, true_anomaly_deg: 0.0}
+            - case_id: lower_altitude_eccentric
+              insertion_orbit: {epoch_utc: '2030-01-01T00:00:00Z', semi_major_axis_m: 6671000.0, eccentricity: 0.003, inclination_deg: 97.5, raan_deg: 15.0, true_anomaly_deg: 0.0}
+            - case_id: lower_inclination
+              insertion_orbit: {epoch_utc: '2030-01-01T00:00:00Z', semi_major_axis_m: 6771000.0, eccentricity: 0.001, inclination_deg: 96.5, raan_deg: 15.0, true_anomaly_deg: 0.0}
+          mission_duration_s: 86400.0
+          candidate_spacing_s: 600.0
+        burn_execution:
+          thrust_n: 20.0
+          specific_impulse_s: 220.0
+          initial_mass_kg: 10.0
+          dry_mass_kg: 9.0
+          physical_allocation: {commanded_delta_v_m_s: 120.0, delta_v_error_cases_m_s: [-5.0, 0.0, 5.0], burn_duration_fraction_cases: [0.8, 1.0]}
+          programme_contingency: {delta_v_m_s: 12.0, rationale: P3 screening reserve; excluded from physical burn dynamics}
+          execution_cases:
+            - case_id: nominal
+              maturity: declared_screening
+              source: P3 architecture-envelope nominal execution case; not a calibrated propulsion commitment.
+              thrust_scale: 1.0
+              specific_impulse_scale: 1.0
+              pointing_offset_deg: 0.0
+              ignition_delay_s: 0.0
+              minimum_burn_duration_s: 0.0
+              pre_burn_position_offset_rtn_m: [0.0, 0.0, 0.0]
+              pre_burn_velocity_offset_rtn_m_s: [0.0, 0.0, 0.0]
+            - case_id: low_performance_alignment_delay
+              maturity: declared_screening
+              source: P3 declared screening case spanning reduced performance, alignment error, delayed ignition and navigation-state offset; not a correlated probability distribution.
+              thrust_scale: 0.95
+              specific_impulse_scale: 0.97
+              pointing_offset_deg: 2.0
+              ignition_delay_s: 12.0
+              minimum_burn_duration_s: 0.0
+              pre_burn_position_offset_rtn_m: [20.0, -10.0, 5.0]
+              pre_burn_velocity_offset_rtn_m_s: [0.02, -0.01, 0.005]
+            - case_id: minimum_impulse_floor
+              maturity: declared_screening
+              source: P3 declared minimum-impulse terminal-case screen; not a verified valve or actuator qualification limit.
+              thrust_scale: 1.0
+              specific_impulse_scale: 1.0
+              pointing_offset_deg: 0.0
+              ignition_delay_s: 0.0
+              minimum_burn_duration_s: 1000.0
+              pre_burn_position_offset_rtn_m: [0.0, 0.0, 0.0]
+              pre_burn_velocity_offset_rtn_m_s: [0.0, 0.0, 0.0]
+          integration_step_s: 1.0
+        entry_interface: {altitude_m: 120000.0, direction: descending, event_tolerance_m: 10.0}
+        corridor: {minimum_latitude_deg: -40.0, maximum_latitude_deg: -20.0, central_longitude_deg: 132.0, longitude_half_width_deg: 35.0}
+  - id: p_service_disposal
+    body_id: service_module
+    kind: disposal
+    predecessors: [t_separation]
+    services:
+      environment: {kind: aeroheating}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: none}
+      data: {kind: none}
+    roles: {owner: hosted_service_provider, operator: hosted_service_provider, manoeuvre_executor: hosted_service_provider, licence_holder: hosted_service_provider}
+  - id: p_cubesat_entry
+    body_id: reentry_cubesat
+    kind: entry
+    predecessors: [t_separation]
+    services:
+      environment: {kind: aeroheating}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: primary_battery}
+      data: {kind: blackout_telemetry}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: hosted_service_provider, licence_holder: Lumai}
+  - id: p_cubesat_descent
+    body_id: reentry_cubesat
+    kind: descent
+    predecessors: [p_cubesat_entry]
+    services:
+      environment: {kind: aeroheating}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: primary_battery}
+      data: {kind: blackout_telemetry}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: Lumai, licence_holder: Lumai}
+  - id: p_cubesat_recovery
+    body_id: reentry_cubesat
+    kind: recovery
+    predecessors: [p_cubesat_descent]
+    services:
+      environment: {kind: ground}
+      thermal_boundary: {kind: free_surface_flux}
+      power: {kind: primary_battery}
+      data: {kind: store_and_forward}
+    roles: {owner: Lumai, operator: Lumai, manoeuvre_executor: Lumai, licence_holder: Lumai}
+transitions:
+  - id: t_separation
+    kind: separation
+    participants: [service_module, reentry_cubesat]
+    predecessors: [p_service_deorbit]
+    parameters:
+      post_states:
+        service_module: {mass_kg: 60.0, terminal_path: passive_decay}
+        reentry_cubesat: {mass_kg: 10.0, terminal_path: controlled_recovery}
+      provided_predecessor_states:
+        reentry_cubesat: {mass_kg: 10.0}
+      conserved_quantities: [mass_kg]
+policy: {reuse: false, return_objective: object}
+conops_trace_bindings:
+  - {trace_key: payload-thermal, phase_ids: [p_cubesat_attached, p_cubesat_entry, p_cubesat_descent, p_cubesat_recovery]}
+  - {trace_key: comms-downlink, phase_ids: [p_cubesat_attached, p_cubesat_entry, p_cubesat_descent, p_cubesat_recovery]}
+  - {trace_key: entry-survivability, phase_ids: [p_cubesat_entry, p_cubesat_descent, p_cubesat_recovery]}
+terminal_dispositions:
+  - {body_id: service_module, terminal_node_id: p_service_disposal, kind: passive_decay, evidence_version: '1.0'}
+  - {body_id: reentry_cubesat, terminal_node_id: p_cubesat_recovery, kind: controlled_recovery, evidence_version: '1.0', recovery_zone_ref: 'open:koonibba_region_australia'}
+native_output_contract:
+  bindings:
+    - {output_id: mission.orbit_access, evidence_ids: [mission.orbit_access.reentry_cubesat]}
+    - {output_id: mission.burn_execution, evidence_ids: [mission.burn_execution.reentry_cubesat]}
+    - {output_id: mission.entry_interface, evidence_ids: [mission.entry_interface.reentry_cubesat]}
+    - {output_id: mission.entry_descent, evidence_ids: [mission.entry_descent.reentry_cubesat]}
+    - {output_id: safety.landing_containment, evidence_ids: [safety.landing_containment.reentry_cubesat]}
+    - {output_id: mission.coupled_dispersion, evidence_ids: [mission.coupled_dispersion.reentry_cubesat]}
+wiring:
+  body_dispositions: [{body_id: service_module, kind: passive_decay}, {body_id: reentry_cubesat, kind: controlled_recovery}]
+  active_modules: [mission.visibility_contact_windows.low, system.comms_link_margin.low, system.science_return.low, system.power_budget.low, system.mass_budget.low, system.pointing_budget.low, system.payload_thermal_control.low, regulatory.spectrum_posture.screening, regulatory.operator_licensing_posture.low, programme.cost_topdown.low, programme.schedule_critical_path.low, programme.risk_gate_readiness.screening]
+  inactive_modules: [mission.orbital_lifetime.low, mission.entry_trajectory.low, mission.entry_corridor.low, mission.entry_tps.low, mission.deorbit_disposal.low, mission.recovery_targeting.low, system.return_vehicle_mass_fraction.low, system.return_vehicle_subsystem_survivability.screening, regulatory.debris_lifetime.low, safety.reentry_dispersion.low, safety.return_vehicle_guidance_targeting.screening, safety.expected_casualty_ec.low]
+  critical_path: [{producer: mission.orbit_access.reentry_cubesat, consumer: api.v2.mission.orbit_access}, {producer: mission.burn_execution.reentry_cubesat, consumer: mission.entry_interface.reentry_cubesat}, {producer: mission.entry_interface.reentry_cubesat, consumer: mission.entry_descent.reentry_cubesat}, {producer: mission.entry_descent.reentry_cubesat, consumer: safety.landing_containment.reentry_cubesat}, {producer: safety.landing_containment.reentry_cubesat, consumer: mission.coupled_dispersion.reentry_cubesat}, {producer: mission.coupled_dispersion.reentry_cubesat, consumer: api.v2.mission.coupled_dispersion}]
+  forbidden_bindings: [{body_id: service_module, prohibited_input_ref: recovery_zone.centre_lat_deg}]
+  surfaces: [{evidence_id: mission.orbit_access.reentry_cubesat, surface: mission.entry_descent.access_burn}, {evidence_id: mission.deorbit_opportunities.reentry_cubesat, surface: mission.entry_descent.access_burn}, {evidence_id: mission.burn_execution.reentry_cubesat, surface: system.physical_closure.propulsion_allocation}, {evidence_id: mission.entry_interface.reentry_cubesat, surface: mission.entry_descent.entry}, {evidence_id: mission.entry_descent.reentry_cubesat, surface: mission.entry_descent.entry}, {evidence_id: safety.landing_containment.reentry_cubesat, surface: mission.entry_descent.descent_footprint}, {evidence_id: mission.coupled_dispersion.reentry_cubesat, surface: mission.entry_descent.uncertainty}]
+success:
+  claims:
+    - {id: mission_execution, required_outputs: [mission.orbit_access]}
+    - {id: geographic_entry, required_outputs: [mission.entry_interface, mission.entry_descent]}
+    - {id: geographic_descent, required_outputs: [safety.landing_containment]}
+  required_claim_ids: [mission_execution, geographic_entry, geographic_descent]

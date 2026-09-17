@@ -1,0 +1,30 @@
+case_id: mars_pathfinder_dec_braun_2006
+source:
+  paper: "Dec, J. A. and Braun, R. D. (AIAA 2006-780)"
+  section: "III. Verification"
+  figure: "Fig. 1 Mars Pathfinder heat rate and total heat load"
+  note: >
+    Heat-rate points are digitized from Fig. 1 for benchmark validation use.
+    Published verification numbers are taken from the text in Section III.
+published_reference:
+  peak_heat_rate_w_cm2: 119.0
+  total_heat_load_j_cm2: 3880.0
+  peak_heat_time_s: 60.0
+  approximate_no_margin_thickness_cm: 1.57
+  approximate_peak_surface_temp_c_at_1p9cm: 1865.0
+  cma_no_margin_thickness_cm: 0.91
+profile:
+  csv: "pathfinder_heat_rate_digitized.csv"
+  units: "W/cm2"
+  digitization_uncertainty_fraction: 0.06
+material_assumptions:
+  name: "SIRCA-family proxy for SLA-561V-like low-density ablators"
+  density_kg_m3: 300.0
+  k_w_mk: 0.08
+  cp_j_kgk: 1150.0
+  h_abl_j_kg: 2000000.0
+  emissivity: 0.85
+  recession_threshold_k: 2000.0
+  initial_thickness_m: 0.015
+  max_thickness_m: 0.12
+bondline_target_k: 523.15

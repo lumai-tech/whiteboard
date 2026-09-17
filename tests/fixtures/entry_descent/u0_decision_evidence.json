@@ -1,0 +1,79 @@
+{
+  "q1_complete": {
+    "deployment_uncertainties": [
+      {"distribution_id": "altitude", "quantity": "insertion altitude", "interval": {"lower": 500000, "upper": 510000, "unit": "m"}, "distribution_family": "bounded_range", "correlation_basis": "reviewed fixture", "source_reference": "fixture:q1"},
+      {"distribution_id": "inclination", "quantity": "insertion inclination", "interval": {"lower": 97, "upper": 98, "unit": "deg"}, "distribution_family": "bounded_range", "correlation_basis": "reviewed fixture", "source_reference": "fixture:q1"},
+      {"distribution_id": "eccentricity", "quantity": "insertion eccentricity", "interval": {"lower": 0, "upper": 0.01, "unit": "1"}, "distribution_family": "bounded_range", "correlation_basis": "reviewed fixture", "source_reference": "fixture:q1"},
+      {"distribution_id": "epoch", "quantity": "deployment epoch", "interval": {"lower": -60, "upper": 60, "unit": "s"}, "distribution_family": "normal", "correlation_basis": "reviewed fixture", "source_reference": "fixture:q1"},
+      {"distribution_id": "attitude_tumble", "quantity": "tumble rate", "interval": {"lower": 0, "upper": 1, "unit": "deg/s"}, "distribution_family": "bounded_range", "correlation_basis": "reviewed fixture", "source_reference": "fixture:q1"},
+      {"distribution_id": "separation_delta_v", "quantity": "separation delta-v", "interval": {"lower": 0, "upper": 2, "unit": "m/s"}, "distribution_family": "empirical", "correlation_basis": "reviewed fixture", "source_reference": "fixture:q1"}
+    ],
+    "mass_uncertainties": [
+      {"distribution_id": "wet_mass", "quantity": "initial wet mass", "interval": {"lower": 10, "upper": 12, "unit": "kg"}, "distribution_family": "bounded_range", "correlation_basis": "reviewed fixture", "source_reference": "fixture:q1"},
+      {"distribution_id": "available_propellant", "quantity": "available propellant", "interval": {"lower": 1, "upper": 2, "unit": "kg"}, "distribution_family": "bounded_range", "correlation_basis": "reviewed fixture", "source_reference": "fixture:q1"}
+    ],
+    "duration_opportunities": [
+      {"duration_s": 86400, "attempted_opportunity_count": 8, "viable_opportunity_count": 2},
+      {"duration_s": 302400, "attempted_opportunity_count": 28, "viable_opportunity_count": 8},
+      {"duration_s": 604800, "attempted_opportunity_count": 56, "viable_opportunity_count": 14}
+    ],
+    "access_atlas": {
+      "state": "available",
+      "coordinate_treatment": "eccentricity_vector_and_mean_argument_of_latitude",
+      "singularity_threshold_e": 0.01,
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cells": [{
+        "cell_id": "atlas-001",
+        "raan_deg": 15,
+        "deployment_window": {"start_utc": "2030-01-01T00:00:00Z", "end_utc": "2030-01-01T01:00:00Z"},
+        "accepted_phase_arcs_deg": [{"lower": 5, "upper": 20, "unit": "deg"}],
+        "required_ideal_delta_v_m_s": {"lower": 105, "upper": 135, "unit": "m/s"},
+        "attempted_sample_count": 12,
+        "retained_sample_count": 10,
+        "retained_fraction_confidence_interval": {"lower": 0.6, "upper": 0.95, "unit": "1"},
+        "confidence_method": "Wilson lower bound",
+        "minimum_viable_opportunity_count": 1,
+        "duration_opportunities": [{"duration_s": 604800, "attempted_opportunity_count": 56, "viable_opportunity_count": 14}],
+        "terminal_counts": {"accepted": 10, "interface_miss": 2},
+        "governing_rejection_reason": "interface geography"
+      }]
+    }
+  },
+  "q1_atlas_not_derived": {
+    "state": "not_derived",
+    "blocked_reason": "RAAN/deployment population has not been materialised."
+  },
+  "q2_complete": {
+    "recovery_boundary": {"polygon_id": "recovery-boundary", "vertices": [{"latitude_deg": -31, "longitude_deg": 132}, {"latitude_deg": -32, "longitude_deg": 133}, {"latitude_deg": -31, "longitude_deg": 134}], "source_reference": "fixture:q2"},
+    "permitted_landing_polygon": {"polygon_id": "landing-polygon", "vertices": [{"latitude_deg": -31.2, "longitude_deg": 132.2}, {"latitude_deg": -31.8, "longitude_deg": 133}, {"latitude_deg": -31.2, "longitude_deg": 133.8}], "source_reference": "fixture:q2"},
+    "exclusion_zones": [{"polygon_id": "keep-out-001", "vertices": [{"latitude_deg": -31.4, "longitude_deg": 132.8}, {"latitude_deg": -31.6, "longitude_deg": 133}, {"latitude_deg": -31.4, "longitude_deg": 133.2}], "source_reference": "fixture:q2"}],
+    "preferred_target": {"latitude_deg": -31.5, "longitude_deg": 133},
+    "required_landing_ellipse": {"kind": "required", "centre": {"latitude_deg": -31.5, "longitude_deg": 133}, "semi_major_m": 5000, "semi_minor_m": 3000, "bearing_deg": 20, "confidence_level": 0.95, "method": "fixture criterion"},
+    "achieved_landing_ellipse": {"kind": "achieved", "centre": {"latitude_deg": -31.4, "longitude_deg": 133.1}, "semi_major_m": 4000, "semi_minor_m": 2500, "bearing_deg": 25, "confidence_level": 0.95, "method": "fixture sample"},
+    "entry_angle_sensitivity": {
+      "state": "available",
+      "source_case_id": "case-001",
+      "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "populations": [
+        {"population_id": "narrow", "flight_path_angle_uncertainty_deg": {"lower": -0.002, "upper": 0.002, "unit": "deg"}, "case_count": 3, "downrange_m": {"lower": 1000, "upper": 2000, "unit": "m"}, "footprint_width_m": {"lower": 1000, "upper": 1000, "unit": "m"}, "terminal_outcome_counts": {"recovery_polygon": 3}, "cases": [{"case_id": "sensitivity-narrow-001", "flight_path_angle_deg": -6.002, "flight_path_angle_perturbation_deg": -0.002, "terminal_outcome": "recovery_polygon", "downrange_m": 1000, "crossrange_m": 100}, {"case_id": "sensitivity-narrow-002", "flight_path_angle_deg": -6.0, "flight_path_angle_perturbation_deg": 0, "terminal_outcome": "recovery_polygon", "downrange_m": 1500, "crossrange_m": 100}, {"case_id": "sensitivity-narrow-003", "flight_path_angle_deg": -5.998, "flight_path_angle_perturbation_deg": 0.002, "terminal_outcome": "recovery_polygon", "downrange_m": 2000, "crossrange_m": 100}], "footprint_width_basis": "fixture propagated downrange span"},
+        {"population_id": "wide", "flight_path_angle_uncertainty_deg": {"lower": -0.08, "upper": 0.08, "unit": "deg"}, "case_count": 3, "downrange_m": {"lower": 500, "upper": 2500, "unit": "m"}, "footprint_width_m": {"lower": 2000, "upper": 2000, "unit": "m"}, "terminal_outcome_counts": {"recovery_polygon": 2, "outside_range": 1}, "cases": [{"case_id": "sensitivity-wide-001", "flight_path_angle_deg": -6.08, "flight_path_angle_perturbation_deg": -0.08, "terminal_outcome": "outside_range", "downrange_m": 500, "crossrange_m": 200}, {"case_id": "sensitivity-wide-002", "flight_path_angle_deg": -6.0, "flight_path_angle_perturbation_deg": 0, "terminal_outcome": "recovery_polygon", "downrange_m": 1500, "crossrange_m": 100}, {"case_id": "sensitivity-wide-003", "flight_path_angle_deg": -5.92, "flight_path_angle_perturbation_deg": 0.08, "terminal_outcome": "recovery_polygon", "downrange_m": 2500, "crossrange_m": 0}], "footprint_width_basis": "fixture propagated downrange span"}
+      ]
+    }
+  },
+  "q3_complete": {
+    "entry_state_error_allocations": [
+      {"source": "burn_magnitude", "allocated_source_bound": {"lower": 0, "upper": 1, "unit": "m/s"}, "propagation_method": "fixture propagation", "interface_contribution": {"epoch_s": 1, "along_track_m": 2, "cross_track_m": 3, "altitude_m": 4, "speed_m_s": 5, "flight_path_angle_deg": 0.1, "heading_deg": 0.2, "covariance_contribution_basis": "fixture covariance"}, "architecture_response": "fixture response", "verification_method": "fixture verification"},
+      {"source": "burn_timing", "allocated_source_bound": {"lower": 0, "upper": 1, "unit": "s"}, "propagation_method": "fixture propagation", "interface_contribution": {"epoch_s": 1, "along_track_m": 2, "cross_track_m": 3, "altitude_m": 4, "speed_m_s": 5, "flight_path_angle_deg": 0.1, "heading_deg": 0.2, "covariance_contribution_basis": "fixture covariance"}, "architecture_response": "fixture response", "verification_method": "fixture verification"},
+      {"source": "burn_pointing", "allocated_source_bound": {"lower": 0, "upper": 1, "unit": "deg"}, "propagation_method": "fixture propagation", "interface_contribution": {"epoch_s": 1, "along_track_m": 2, "cross_track_m": 3, "altitude_m": 4, "speed_m_s": 5, "flight_path_angle_deg": 0.1, "heading_deg": 0.2, "covariance_contribution_basis": "fixture covariance"}, "architecture_response": "fixture response", "verification_method": "fixture verification"},
+      {"source": "state_vector", "allocated_source_bound": {"lower": 0, "upper": 1, "unit": "m"}, "propagation_method": "fixture propagation", "interface_contribution": {"epoch_s": 1, "along_track_m": 2, "cross_track_m": 3, "altitude_m": 4, "speed_m_s": 5, "flight_path_angle_deg": 0.1, "heading_deg": 0.2, "covariance_contribution_basis": "fixture covariance"}, "architecture_response": "fixture response", "verification_method": "fixture verification"},
+      {"source": "vehicle_mass", "allocated_source_bound": {"lower": 0, "upper": 1, "unit": "kg"}, "propagation_method": "fixture propagation", "interface_contribution": {"epoch_s": 1, "along_track_m": 2, "cross_track_m": 3, "altitude_m": 4, "speed_m_s": 5, "flight_path_angle_deg": 0.1, "heading_deg": 0.2, "covariance_contribution_basis": "fixture covariance"}, "architecture_response": "fixture response", "verification_method": "fixture verification"},
+      {"source": "thruster_transient", "allocated_source_bound": {"lower": 0, "upper": 1, "unit": "s"}, "propagation_method": "fixture propagation", "interface_contribution": {"epoch_s": 1, "along_track_m": 2, "cross_track_m": 3, "altitude_m": 4, "speed_m_s": 5, "flight_path_angle_deg": 0.1, "heading_deg": 0.2, "covariance_contribution_basis": "fixture covariance"}, "architecture_response": "fixture response", "verification_method": "fixture verification"}
+    ],
+    "reconstructed_interface_requirement": {"pre_burn_covariance_reference": "fixture:covariance", "manoeuvre_set_reference": "fixture:manoeuvre", "corridor_reference": "fixture:corridor", "corridor_version": "fixture-v1", "required_confidence_level": 0.95, "confidence_method": "fixture method", "reconstruction_deadline_s": 120, "irrevocable_entry_condition": "fixture condition", "reconstructed_interface_covariance_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
+    "design_region": {"state": "available", "thrust_n": {"lower": 1, "upper": 2, "unit": "N"}, "burn_duration_s": {"lower": 10, "upper": 20, "unit": "s"}, "payload_ref": "fixture:q3-region", "payload_sha256": "bbbac9ace83145fbf0ab83f98a216505a2ea51b37863f3581f9eb32367d8a85a", "cells": [{"thrust_n": 1, "burn_duration_s": 10, "state": "feasible", "governing_boundary_ids": []}], "curves": [{"curve_id": "fixture-curve", "label": "fixture curve", "thrust_n": [1, 2], "burn_duration_s": [10, 20]}], "boundaries": [{"boundary_id": "maximum-duration", "kind": "maximum_duration", "governing_case_id": "q1-case-001", "description": "fixture boundary"}]}
+  },
+  "q3_region_not_derived": {
+    "state": "not_derived",
+    "blocked_reason": "The coupled thrust-duration region has not been materialised."
+  }
+}

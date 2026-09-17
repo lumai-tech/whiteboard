@@ -1,0 +1,378 @@
+# P44B coupling catalogue — M1 Hosted IOD architecture.
+#
+# Source: Thermal_model.md §Coupling table + thermal_30node_couplings.csv.
+# Status: first-pass scoping values; flagged for breadboard correlation.
+#
+# Schema (enforced by analyses.thermal_orbital.load_coupling_params):
+#
+#   - 35 conduction entries: each has g_nominal_W_per_K + g_low_W_per_K +
+#     g_high_W_per_K. The low/high pair drives the
+#     `conductance_variant` parameter on compute_thermal_margin (step 4).
+#
+#   - 10 radiation entries: each has g_nominal_W_per_K ONLY. Per the
+#     step-2 user advisory, radiation entries are linearised at the
+#     catalogue reference temperature (g = ε_eff·σ·A·4·T_ref³) and have
+#     no conductance variant — the radiation linearisation is
+#     temperature-dependent, not interface-quality-dependent. The
+#     loader REJECTS radiation entries that declare g_low_W_per_K or
+#     g_high_W_per_K.
+#
+# Total: 45 entries (35 conduction + 10 radiation).
+#
+# Conductance spread: 0.001 W/K (insulation paths, e.g. 25→26) up to
+# 5.0 W/K (mount foot 29→30 high-variant). Stiffness ratio ≈ 2000×
+# nominally; up to 5000× under variant=high. This is what drives the
+# F6 Radau-fallback design — RK45 thrashes on the insulation paths.
+
+metadata:
+  source: "Thermal_model.md §Coupling table + thermal_30node_couplings.csv"
+  architecture: "M1 Hosted IOD"
+  assumption_class: "first_pass_scoping"
+  pending_correlation: "breadboard interface conductance measurements"
+  version: "P44B-1"
+
+couplings:
+
+  # ── Primary conductive paths (35 entries) ────────────────────────────
+
+  - from: 1
+    to: 3
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.020
+    g_low_W_per_K: 0.010
+    g_high_W_per_K: 0.050
+    rationale: "sample to local media"
+
+  - from: 2
+    to: 3
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.020
+    g_low_W_per_K: 0.010
+    g_high_W_per_K: 0.050
+    rationale: "sample to local media"
+
+  - from: 3
+    to: 4
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.060
+    g_low_W_per_K: 0.030
+    g_high_W_per_K: 0.120
+    rationale: "media/headspace to chamber wall"
+
+  - from: 4
+    to: 5
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.600
+    g_low_W_per_K: 0.300
+    g_high_W_per_K: 1.500
+    rationale: "wall to base/spreader"
+
+  - from: 4
+    to: 6
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.200
+    g_low_W_per_K: 0.100
+    g_high_W_per_K: 0.500
+    rationale: "wall to lid/window"
+
+  - from: 4
+    to: 7
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.120
+    g_low_W_per_K: 0.060
+    g_high_W_per_K: 0.300
+    rationale: "wall to sensor mount"
+
+  - from: 5
+    to: 8
+    coupling_type: conduction
+    g_nominal_W_per_K: 1.500
+    g_low_W_per_K: 0.800
+    g_high_W_per_K: 3.000
+    rationale: "heater 1 bond to spreader"
+
+  - from: 5
+    to: 9
+    coupling_type: conduction
+    g_nominal_W_per_K: 1.000
+    g_low_W_per_K: 0.500
+    g_high_W_per_K: 2.000
+    rationale: "heater 2 bond to spreader"
+
+  - from: 8
+    to: 10
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.080
+    g_low_W_per_K: 0.040
+    g_high_W_per_K: 0.200
+    rationale: "heater wiring/control leakage"
+
+  - from: 9
+    to: 10
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.080
+    g_low_W_per_K: 0.040
+    g_high_W_per_K: 0.200
+    rationale: "heater wiring/control leakage"
+
+  - from: 5
+    to: 20
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.150
+    g_low_W_per_K: 0.080
+    g_high_W_per_K: 0.400
+    rationale: "sample base to fluidics block"
+
+  - from: 20
+    to: 21
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.100
+    g_low_W_per_K: 0.050
+    g_high_W_per_K: 0.250
+    rationale: "fluidics to reservoir/waste"
+
+  - from: 20
+    to: 18
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.120
+    g_low_W_per_K: 0.060
+    g_high_W_per_K: 0.300
+    rationale: "actuator 1 injection path"
+
+  - from: 20
+    to: 19
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.120
+    g_low_W_per_K: 0.060
+    g_high_W_per_K: 0.300
+    rationale: "actuator 2 injection path"
+
+  - from: 6
+    to: 12
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.150
+    g_low_W_per_K: 0.080
+    g_high_W_per_K: 0.400
+    rationale: "lid/window to optics barrel"
+
+  - from: 12
+    to: 11
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.100
+    g_low_W_per_K: 0.050
+    g_high_W_per_K: 0.250
+    rationale: "optics to detector"
+
+  - from: 13
+    to: 12
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.150
+    g_low_W_per_K: 0.080
+    g_high_W_per_K: 0.400
+    rationale: "illumination source to optics"
+
+  - from: 11
+    to: 14
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.100
+    g_low_W_per_K: 0.050
+    g_high_W_per_K: 0.250
+    rationale: "detector to imaging processor"
+
+  - from: 14
+    to: 15
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.120
+    g_low_W_per_K: 0.060
+    g_high_W_per_K: 0.300
+    rationale: "local processor to main board"
+
+  - from: 15
+    to: 16
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.180
+    g_low_W_per_K: 0.090
+    g_high_W_per_K: 0.500
+    rationale: "board zone A to B"
+
+  - from: 16
+    to: 17
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.080
+    g_low_W_per_K: 0.040
+    g_high_W_per_K: 0.200
+    rationale: "power/comms board to sensors"
+
+  - from: 15
+    to: 22
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.200
+    g_low_W_per_K: 0.100
+    g_high_W_per_K: 0.600
+    rationale: "board mounting to upper frame"
+
+  - from: 16
+    to: 23
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.250
+    g_low_W_per_K: 0.120
+    g_high_W_per_K: 0.800
+    rationale: "power board to lower frame"
+
+  - from: 5
+    to: 22
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.120
+    g_low_W_per_K: 0.060
+    g_high_W_per_K: 0.300
+    rationale: "sample base leakage to frame"
+
+  - from: 6
+    to: 22
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.080
+    g_low_W_per_K: 0.040
+    g_high_W_per_K: 0.200
+    rationale: "lid leakage to frame"
+
+  - from: 22
+    to: 23
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.800
+    g_low_W_per_K: 0.400
+    g_high_W_per_K: 2.000
+    rationale: "upper to lower frame"
+
+  - from: 23
+    to: 29
+    coupling_type: conduction
+    g_nominal_W_per_K: 1.200
+    g_low_W_per_K: 0.300
+    g_high_W_per_K: 3.000
+    rationale: "lower frame to mount foot"
+
+  - from: 29
+    to: 30
+    coupling_type: conduction
+    g_nominal_W_per_K: 1.500
+    g_low_W_per_K: 0.300
+    g_high_W_per_K: 5.000
+    rationale: "mount foot to host boundary (PRIMARY sensitivity driver)"
+
+  - from: 22
+    to: 27
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.060
+    g_low_W_per_K: 0.020
+    g_high_W_per_K: 0.200
+    rationale: "frame to sidewall A"
+
+  - from: 22
+    to: 28
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.060
+    g_low_W_per_K: 0.020
+    g_high_W_per_K: 0.200
+    rationale: "frame to sidewall B"
+
+  - from: 23
+    to: 27
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.080
+    g_low_W_per_K: 0.030
+    g_high_W_per_K: 0.250
+    rationale: "lower frame to sidewall A"
+
+  - from: 23
+    to: 28
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.080
+    g_low_W_per_K: 0.030
+    g_high_W_per_K: 0.250
+    rationale: "lower frame to sidewall B"
+
+  - from: 27
+    to: 25
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.015
+    g_low_W_per_K: 0.005
+    g_high_W_per_K: 0.050
+    rationale: "sidewall A to insulation inner face"
+
+  - from: 28
+    to: 25
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.015
+    g_low_W_per_K: 0.005
+    g_high_W_per_K: 0.050
+    rationale: "sidewall B to insulation inner face"
+
+  - from: 25
+    to: 26
+    coupling_type: conduction
+    g_nominal_W_per_K: 0.008
+    g_low_W_per_K: 0.002
+    g_high_W_per_K: 0.020
+    rationale: "through-insulation effective path (STIFFNESS DRIVER — Radau fallback path)"
+
+  # ── Radiation links (10 entries; no g_low/g_high — see schema notes) ─
+
+  - from: 4
+    to: 24
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.030
+    rationale: "sample wall to radiation shield"
+
+  - from: 5
+    to: 24
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.040
+    rationale: "base/spreader to radiation shield"
+
+  - from: 6
+    to: 24
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.030
+    rationale: "lid/window to radiation shield"
+
+  - from: 11
+    to: 24
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.020
+    rationale: "detector to radiation shield"
+
+  - from: 13
+    to: 24
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.030
+    rationale: "illumination to radiation shield"
+
+  - from: 15
+    to: 24
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.050
+    rationale: "electronics A to radiation shield"
+
+  - from: 16
+    to: 24
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.050
+    rationale: "electronics B to radiation shield"
+
+  - from: 24
+    to: 25
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.100
+    rationale: "radiation shield to insulation inner face"
+
+  - from: 25
+    to: 27
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.020
+    rationale: "inner insulation to sidewall A cavity"
+
+  - from: 25
+    to: 28
+    coupling_type: radiation
+    g_nominal_W_per_K: 0.020
+    rationale: "inner insulation to sidewall B cavity"

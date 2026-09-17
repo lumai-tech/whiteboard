@@ -1,0 +1,26 @@
+architectures:
+  - tag: stage_ride
+    nre_cost_gbp: 525000.0
+    schedule_critical_path_weeks: 6
+    nre_source: "arch_evidence.programme_cost claim midpoint: £450k-£600k"
+    notes: "All integration burden sits with Rocket Lab. NRE is Lumai payload integration only."
+  - tag: hosted_cubelab_iod
+    nre_cost_gbp: 425000.0
+    schedule_critical_path_weeks: 8
+    nre_source: "arch_evidence.programme_cost claim midpoint: £350k-£500k"
+    notes: "NRE includes CubeLab integration, biological payload handling, host operator ICD."
+  - tag: free_flyer_tug
+    nre_cost_gbp: 900000.0
+    schedule_critical_path_weeks: 52
+    nre_source: "arch_evidence.programme_cost claim midpoint: £700k-£1.1M"
+    notes: "Schedule critical path is CAA operator licence (52 weeks). NRE includes D-Orbit ION ICD and MAIT."
+  - tag: free_flyer_bus
+    nre_cost_gbp: 750000.0
+    schedule_critical_path_weeks: null
+    nre_source: "arch_evidence.programme_cost claim midpoint: £600k-£900k"
+    notes: "Schedule critical path gates on operator-of-record decision. Legal review required before NRE estimate is confirmed."
+  - tag: free_flyer_inhouse
+    nre_cost_gbp: 1500000.0
+    schedule_critical_path_weeks: 52
+    nre_source: "arch_evidence.programme_cost claim midpoint: £1.2M-£1.8M"
+    notes: "Full in-house bus development. All three CAA/OFCOM filings are Lumai's responsibility."

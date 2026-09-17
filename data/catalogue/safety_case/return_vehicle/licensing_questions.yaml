@@ -1,0 +1,26 @@
+# data/catalogue/safety_case/return_vehicle/licensing_questions.yaml
+# P34.Bundle-A — M3 Licensing Questions (empty list per §3.3 framing).
+# Schema: schema/regulatory_posture_schema.py::RegulatoryPosture.licensing_questions
+#          — list[LicensingQuestion] with default_factory=list (no min_length)
+# Source: CAA PRE-APPLICATION MEETING PACK.md (Draft 0.2):
+#   §3.3 — Licence Types for M3 (lines 190-202)
+#
+# Design rationale (mirrors P33 D1 pattern for M2 outcomes):
+#   M1 §3.1 defines 5 formal "Question N: ..." entries (Q1-Q5).
+#   M2 §3.2 defines 4 formal "Question N: ..." entries (Q6-Q9).
+#   M3 §3.3 defines ZERO formal Q-questions — the pack framing for
+#   M3 is "the licensing picture is unambiguous". The §3.3 closing
+#   "Note on the in-house bus backup path" raises a CAA-guidance
+#   request but is NOT formatted as a numbered Question (it's a
+#   "Note ... seeks CAA's early guidance on..." — different rhetoric).
+#
+#   Per CONTEXT D-08 transcription discipline, licensing_questions
+#   carries verbatim-transcribed §3.x formally-numbered Q-entries.
+#   The in-house bus concern instead lives as an open_item
+#   (OI-M3-01) which uses structured-paraphrase discipline.
+#
+# Loader behaviour: RegulatoryPosture.licensing_questions defaults
+# to []; osa_applicability.linked_questions=[] is also valid; the
+# cross-link resolver (D-13) accepts empty references trivially.
+
+licensing_questions: []

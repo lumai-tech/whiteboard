@@ -1,0 +1,44 @@
+# data/catalogue/safety_case/return_vehicle/operator_posture.yaml
+# P34.Bundle-A — M3 Operator Posture (structured paraphrase).
+# Schema: schema/regulatory_posture_schema.py::OperatorPosture
+# Source: CAA PRE-APPLICATION MEETING PACK.md (Draft 0.2):
+#   §2.5 — M3 Spacecraft and Payload Architecture (lines 106+ —
+#          Lumai-owned spacecraft bus + capsule + controlled recovery)
+#   §3.3 — Licence Types for M3 (lines 190-202 — "unambiguous" framing,
+#          spacecraft_operator class, primary/backup bus paths)
+#   Architecture summary table line 36 — controlled recovery, Azores
+#
+# Structured / paraphrased fields per CONTEXT D-03. M3-specific verbatim
+# transcription (in-house bus note) lives in open_items.yaml; §3.3
+# unambiguous-licensing framing lives in outcomes.yaml.
+#
+# Note on architecture coverage: M3 covers 3 architecture variants in
+# `data/regulatory/checklist.yaml` (free_flyer_tug, free_flyer_bus,
+# free_flyer_inhouse). The regulatory-posture catalogue is keyed by
+# mission_id (M1/M2/M3), so one M3 catalogue serves all three. Per-
+# architecture regulatory differences live in checklist.yaml.
+
+operator_posture:
+  operator_class: spacecraft_operator
+  space_object_owner: lumai
+  deorbit_authority: lumai
+  recovery_authority: lumai
+  recovery_mode: controlled_recovery_azores
+  description: |
+    For M3, Lumai owns and operates the full spacecraft bus and capsule
+    and holds complete de-orbit + recovery authority. The capsule
+    carries the full 90-day in-orbit biology mission with live-sample
+    recovery — distinct from M1 (passive hosted payload) and M2
+    (non-recoverable stage-rider). Controlled de-orbit, atmospheric
+    re-entry, and recovery target a defined Azores recovery zone.
+
+    M3's licensing posture is unambiguous per CAA §3.3: SIA 2018
+    orbital operator and return operator licence triggers are both
+    clear (CAP 2221 Ch. 6 + Ch. 8). The licence-types table for M3
+    (§3.3 + outcomes.yaml) captures the structural simplicity. The
+    primary architecture path is a commercially procured spacecraft
+    bus (ESPA-class); the backup path is in-house bus development.
+    Both paths share the same SIA 2018 licensing posture; the
+    in-house path raises an additional manufacturer/operator
+    dual-role question captured in open_items.yaml (OI-M3-01).
+  cite: "CAA §2.5 + §3.3 + summary table line 36"

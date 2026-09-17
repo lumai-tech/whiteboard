@@ -1,0 +1,44 @@
+# P45 science_envelope catalogue — M3 Free_Flyer_Bus (architecture=free_flyer_bus).
+#
+# Lumai payload rides on a commercial bus as primary mission;
+# recovery via TPS + parachute to UTTR.
+
+architecture: free_flyer_bus
+mission_id: M3
+assumption_class: "first_pass_scoping"
+
+mu_g_quality:
+  band: "steady"
+  rationale: |
+    Free Flyer Bus: payload integrated on a commercial bus that
+    operates as a dedicated science platform. Bus reaction wheel
+    desats + station-keeping manoeuvres occur OUTSIDE science
+    windows. Background acceleration in science windows < 5e-5 g
+    (slightly worse than free_flyer_tug because of shared bus
+    disturbances during science segments).
+
+science_cadence:
+  windows_per_orbit: 1
+  window_duration_s: 2700.0   # 45 min nominal — bus shares overhead
+  rationale: |
+    Bus-hosted free flyer with shared bus events. Nominal
+    1 window/orbit × ~45 min duration (between bus reaction-wheel
+    desats and downlink pointing). Shorter than free_flyer_tug
+    (independent payload) because of bus overhead.
+
+downlink:
+  contacts_per_day: 6
+  contact_duration_min: 10.0
+  freq_band: "S-band (via bus provider)"
+  nominal_downlink_kbps: 128.0
+  ground_station_network: "Bus provider ground network"
+  rationale: |
+    Downlink via bus provider's existing S-band link + ground
+    network. Bandwidth + cadence depend on the bus provider's
+    service contract. Phase A estimate: 6 passes/day × 10 min/
+    pass at 128 kbps.
+
+orbital:
+  period_min: 96.0
+  altitude_km: 550.0
+  inclination_deg: 97.5

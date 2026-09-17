@@ -1,0 +1,37 @@
+# P46 mission_design catalogue — M1 Hosted_IOD (architecture=hosted_cubelab_iod).
+#
+# Carries the design-intent baseline absorbed into the new arch-agnostic
+# domain layer. Per the D-P46-3 decision:
+#   - payload_requirements: defaults overlaid onto MISSION.yaml's
+#     vehicle.payload.biological_requirements block. MISSION.yaml fields
+#     take precedence — this catalogue is the fallback when a value is
+#     absent.
+#   - timeline: per-architecture phase-duration design intent
+#     (decay phase is computed per platform via astrodynamics; the
+#     remaining four phases are catalogue baselines).
+#
+# Loader: app.domain.mission_design.load_mission_design_catalogue
+#
+# Values match the legacy hosted_iod.py defaults at the time of P46
+# activation (commit 89b82ff).
+
+architecture: hosted_cubelab_iod
+mission_id: M1
+assumption_class: "first_pass_scoping"
+
+payload_requirements:
+  temperature_setpoint_K: 310.15      # 37 °C nominal mammalian-cell setpoint
+  temperature_tolerance_K: 0.5
+  co2_fraction: 0.05                  # 5 % CO₂ atmosphere
+  co2_tolerance: 0.01
+  biology_min_duration_days: 90
+  media_pump_power_W: 3.5
+  co2_controller_power_W: 1.5
+  thermal_heater_daylight_W: 3.0
+  thermal_heater_eclipse_W: 8.0       # eclipse-driven peak
+  avionics_power_W: 2.0
+
+timeline:
+  launch_phase_days: 0.021            # ~30 min L+0 to deployment
+  checkout_phase_days: 7.0            # platform IOC baseline
+  entry_phase_days: 0.015             # ~20 min EIP to TPS burn-through

@@ -1,0 +1,20 @@
+schema_version: "1.0"
+defaults:
+  area_m2: 0.03
+  radiator_area_m2: 0.06
+  absorptivity: 0.68
+  emissivity: 0.86
+  albedo_fraction: 0.30
+  ir_flux_W_m2: 228.0
+  nadir_projected_area_factor: 0.3183098862
+  source: "data/catalogue/thermal/host_optics.yaml::defaults (first-pass sourced optics set)"
+architectures:
+  free_flyer_tug:
+    radiator_area_m2: 0.07
+    source: "data/catalogue/thermal/host_optics.yaml::architectures.free_flyer_tug"
+  free_flyer_bus:
+    radiator_area_m2: 0.08
+    source: "data/catalogue/thermal/host_optics.yaml::architectures.free_flyer_bus"
+  free_flyer_inhouse:
+    radiator_area_m2: 0.09
+    source: "data/catalogue/thermal/host_optics.yaml::architectures.free_flyer_inhouse"

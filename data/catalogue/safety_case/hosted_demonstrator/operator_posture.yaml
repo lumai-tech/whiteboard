@@ -1,0 +1,32 @@
+# data/catalogue/regulatory/M1/operator_posture.yaml
+# Phase 30 / Plan 30-02 — M1 Operator Posture singleton.
+# Schema: schema/regulatory_posture_schema.py::OperatorPosture
+# Source: CAA PRE-APPLICATION MEETING PACK.md (Draft 0.2):
+#   §2.6 — Orbital parameters table (M1 baseline column: de-orbit authority,
+#          re-entry type, recovery, Lumai spacecraft ownership)
+#   §3.1 — Licensing ambiguity for M1 (narrative framing)
+# Structured / paraphrased fields per CONTEXT D-03 (operator_posture is
+# structured, not verbatim — no verbatim block here). The licensing-question
+# verbatim transcription lives in licensing_questions.yaml.
+
+operator_posture:
+  operator_class: payload_customer
+  space_object_owner: third_party_host
+  deorbit_authority: host_bus
+  recovery_authority: null
+  recovery_mode: ocean_splashdown_non_required
+  description: |
+    For M1, Lumai is a hosted payload customer aboard a third-party European
+    cubesat re-entry platform. The host provider owns, commands, and controls
+    the space object in orbit. Lumai's Survival Unit (SU) is a passive payload
+    designed to survive uncontrolled (ballistic) re-entry following the host
+    bus's de-orbit burn — Lumai holds no de-orbit, re-entry, or trajectory
+    authority. Recovery is by ocean splashdown and is non-recoverable / not
+    required for mission success.
+
+    M1's licensing posture under SIA 2018 is consequently ambiguous: the host
+    provider owns the space object, but Lumai's payload is the part that
+    survives re-entry and returns. The CAA pack §3.1 Q1–Q5 ambiguity reflects
+    this structural ambiguity; Lumai does not have a working hypothesis on
+    which of Outcomes A/B/C/D is correct (see outcomes.yaml).
+  cite: "CAA §2.6 + §3.1"

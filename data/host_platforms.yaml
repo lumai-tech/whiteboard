@@ -1,0 +1,68 @@
+# Host platforms catalogue — Phase 26 / STEP2-06
+# Carry-platform propulsion + on-orbit comms specs for hosted_cubelab_iod architecture.
+# Analogous to data/propulsion_deck.yaml but per host platform (D-08).
+#
+# Schema per entry:
+#   name, vendor, architecture, isp_s, thrust_N, burn_power_W, trl,
+#   host_wet_mass_kg, host_propellant_capacity_kg, burn_accuracy_fraction (default 0.02),
+#   burn_timing_accuracy_s, evidence_quality (ASSUMED until host TIM confirmation),
+#   onorbit_comms: { host_link_type, host_downlink_rate_kbps, allocated_downlink_kbps,
+#                    data_interface_type }
+#
+# All entries: evidence_quality ASSUMED — public datasheet / market-scan values.
+# Replace with TIM-confirmed values once host engagement is committed (D-08, D-12).
+
+platforms:
+  - name: "Rocket Lab HyperCurie"
+    vendor: "Rocket Lab"
+    architecture: "hosted_cubelab_iod"
+    isp_s: 317.0
+    thrust_N: 120.0
+    burn_power_W: 50.0
+    trl: 8
+    host_wet_mass_kg: 40.0
+    host_propellant_capacity_kg: 4.0
+    burn_accuracy_fraction: 0.02
+    burn_timing_accuracy_s: 1.0
+    evidence_quality: "ASSUMED"
+    onorbit_comms:
+      host_link_type: "sband"
+      host_downlink_rate_kbps: 1000.0
+      allocated_downlink_kbps: 50.0
+      data_interface_type: "uart"
+
+  - name: "Exolaunch Stellar"
+    vendor: "Exolaunch"
+    architecture: "hosted_cubelab_iod"
+    isp_s: 220.0
+    thrust_N: 50.0
+    burn_power_W: 30.0
+    trl: 6
+    host_wet_mass_kg: 20.0
+    host_propellant_capacity_kg: 2.0
+    burn_accuracy_fraction: 0.02
+    burn_timing_accuracy_s: 1.0
+    evidence_quality: "ASSUMED"
+    onorbit_comms:
+      host_link_type: "sband"
+      host_downlink_rate_kbps: 500.0
+      allocated_downlink_kbps: 20.0
+      data_interface_type: "uart"
+
+  - name: "D-Orbit ION SCV"
+    vendor: "D-Orbit"
+    architecture: "hosted_cubelab_iod"
+    isp_s: 210.0
+    thrust_N: 100.0
+    burn_power_W: 40.0
+    trl: 9
+    host_wet_mass_kg: 30.0
+    host_propellant_capacity_kg: 3.5
+    burn_accuracy_fraction: 0.02
+    burn_timing_accuracy_s: 1.0
+    evidence_quality: "ASSUMED"
+    onorbit_comms:
+      host_link_type: "sband"
+      host_downlink_rate_kbps: 1000.0
+      allocated_downlink_kbps: 40.0
+      data_interface_type: "uart"

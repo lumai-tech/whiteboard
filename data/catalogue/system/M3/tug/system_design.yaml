@@ -1,0 +1,55 @@
+# P47 system_design catalogue — M3 free_flyer_tug (architecture=free_flyer_tug).
+#
+# M3 free-flyer architecture: Lumai entry capsule sizing is 80–120 kg
+# (vs M1's 6 kg payload). This pushes host platform selection beyond
+# the cubesat class into the smallsat / microsatellite tug class
+# (D-Orbit ION-style ESPA-grande payload).
+#
+# Loader: app.domain.system_design.load_system_design_catalogue.
+
+architecture: free_flyer_tug
+mission_id: M3
+assumption_class: "first_pass_scoping"
+
+mass:
+  # Smallsat tug (D-Orbit ION / Momentus Vigoride class) hosts ~150 kg
+  # payloads. M3 entry capsule CBE 120 kg per MISSION.yaml +
+  # ancillaries.
+  host_limit_kg: 150.0
+  allocated_kg: 140.0
+  current_best_estimate_kg: 125.0
+  uncertainty_pct: 3.0
+
+power:
+  # Smallsat tug typical 250 W avg / 400 W peak payload allowance.
+  host_availability_W: 250.0
+  peak_draw_W: 60.0
+  average_draw_W: 40.0
+  peak_draw_uncertainty_pct: 10.0
+  duty_cycle_uncertainty_pct: 15.0
+
+icd:
+  # Smallsat-class ICD: CAN/SpaceWire bus, 28 V rail.
+  mass_kg: 150.0
+  volume_U: 100.0       # smallsat payload bay ~100 L
+  cg_offset_mm: 50.0
+  vibration_g: 14.0
+  power_W: 250.0
+  voltage_V: 28.0
+  data_bus_type: "can"
+  timing_accuracy_s: 0.5
+
+geometry:
+  available_volume_U: 100.0
+  occupied_volume_U: 60.0    # M3 entry capsule + science cradle
+  cg_offset_mm: 20.0
+  keep_out_clearance_mm: 20.0
+
+thermal:
+  # No per-arch TMM authored for free_flyer_tug yet; thermal_budget
+  # returns PENDING placeholder per the Bundle A contract.
+  node_yaml: null
+  coupling_yaml: null
+  biology_hot_limit_K: 313.15
+  biology_cold_limit_K: 307.15
+  biology_limits_source: "first_pass_scoping"

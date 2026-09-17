@@ -1,0 +1,129 @@
+# WBS template — 6-track A–F structure (Phase 16 / D-01)
+# Consumed by knowledge/cost_v2.compute_bottomup() and MISSION.yaml wbs_tracks block
+# Track keys A–F match MISSION.yaml wbs_tracks keys exactly
+#
+# Each work_package has:
+#   id:                 work-package identifier (e.g. C-02)
+#   subsystem_ref:      PBS row id (PBS-01..PBS-09) — links to acquisition_type/coupling_index
+#   priority:           floor | deferred | full   (cut plan tier — D-04)
+#   labour_hours:       integer hours
+#   hardware_cost_GBP:  GBP procurement cost
+#   long_lead:          optional bool flag for items needing >6 mo lead time
+
+wbs_template:
+  A:
+    id: A
+    label: "Systems Engineering & Mission Assurance"
+    work_packages:
+      - id: A-01
+        subsystem_ref: PBS-01
+        priority: floor
+        labour_hours: 400
+        hardware_cost_GBP: 0
+      - id: A-02
+        subsystem_ref: PBS-01
+        priority: deferred
+        labour_hours: 120
+        hardware_cost_GBP: 0
+      - id: A-03
+        subsystem_ref: PBS-01
+        priority: full
+        labour_hours: 200
+        hardware_cost_GBP: 0
+  B:
+    id: B
+    label: "Entry Vehicle Structure & TPS"
+    work_packages:
+      - id: B-01
+        subsystem_ref: PBS-01
+        priority: floor
+        labour_hours: 80
+        hardware_cost_GBP: 2000
+      - id: B-02
+        subsystem_ref: PBS-02
+        priority: deferred
+        labour_hours: 160
+        hardware_cost_GBP: 15000
+      - id: B-03
+        subsystem_ref: PBS-02
+        priority: full
+        labour_hours: 240
+        hardware_cost_GBP: 45000
+  C:
+    id: C
+    label: "Avionics, Software & ADCS"
+    work_packages:
+      - id: C-01
+        subsystem_ref: PBS-04
+        priority: floor
+        labour_hours: 120
+        hardware_cost_GBP: 5000
+      - id: C-02
+        subsystem_ref: PBS-03
+        priority: deferred
+        labour_hours: 320
+        hardware_cost_GBP: 80000
+        long_lead: true
+      - id: C-03
+        subsystem_ref: PBS-03
+        priority: full
+        labour_hours: 480
+        hardware_cost_GBP: 150000
+  D:
+    id: D
+    label: "Power & Propulsion"
+    work_packages:
+      - id: D-01
+        subsystem_ref: PBS-05
+        priority: floor
+        labour_hours: 40
+        hardware_cost_GBP: 0
+      - id: D-02
+        subsystem_ref: PBS-05
+        priority: deferred
+        labour_hours: 80
+        hardware_cost_GBP: 5000
+      - id: D-03
+        subsystem_ref: PBS-05
+        priority: full
+        labour_hours: 160
+        hardware_cost_GBP: 120000
+  E:
+    id: E
+    label: "Recovery System & Ground Operations"
+    work_packages:
+      - id: E-01
+        subsystem_ref: PBS-08
+        priority: floor
+        labour_hours: 80
+        hardware_cost_GBP: 1000
+      - id: E-02
+        subsystem_ref: PBS-08
+        priority: deferred
+        labour_hours: 200
+        hardware_cost_GBP: 50000
+      - id: E-03
+        subsystem_ref: PBS-09
+        priority: full
+        labour_hours: 400
+        hardware_cost_GBP: 80000
+  F:
+    id: F
+    label: "AIT, Test Campaigns & Launch"
+    work_packages:
+      - id: F-01
+        subsystem_ref: PBS-01
+        priority: floor
+        labour_hours: 40
+        hardware_cost_GBP: 0
+      - id: F-02
+        subsystem_ref: PBS-01
+        priority: deferred
+        labour_hours: 80
+        hardware_cost_GBP: 10000
+      - id: F-03
+        subsystem_ref: PBS-01
+        priority: full
+        labour_hours: 200
+        hardware_cost_GBP: 250000
+        long_lead: true

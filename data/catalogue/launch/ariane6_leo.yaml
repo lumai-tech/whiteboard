@@ -1,0 +1,44 @@
+# Ariane 6 LEO rideshare — migrated from data/launch_vehicles.yaml. Phase 19 SUPPLY-04.
+# cost_kGBP_estimate 900 -> cost_gbp 900000. stage_disposal.method: no_payload_interaction.
+category: launch_vehicle
+
+suppliers:
+  - tag: arianespace
+    entity: "Arianespace SA"
+    country: FR
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify rideshare programme manager and request manifest slot T&Cs"
+
+products:
+  - tag: ariane6_leo
+    supplier_tag: arianespace
+    model: "Ariane 6 LEO Rideshare"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 900000.0
+    lead_time_weeks: 78
+    trl: 8
+    export_classification: EAR99
+    interface:
+      mechanical: "ESPA_or_Ariane_6_dispenser"
+      electrical: "spacecraft_interface_plate"
+      data: "RS422_EGSE"
+      thermal: null
+    performance:
+      nominal_inclination_deg: 97.5
+      inclination_min_deg: 5.0
+      inclination_max_deg: 98.5
+      nominal_altitude_km: 500
+      altitude_min_km: 400
+      altitude_max_km: 700
+      max_rideshare_mass_kg: 500
+      launch_site: "Kourou ELA-4"
+      launch_site_lat_deg: 5.24
+      launch_site_lon_deg: -52.77
+      cadence_per_year: 2
+      stage_disposal:
+        method: no_payload_interaction
+    heritage: "Limited flight history as of 2025; European launch authority"
+    notes: "No ITAR; flexible inclination from Kourou; EU political advantage"

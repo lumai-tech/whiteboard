@@ -1,0 +1,42 @@
+# Comms component catalogue (DATA-02, PHYS-34)
+# CRITICAL: link_type values MUST be lowercase canonical forms `uhf` and `sband`
+# to match knowledge/comms.py _VALID_LINK_TYPES = ("uhf", "sband"). The select_comms
+# filter is exact-match (entry.get("link_type") == link_type) — uppercase or
+# hyphenated forms WILL NOT MATCH at runtime.
+
+comms_components:
+  - name: "UHF Transceiver"
+    link_type: uhf
+    mass_kg: 0.15
+    avg_power_W: 8.0
+    peak_power_W: 8.0
+    freq_MHz: 437.5
+    trl: 9
+    source: "Representative COTS (e.g., Gomspace NanoCom AX100)"
+    description: "UHF patch antenna + transceiver for Stage-Ride low-rate TM/TC"
+    # Link budget fields (D-03 / Phase 14)
+    tx_power_W_range: [0.5, 5.0]
+    tx_gain_dBi: 2.1
+    bandwidth_Hz: 12500
+    polarisation_loss_dB: 3.0
+    pointing_loss_dB: 0.5
+    atm_loss_dB: 0.1
+    link_margin_req_dB: 3.0
+
+  - name: "S-band Transceiver"
+    link_type: sband
+    mass_kg: 0.40
+    avg_power_W: 12.0
+    peak_power_W: 12.0
+    freq_MHz: 2200.0
+    trl: 8
+    source: "Representative COTS (e.g., SYRLINKS EWC27)"
+    description: "S-band patch antenna + transceiver for Free-Flyer science downlink"
+    # Link budget fields (D-03 / Phase 14)
+    tx_power_W_range: [0.5, 5.0]
+    tx_gain_dBi: 2.1
+    bandwidth_Hz: 12500
+    polarisation_loss_dB: 3.0
+    pointing_loss_dB: 0.5
+    atm_loss_dB: 0.3
+    link_margin_req_dB: 3.0

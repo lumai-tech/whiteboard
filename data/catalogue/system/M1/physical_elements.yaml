@@ -1,0 +1,191 @@
+# data/catalogue/system/M1/physical_elements.yaml
+# Phase 28 / Plan 06 — M1 System Design content set B
+# Source: lumai-m1-design-description.md §7.3 (Physical Elements and Allocation table)
+# Source SHA-256 prefix: e9980f172bda892a
+# Schema: schema/system_architecture_schema.py — PhysicalElement
+# Cross-refs: every instantiates: resolves to a logical.XX ID from logical_elements.yaml (Plan 28-05)
+#
+# Inheritance: all entries inherit from mission_specific scope (Phase 28 — no _common yet, CONTEXT D-31).
+# Ownership-class mapping (CONTEXT note in Plan 28-06 interfaces table):
+#   - DDD "Lumai-owned" → ownership_class: lumai_owned
+#   - DDD "Lumai-owned / bought-in subcomponents" → bought_in (dominant supply mode)
+#   - DDD "Lumai-owned assembly with bought electronics" → lumai_owned (integrated assembly)
+#   - DDD "Bought components integrated by Lumai" → bought_in
+#   - DDD "Lumai-owned / partner-integrated at interface" → partner_provided (host-side accommodation)
+#   - DDD "Partner-provided" → partner_provided
+# Host bus + ADCS + de-orbit + spacecraft comms: DDD splits across two rows;
+# combined into one physical.host_bus_combined element representing the host platform.
+# Cite block (CONTEXT D-03 / CRIT-7) — source_sha is the first 16 hex chars of
+# SHA-256(lumai-m1-design-description.md) at execute time; tests re-compute it.
+
+physical_elements:
+  - id: physical.organoid_cartridge
+    name: Neural organoid cartridge
+    description: Biology payload article within the Lumai payload boundary.
+    instantiates:
+      - logical.sample_zone
+      - logical.containment_boundary_manager
+    ownership_class: lumai_owned
+    notes: Biology payload article within the Lumai payload boundary.
+    inherited_from: mission_specific
+    position_hint: 0
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'Neural organoid cartridge'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Neural organoid cartridge | Sample Zone, part of Containment Boundary Manager | Lumai-owned | Biology payload article within the Lumai payload boundary.
+
+  - id: physical.wet_path_hardware
+    name: Wet-path hardware (reservoirs, routing, exchange hardware)
+    description: Wet-path implementation — reservoirs, routing, and exchange hardware; boundary kept distinct from CLM electronics.
+    instantiates:
+      - logical.wet_path_manager
+    ownership_class: bought_in
+    notes: Boundary kept distinct from CLM electronics.
+    inherited_from: mission_specific
+    position_hint: 1
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'Wet-path hardware'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Wet-path hardware (reservoirs, routing, exchange hardware) | Wet-Path Manager | Lumai-owned / bought-in subcomponents | Boundary kept distinct from CLM electronics.
+
+  - id: physical.clm_electronics
+    name: Core Lab Module electronics stack
+    description: Lumai-owned assembly with bought electronics implementing control, sensing, host interfacing, and imaging support.
+    instantiates:
+      - logical.environmental_control_manager
+      - logical.observability_manager
+      - logical.imaging_manager
+      - logical.host_interface_manager
+    ownership_class: lumai_owned
+    notes: The CLM / wet-path boundary is explicitly frozen in the baseline.
+    inherited_from: mission_specific
+    position_hint: 2
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'Core Lab Module electronics stack'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Core Lab Module electronics stack | Environmental Control Manager, Observability Manager, Imaging Manager, Host Interface Manager | Lumai-owned assembly with bought electronics | The CLM / wet-path boundary is explicitly frozen in the baseline.
+
+  - id: physical.local_sensors
+    name: Local sensors
+    description: Bought components integrated by Lumai for environmental sensing allocated from CTQ basis.
+    instantiates:
+      - logical.observability_manager
+    ownership_class: bought_in
+    notes: Includes environmental sensing allocated from CTQ basis.
+    inherited_from: mission_specific
+    position_hint: 3
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'Local sensors'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Local sensors | Observability Manager | Bought components integrated by Lumai | Includes environmental sensing allocated from CTQ basis.
+
+  - id: physical.imaging_hardware
+    name: Imaging hardware
+    description: Bought components integrated by Lumai for biology imaging and evidence generation.
+    instantiates:
+      - logical.imaging_manager
+      - logical.observability_manager
+    ownership_class: bought_in
+    notes: Supports biology imaging and evidence generation.
+    inherited_from: mission_specific
+    position_hint: 4
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'Imaging hardware'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Imaging hardware | Imaging Manager, Observability Manager | Bought components integrated by Lumai | Supports biology imaging and evidence generation.
+
+  - id: physical.power_chain
+    name: Power conditioning and battery chain
+    description: Lumai-owned assembly with bought subcomponents — power conditioning, reserve logic, and degraded-power survival functions.
+    instantiates:
+      - logical.power_manager
+    ownership_class: lumai_owned
+    notes: Includes reserve logic and degraded-power survival functions.
+    inherited_from: mission_specific
+    position_hint: 5
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'Power conditioning and battery chain'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Power conditioning and battery chain | Power Manager | Lumai-owned assembly with bought subcomponents | Includes reserve logic and degraded-power survival functions.
+
+  - id: physical.compute_storage
+    name: Timebase / compute / storage hardware
+    description: Lumai-owned assembly with bought compute/storage components owning logging, traceability, reconstruction, packaging.
+    instantiates:
+      - logical.time_and_evidence_manager
+    ownership_class: lumai_owned
+    notes: Owns logging, traceability, reconstruction, packaging.
+    inherited_from: mission_specific
+    position_hint: 6
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'Timebase / compute / storage hardware'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Timebase / compute / storage hardware | Time and Evidence Manager | Lumai-owned assembly with bought compute/storage components | Owns logging, traceability, reconstruction, packaging.
+
+  - id: physical.safe_state_logic
+    name: Safe-state circuitry / logic
+    description: Lumai-owned safe-state circuitry providing pre-burn passive state and degraded-state handling.
+    instantiates:
+      - logical.safe_state_manager
+    ownership_class: lumai_owned
+    notes: Provides pre-burn passive state and degraded-state handling.
+    inherited_from: mission_specific
+    position_hint: 7
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'Safe-state circuitry / logic'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Safe-state circuitry / logic | Safe-State Manager | Lumai-owned | Provides pre-burn passive state and degraded-state handling.
+
+  - id: physical.su_enclosure
+    name: SU structural enclosure (Ti case, internal packaging)
+    description: Lumai-owned Ti case and internal packaging — internal design freeze includes case dimensions and internal layout.
+    instantiates:
+      - logical.structure_and_protection_manager
+    ownership_class: lumai_owned
+    notes: SU internal design freeze includes Ti case dimensions and internal layout.
+    inherited_from: mission_specific
+    position_hint: 8
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'SU structural enclosure'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        SU structural enclosure (Ti case, internal packaging) | Structure and Protection Manager | Lumai-owned | SU internal design freeze includes Ti case dimensions and internal layout.
+
+  - id: physical.su_insulation_tps
+    name: SU insulation and TPS front-face accommodation
+    description: Lumai-owned insulation and TPS features partner-integrated at the host accommodation interface.
+    instantiates:
+      - logical.structure_and_protection_manager
+    ownership_class: partner_provided
+    notes: Host modification must accommodate the front-face interface.
+    inherited_from: mission_specific
+    position_hint: 9
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, row 'SU insulation and TPS front-face accommodation'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        SU insulation and TPS front-face accommodation | Structure and Protection Manager | Lumai-owned / partner-integrated at interface | Host modification must accommodate the front-face interface.
+
+  - id: physical.host_bus_combined
+    name: Host bus + ADCS + de-orbit + spacecraft comms
+    description: Partner-provided host platform — bus structure, ADCS, de-orbit execution, and spacecraft communications; outside Lumai design authority for M1.
+    instantiates:
+      - logical.host_interface_manager
+    ownership_class: partner_provided
+    notes: Must maintain clearance, load path, and envelope commitments; outside Lumai design authority for M1.
+    inherited_from: mission_specific
+    position_hint: 10
+    cite:
+      source: "DDD §7.3 — Physical Elements and Allocation, combined rows 'Host bus structure and modified accommodation' + 'Host ADCS / de-orbit / spacecraft comms'"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Host bus structure and modified accommodation | Host-side structural / spacecraft functions | Partner-provided | Must maintain clearance, load path, and envelope commitments.
+        Host ADCS / de-orbit / spacecraft comms | Host-owned spacecraft architecture | Partner-provided | Outside Lumai design authority for M1.

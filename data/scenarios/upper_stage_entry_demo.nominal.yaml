@@ -1,0 +1,78 @@
+key:
+  slug: upper_stage_entry_demo
+  configuration: nominal
+bodies:
+  - kind: propagated
+    id: primary
+    role: legacy_primary
+phases:
+  - id: p_orbit
+    body_id: primary
+    kind: on_orbit
+    services:
+      environment: {kind: on_orbit_flux}
+      thermal_boundary: {kind: provider_supplied}
+      power: {kind: provider_supplied}
+      data: {kind: nominal_downlink}
+    roles:
+      owner: legacy
+      operator: legacy
+      manoeuvre_executor: legacy
+      licence_holder: legacy
+  - id: p_deorbit
+    body_id: primary
+    kind: deorbit_burn
+    predecessors: [p_orbit]
+    services:
+      environment: {kind: on_orbit_flux}
+      thermal_boundary: {kind: provider_supplied}
+      power: {kind: provider_supplied}
+      data: {kind: nominal_downlink}
+    roles: {owner: legacy, operator: legacy, manoeuvre_executor: legacy, licence_holder: legacy}
+  - id: p_entry
+    body_id: primary
+    kind: entry
+    predecessors: [p_deorbit]
+    services:
+      environment: {kind: aeroheating}
+      thermal_boundary: {kind: provider_supplied}
+      power: {kind: none}
+      data: {kind: none}
+    roles: {owner: legacy, operator: legacy, manoeuvre_executor: legacy, licence_holder: legacy}
+policy:
+  reuse: false
+  return_objective: data
+conops_trace_bindings:
+  - trace_key: payload-thermal
+    phase_ids: [p_orbit, p_deorbit]
+  - trace_key: comms-downlink
+    phase_ids: [p_orbit]
+  - trace_key: entry-survivability
+    phase_ids: [p_deorbit, p_entry]
+terminal_dispositions:
+  - {body_id: primary, terminal_node_id: p_entry, kind: burn_dictated_reentry, evidence_version: '1.0'}
+wiring:
+  body_dispositions: [{body_id: primary, kind: burn_dictated_reentry}]
+  active_modules: [mission.visibility_contact_windows.low, mission.entry_trajectory.low, mission.entry_corridor.low, mission.entry_tps.low, mission.deorbit_disposal.low, system.comms_link_margin.low, system.science_return.low, system.power_budget.low, system.mass_budget.low, system.pointing_budget.low, system.payload_thermal_control.low, regulatory.spectrum_posture.screening, regulatory.operator_licensing_posture.low, safety.reentry_dispersion.low, safety.expected_casualty_ec.low, programme.cost_topdown.low, programme.schedule_critical_path.low, programme.risk_gate_readiness.screening]
+  inactive_modules: [mission.orbital_lifetime.low, mission.recovery_targeting.low, system.return_vehicle_mass_fraction.low, system.return_vehicle_subsystem_survivability.screening, regulatory.debris_lifetime.low, safety.return_vehicle_guidance_targeting.screening]
+  critical_path: [{producer: scenario.terminal_disposition.execution, consumer: api.v2.mission.terminal_dispositions}]
+  forbidden_bindings: [{body_id: primary, prohibited_input_ref: recovery_zone.centre_lat_deg}]
+  surfaces: [{evidence_id: mission.terminal_disposition.primary.p_entry, surface: mission.terminal_dispositions}]
+success:
+  claims:
+    - id: mission_execution
+      required_outputs: [mission.entry_trajectory]
+    - id: payload_environment
+      required_outputs: [system.payload_thermal_control]
+    - id: science_return
+      required_outputs: [system.science_return]
+    - id: public_safety
+      required_outputs: [safety.expected_casualty_ec]
+    - id: programme_readiness
+      required_outputs: [programme.risk_gate_readiness]
+  required_claim_ids:
+    - mission_execution
+    - payload_environment
+    - science_return
+    - public_safety
+    - programme_readiness

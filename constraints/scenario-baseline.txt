@@ -1,0 +1,11 @@
+# Scenario-baseline numerical environment
+#
+# Captured from the local fixture-authoring environment on 2026-07-12:
+# Capture: macOS arm64; Python 3.12.13, NumPy 1.26.4, SciPy 1.17.1.
+# CI: macOS arm64; Python 3.12.10 (newest exact 3.12 patch published for
+# GitHub's arm64 macOS runner), with the same pinned numerical packages.
+# Keep this deliberately small: it pins only the adaptive-solver numerical stack
+# whose wheel/BLAS differences could otherwise create fixture drift. Update only
+# with a reviewed baseline re-capture.
+numpy==1.26.4
+scipy==1.17.1

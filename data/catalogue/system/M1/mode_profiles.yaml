@@ -1,0 +1,92 @@
+# data/catalogue/system/M1/mode_profiles.yaml
+# P54 Bundle E - Wireframes §4.3 per-mode power profile + thermal envelope.
+#
+# Per-mode predicted load + thermal band. The structural state-machine
+# lives in modes.yaml; numerical predictions live here so each layer is
+# typed cleanly (data layer = facts; this file = analytical projection).
+#
+# Catalogue-missing modes render as SENTINEL; the platform never stubs a
+# value (memory: data-vs-evidence-layers rule).
+#
+# Power values bounded by system_design.yaml power.peak_draw_W (15 W);
+# host bus availability_W = 25 W is the upper envelope. The 60 W axis
+# in the wireframes diagram is illustrative for a larger architecture
+# (FF Tug class); M1 hosted_cubelab values are 6-15 W.
+#
+# Thermal predicted T_sample bands derived from compute_thermal_margin
+# (P44B 30-node TMM) per-mode sample-zone summary. Biology requirement
+# 18-37 C (mammalian-cell envelope per Thermal_model.md). The 22-32 C
+# illustrative band in the wireframes is the typical predicted spread.
+#
+# Status fields: "covered" | "sentinel" - sentinel rows render undefined.
+
+profiles:
+  - mode_id: mode.integration
+    short: int
+    power_peak_W: 6.0
+    power_mean_W: 4.0
+    power_safe_W: 4.0
+    thermal_min_C: 20.0
+    thermal_max_C: 26.0
+    status: covered
+    notes: "Ground checkout; minimal load (host I/F + telemetry)."
+
+  - mode_id: mode.transit
+    short: tx
+    power_peak_W: 8.0
+    power_mean_W: 5.5
+    power_safe_W: 5.0
+    thermal_min_C: 18.0
+    thermal_max_C: 28.0
+    status: covered
+    notes: "Launch/ascent; environmental control on bio standby."
+
+  - mode_id: mode.bio_ops
+    short: sci
+    power_peak_W: 15.0
+    power_mean_W: 11.0
+    power_safe_W: 8.0
+    thermal_min_C: 22.0
+    thermal_max_C: 32.0
+    status: covered
+    notes: "Peak draw from imaging + media exchange + heaters."
+
+  - mode_id: mode.pre_burn_safe_state
+    short: pre
+    power_peak_W: 8.0
+    power_mean_W: 6.0
+    power_safe_W: 5.0
+    thermal_min_C: 20.0
+    thermal_max_C: 30.0
+    status: covered
+    notes: "Imaging off; heaters + observability + safe-state monitor."
+
+  - mode_id: mode.passive_edl_survival
+    short: edl
+    power_peak_W: 4.0
+    power_mean_W: 3.0
+    power_safe_W: 3.0
+    thermal_min_C: 15.0
+    thermal_max_C: 38.0
+    status: covered
+    notes: "Passive; only containment + structure monitors active. Thermal spread widens during atmospheric transit."
+
+  - mode_id: mode.post_impact_survival
+    short: pi
+    power_peak_W: 3.0
+    power_mean_W: 2.0
+    power_safe_W: 2.0
+    thermal_min_C: 10.0
+    thermal_max_C: 35.0
+    status: covered
+    notes: "Battery-survival; biology-critical logs only."
+
+  - mode_id: mode.degraded_power_survival
+    short: dg
+    power_peak_W: 5.0
+    power_mean_W: 3.5
+    power_safe_W: 3.0
+    thermal_min_C: 18.0
+    thermal_max_C: 34.0
+    status: covered
+    notes: "Brownout response; reduced heater duty cycle, sensors held at minimum cadence."

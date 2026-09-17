@@ -1,0 +1,66 @@
+# data/catalogue/regulatory/M1/spectrum.yaml
+# Static RF posture for M1 (Hosted_IOD) — Spectrum & Frequency tab.
+# Schema: schema/regulatory_posture_schema.py::SpectrumPosture
+#
+# This file covers the QUALITATIVE rf posture: which phases use what
+# spectrum, who owns the filings, what the non-interference argument is,
+# and what remains TBD pending host commitment.
+#
+# DYNAMIC analysis (contact windows, link budget, descent telemetry
+# window) is computed live from MISSION.yaml + pipeline outputs and
+# delivered to the view via SPECTRUM_COMMS_DATA_STORE — that data is NOT
+# in this YAML.
+#
+# Source documents:
+#   - CAA Radio Frequency / Spectrum Question Set (SRG2229 Issue 01)
+#   - Lumai pre-application form, v1.0
+
+mission_id: M1
+
+rf_phases:
+  - phase: on_orbit
+    label: "On-Orbit"
+    description: >
+      Lumai operates no radio during the orbital phase. All TT&C is via
+      the host platform's allocated spectrum and ground network. Lumai's
+      payload data is downlinked through the host's UHF/S-band link to
+      the host's ground station(s).
+    lumai_rf_obligation: none
+    host_managed: true
+
+  - phase: post_reentry
+    label: "Post-Re-Entry (Iridium SBD)"
+    description: >
+      After splashdown the Survival Unit transmits science data via
+      Iridium Short Burst Data (SBD) on the Iridium L-band network
+      (1616-1626.5 MHz). Iridium SBD is a type-approved commercial
+      service. No standalone ITU filing is required.
+    lumai_rf_obligation: iridium_sbd_subscriber
+    host_managed: false
+    bands:
+      - direction: uplink
+        freq_mhz: 1621.35
+        allocation: "ITU Region 1/2/3 — Mobile-Satellite (Earth-to-Space)"
+        filing_admin: "Iridium (US filing via FCC, ITU Notice 2571)"
+        lumai_role: subscriber
+
+interference_basis:
+  on_orbit: >
+    Lumai does not operate any transmitter during the orbital phase. RF
+    interference coordination is the host operator's responsibility under
+    their existing spectrum authorisation.
+  post_reentry: >
+    Iridium SBD operates under Iridium's existing spectrum authorisation.
+    Lumai's use is as a subscriber; no additional Ofcom licensing is
+    required beyond a standard Iridium airtime agreement.
+
+host_dependency_flags:
+  - item: "Host TT&C frequency band and ground station network"
+    status: tbd
+    required_from: "Host operator at commitment"
+  - item: "Host platform allocated downlink rate to Lumai payload"
+    status: provisional
+    note: "UHF at 9.6-19.2 kbps assumed; confirmed at PDR"
+  - item: "Launch vehicle and resulting orbital altitude + inclination"
+    status: tbd
+    required_from: "Host operator at launch manifest confirmation"

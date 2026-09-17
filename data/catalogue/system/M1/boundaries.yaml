@@ -1,0 +1,85 @@
+# data/catalogue/system/M1/boundaries.yaml
+# Phase 28 / Plan 06 — M1 System Design content set B
+# Source: lumai-m1-design-description.md §4 (System Boundary and Ownership)
+# Source SHA-256 prefix: e9980f172bda892a
+# Schema: schema/system_architecture_schema.py — Boundary
+# Cross-refs: every entry in `contains:` resolves to a logical.XX or physical.XX
+# ID from logical_elements.yaml or physical_elements.yaml.
+#
+# Structure (CONTEXT D-23): exactly 3 boundaries — boundary.lumai_owned,
+# boundary.host_owned, boundary.shared.
+#
+# Membership mapping:
+# - lumai_owned: all logical elements except logical.host_interface_manager
+#   (which is the shared crossing point) + all Lumai-side physical elements
+#   (organoid_cartridge, wet_path_hardware, clm_electronics, local_sensors,
+#   imaging_hardware, power_chain, compute_storage, safe_state_logic, su_enclosure).
+# - host_owned: the host-platform physical elements (host_bus_combined,
+#   su_insulation_tps — the SU's TPS front-face is partner-integrated and
+#   therefore lives at the host-owned/shared edge per DDD §7.3).
+# - shared: the boundary crossing point — logical.host_interface_manager —
+#   per DDD §6.5 "The Host Interface Manager shall be the only logical
+#   gateway across the Lumai-owned system boundary."
+
+boundaries:
+  - id: boundary.lumai_owned
+    ownership: lumai_owned
+    contains:
+      - logical.sample_zone
+      - logical.containment_boundary_manager
+      - logical.wet_path_manager
+      - logical.environmental_control_manager
+      - logical.observability_manager
+      - logical.imaging_manager
+      - logical.power_manager
+      - logical.time_and_evidence_manager
+      - logical.safe_state_manager
+      - logical.structure_and_protection_manager
+      - physical.organoid_cartridge
+      - physical.wet_path_hardware
+      - physical.clm_electronics
+      - physical.local_sensors
+      - physical.imaging_hardware
+      - physical.power_chain
+      - physical.compute_storage
+      - physical.safe_state_logic
+      - physical.su_enclosure
+    description: "Lumai-owned items per DDD §4.2: organoid cartridge, wet-path implementation, CLM functions, SU internal structure, TPS features, battery, local data handling, SU-to-host defined interfaces and their Lumai-side data/status content."
+    cite:
+      source: "DDD §4.2 — Lumai-Owned Boundary"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Lumai-owned items comprise:
+        - The neuro organoid cartridge and its biological interfaces.
+        - The wet-path implementation for media, fluids, and gas-exchange support within the Lumai boundary.
+        - The Core Lab Module functions for control, sensing, local environmental management, logging, and evidence handling.
+        - The SU internal structure, thermal protection features, battery, local data handling, and internal wiring/routing.
+        - The SU-to-host defined interfaces and the data/status content owned by Lumai across those interfaces.
+
+  - id: boundary.host_owned
+    ownership: host_owned
+    contains:
+      - physical.host_bus_combined
+      - physical.su_insulation_tps
+    description: "Host-owned items per DDD §4.3: spacecraft bus functions, ADCS, de-orbit execution, re-entry profile achievement, host vehicle structure outside SU accommodation, primary launch + rideshare integration, host communications, and host-controlled landing-state mission envelope."
+    cite:
+      source: "DDD §4.3 — Host-Owned Boundary"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        Host-owned items comprise:
+        - Spacecraft bus functions and spacecraft operations.
+        - ADCS and de-orbit execution.
+        - Re-entry profile achievement and spacecraft-level re-entry behaviour.
+        - Host vehicle structure outside the agreed SU accommodation and attachment boundary.
+        - Primary launch and rideshare integration, host communications, and host-controlled landing-state mission envelope.
+
+  - id: boundary.shared
+    ownership: shared
+    contains:
+      - logical.host_interface_manager
+    description: "Shared boundary conditions per DDD §4.4: formal ICD required because the shared boundary includes mechanical, thermal, electrical, operational, and evidence-related crossings; baseline already defines this need through the host modification ICD, CLM / wet-path boundary freeze, capsule/cartridge responsibility split, and de-orbit ownership map."
+    cite:
+      source: "DDD §4.4 — Shared Boundary Conditions"
+      source_sha: "e9980f172bda892a"
+      verbatim: |
+        The architecture requires a formal ICD because the shared boundary includes mechanical, thermal, electrical, operational, and evidence-related crossings. The programme baseline already defines this need through the host modification ICD, the Core Lab Module / wet-path boundary freeze, the capsule/cartridge responsibility split, and the de-orbit ownership map.

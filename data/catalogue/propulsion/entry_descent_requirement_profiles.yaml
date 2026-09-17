@@ -1,0 +1,94 @@
+schema_version: "1.0"
+name: "Hosted Demonstrator Return propulsion requirement profiles"
+category: "entry_descent_propulsion_requirement"
+notes:
+  - "These values define a candidate-independent F0 requirement envelope, not a selected thruster or flight-operational control law."
+  - "The propellant calculation uses a disclosed reference exhaust velocity solely to normalise a mass requirement; candidate Isp, tank capacity and thrust are excluded."
+
+profiles:
+  - id: synthetic:hosted_reentry_propulsion_requirement_f0
+    scenario_keys: [hosted_reentry]
+    body_ids: [reentry_cubesat]
+    maximum_manoeuvre_duration_s: 900.0
+    maximum_longitudinal_acceleration_m_s2: 0.5
+    execution_delta_v_error_m_s: 5.0
+    state_knowledge_delta_v_m_s: 2.0
+    reserve_fraction: 0.10
+    reference_exhaust_velocity_m_s: 2941.995
+    timing_error_s: 5.0
+    pointing_error_deg: 0.5
+    post_burn_flight_path_angle_error_deg: 0.25
+    vehicle_mass_min_kg: 9.5
+    vehicle_mass_max_kg: 10.5
+    burn_time_resolution_s: 0.1
+    valve_transient_duration_s: 0.05
+    design_region_grid_count: 17
+    pre_burn_covariance_reference: >-
+      synthetic:hosted-reentry-f0-pre-burn-state-covariance-v1
+    manoeuvre_set_reference: >-
+      synthetic:hosted-reentry-f0-deorbit-command-set-v1
+    corridor_reference: synthetic:koonibba-interface-corridor-v0
+    corridor_version: v0
+    required_confidence_level: 0.95
+    confidence_method: >-
+      F0 deterministic bounded-source allocation; covariance closure remains a later fidelity gate.
+    reconstruction_deadline_s: 120.0
+    irrevocable_entry_condition: >-
+      Complete post-burn reconstruction and corridor-confidence check before the final corrective-burn decision point.
+    entry_state_error_allocations:
+      - source: burn_magnitude
+        allocated_source_bound: { lower: -5.0, upper: 5.0, unit: m/s }
+        propagation_method: >-
+          Reviewed F0 linearised mapping from integrated delta-v termination error to the atmospheric interface.
+        interface_contribution: { epoch_s: 25.0, along_track_m: 190000.0, cross_track_m: 0.0, altitude_m: 260.0, speed_m_s: 5.0, flight_path_angle_deg: 0.10, heading_deg: 0.0, covariance_contribution_basis: bounded burn-magnitude source at the stated allocation }
+        architecture_response: Pressure/thrust characterisation and closed-loop integrated-delta-v termination.
+        verification_method: Hot-fire characterisation plus closed-loop integrated-delta-v verification.
+      - source: burn_timing
+        allocated_source_bound: { lower: -5.0, upper: 5.0, unit: s }
+        propagation_method: >-
+          Earth-rotation and two-body timing mapping to the atmospheric interface.
+        interface_contribution: { epoch_s: 5.0, along_track_m: 38000.0, cross_track_m: 0.0, altitude_m: 0.0, speed_m_s: 0.0, flight_path_angle_deg: 0.0, heading_deg: 0.0, covariance_contribution_basis: bounded onboard-time and command-arm source at the stated allocation }
+        architecture_response: Accurate onboard time and constrained command/arm sequence.
+        verification_method: Time-tagged command-sequence and clock-correlation test.
+      - source: burn_pointing
+        allocated_source_bound: { lower: -0.5, upper: 0.5, unit: deg }
+        propagation_method: >-
+          Reviewed F0 thrust-axis directional mapping to radial and out-of-plane interface components.
+        interface_contribution: { epoch_s: 0.0, along_track_m: 12000.0, cross_track_m: 64000.0, altitude_m: 180.0, speed_m_s: 0.5, flight_path_angle_deg: 0.08, heading_deg: 0.12, covariance_contribution_basis: bounded settled-attitude and thrust-axis source at the stated allocation }
+        architecture_response: ADCS settling, body-rate limit and thrust-axis alignment control.
+        verification_method: Integrated attitude/thrust-alignment test with rate telemetry.
+      - source: state_vector
+        allocated_source_bound: { lower: -2.0, upper: 2.0, unit: m/s }
+        propagation_method: >-
+          Reviewed F0 navigation-state covariance mapping through the post-burn interface prediction.
+        interface_contribution: { epoch_s: 10.0, along_track_m: 76000.0, cross_track_m: 18000.0, altitude_m: 220.0, speed_m_s: 2.0, flight_path_angle_deg: 0.06, heading_deg: 0.04, covariance_contribution_basis: declared pre-burn GNSS/ground-track state-knowledge allocation }
+        architecture_response: GNSS, ground tracking and post-burn orbit reconstruction.
+        verification_method: Navigation covariance replay and post-burn reconstruction comparison.
+      - source: vehicle_mass
+        allocated_source_bound: { lower: -0.5, upper: 0.5, unit: kg }
+        propagation_method: >-
+          Reviewed F0 mass-to-delivered-delta-v mapping at the bounded wet-mass envelope.
+        interface_contribution: { epoch_s: 8.0, along_track_m: 61000.0, cross_track_m: 0.0, altitude_m: 90.0, speed_m_s: 1.5, flight_path_angle_deg: 0.04, heading_deg: 0.0, covariance_contribution_basis: declared mass-accounting allocation across 9.5 to 10.5 kg }
+        architecture_response: Conservative mass accounting and retained propulsion reserve.
+        verification_method: Mass-properties reconciliation and end-to-end manoeuvre replay.
+      - source: thruster_transient
+        allocated_source_bound: { lower: -0.75, upper: 0.75, unit: m/s }
+        propagation_method: >-
+          Reviewed F0 valve/thruster transient and minimum-impulse mapping to delivered delta-v.
+        interface_contribution: { epoch_s: 4.0, along_track_m: 30000.0, cross_track_m: 0.0, altitude_m: 40.0, speed_m_s: 0.75, flight_path_angle_deg: 0.02, heading_deg: 0.0, covariance_contribution_basis: bounded valve opening/closing and minimum-impulse source }
+        architecture_response: Characterised valve/thruster dynamics and minimum-duration constraints.
+        verification_method: Pulse-resolution hot-fire test over pressure and temperature bounds.
+    basis: >-
+      Declared F0 requirement policy. A 15-minute manoeuvre ceiling bounds the
+      coast-to-entry operational window; 0.5 m/s² is a conservative longitudinal
+      acceleration ceiling for a 10 kg hosted return body. The 5 m/s execution and
+      2 m/s state-knowledge allocations are deterministic architecture screening
+      budgets. Reserve is 10% of their pre-reserve sum. The 2,941.995 m/s reference
+      exhaust velocity (300 s standard-gravity normalisation) is not a selected
+      thruster Isp or a demonstrated capability.
+    maturity: declared_screening
+    limitations:
+      - "No candidate thrust curve, tank capacity, Isp, valve model or demonstrated pointing performance is an input."
+      - "The finite-burn feasible region is an analytic screening envelope; P3 candidate execution cases are not reused for Q3 sizing."
+      - "The entry-angle sensitivity is a retained gate and evidence reference; it is not inverted into a flight-control law."
+      - "The six entry-state allocations are declared F0 bounded-source mappings, not a demonstrated closed-loop navigation covariance."

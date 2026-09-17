@@ -1,0 +1,54 @@
+{
+  "error_bars": {
+    "gate_safety_factor": 4.0209768312088485,
+    "gate_tolerance_pct": 5.0,
+    "max_se_pct": 1.2434789380511855,
+    "p50_ci_95": {
+      "hi": 15.792015039083312,
+      "lo": 15.572013779066419,
+      "se_pct": 0.7001041195892431
+    },
+    "p5_ci_95": {
+      "hi": 14.465993441325232,
+      "lo": 14.249249907129903,
+      "se_pct": 0.7533356725389583
+    },
+    "p95_ci_95": {
+      "hi": 17.55688358604501,
+      "lo": 17.123335730124843,
+      "se_pct": 1.2434789380511855
+    }
+  },
+  "metadata": {
+    "analysis_version": "0908a5f5535a",
+    "baseline_scenario": {
+      "dry_mass_kg": 8.5,
+      "form_factor": "6U",
+      "h_a_km": 550.0,
+      "h_p_km": 550.0,
+      "lumai_mass_kg": 6.0
+    },
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 4242,
+    "chaospy_version": "4.3.18",
+    "distributions": {
+      "Cd": "Normal(mu=2.2, sigma_pct=5.0)",
+      "mass_mult": "Normal(mu=1.0, sigma_pct=3.0)"
+    },
+    "mission_id": "M1",
+    "n_failed": 0,
+    "n_samples": 500,
+    "n_succeeded": 500,
+    "numpy_version": "1.26.4",
+    "python_version": "3.12.13",
+    "seed": 42,
+    "solar_activity": "mean"
+  },
+  "percentiles": {
+    "lifetime_mean_yr": 15.72625571510796,
+    "lifetime_p50_yr": 15.712038671188637,
+    "lifetime_p5_yr": 14.38558813130678,
+    "lifetime_p95_yr": 17.432858838752658,
+    "lifetime_std_yr": 0.9186499773781825
+  }
+}

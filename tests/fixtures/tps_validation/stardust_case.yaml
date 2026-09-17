@@ -1,0 +1,32 @@
+case_id: stardust_dec_braun_2006_scaled
+source:
+  paper: "Dec, J. A. and Braun, R. D. (AIAA 2006-780)"
+  section: "III. Verification"
+  figure: "Fig. 4 Stardust heat rate (scaled trajectory)"
+  note: >
+    Heat-rate points are digitized from Fig. 4 for benchmark validation use.
+    Published verification numbers are taken from the Stardust verification text.
+published_reference:
+  peak_heat_rate_w_cm2: 1126.0
+  total_heat_load_j_cm2: 28800.0
+  peak_heat_time_s: 95.0
+  approximate_thickness_cm: 4.78
+  approximate_recession_cm: 0.726
+  approximate_peak_surface_temp_c: 3516.0
+  cma_thickness_cm: 4.52
+  cma_recession_cm: 1.12
+profile:
+  csv: "stardust_heat_rate_digitized.csv"
+  units: "W/cm2"
+  digitization_uncertainty_fraction: 0.08
+material_assumptions:
+  name: "PICA-family constant-property proxy"
+  density_kg_m3: 270.0
+  k_w_mk: 0.06
+  cp_j_kgk: 1200.0
+  h_abl_j_kg: 2800000.0
+  emissivity: 0.88
+  recession_threshold_k: 2000.0
+  initial_thickness_m: 0.045
+  max_thickness_m: 0.12
+bondline_target_k: 523.15

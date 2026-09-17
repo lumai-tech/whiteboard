@@ -1,0 +1,44 @@
+# SpaceX Falcon 9 Bandwagon rideshare — migrated from data/launch_vehicles.yaml. Phase 19 SUPPLY-04.
+# cost_kGBP_estimate 530 -> cost_gbp 530000. stage_disposal.method: no_payload_interaction.
+category: launch_vehicle
+
+suppliers:
+  - tag: spacex
+    entity: "Space Exploration Technologies Corp."
+    country: US
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify rideshare programme manager and request manifest slot T&Cs"
+
+products:
+  - tag: falcon9_bandwagon
+    supplier_tag: spacex
+    model: "Falcon 9 Bandwagon (mid-inclination rideshare)"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 530000.0
+    lead_time_weeks: 52
+    trl: 9
+    export_classification: ITAR_USML
+    interface:
+      mechanical: "ESPA_Grande_or_custom_dispenser"
+      electrical: "spacecraft_interface_plate"
+      data: "RS422_EGSE"
+      thermal: null
+    performance:
+      nominal_inclination_deg: 45.0
+      inclination_min_deg: 45.0
+      inclination_max_deg: 45.0
+      nominal_altitude_km: 500
+      altitude_min_km: 450
+      altitude_max_km: 550
+      max_rideshare_mass_kg: 300
+      launch_site: "Cape Canaveral SLC-40"
+      launch_site_lat_deg: 28.56
+      launch_site_lon_deg: -80.58
+      cadence_per_year: 2
+      stage_disposal:
+        method: no_payload_interaction
+    heritage: "Bandwagon-1/-2 mid-inclination rideshare programme"
+    notes: "45 deg mid-inclination; different entry geometry over Azores; US ITAR applies"

@@ -1,0 +1,45 @@
+# Scenario B propulsion deck — thruster options for propulsive deorbit
+# Schema per DATA-03: key, name, type, thrust_N, isp_s, mass_dry_kg, mass_propellant_kg, trl, source
+# Values are representative public estimates; replace with vendor data at CoDR
+# Scenario B: LEO free-flyer (~120 kg class) requiring propulsive deorbit
+
+propulsion_deck:
+  - key: GPIM_AF_M315E
+    name: "Aerojet AF-M315E Green Monopropellant"
+    type: monopropellant
+    thrust_N: 1.0
+    isp_s: 250
+    mass_dry_kg: 0.32
+    mass_propellant_kg: 2.5
+    trl: 9
+    source: "Aerojet Rocketdyne datasheet; GPIM mission heritage (2019)"
+
+  - key: Bradford_ECAPS_1N
+    name: "Bradford ECAPS 1 N HPGP Thruster"
+    type: monopropellant
+    thrust_N: 1.0
+    isp_s: 235
+    mass_dry_kg: 0.29
+    mass_propellant_kg: 2.5
+    trl: 8
+    source: "Bradford ECAPS product datasheet; PRISMA mission heritage"
+
+  - key: Moog_58E_cold_gas
+    name: "Moog 58E Series Cold Gas (N2)"
+    type: cold_gas
+    thrust_N: 0.45
+    isp_s: 65
+    mass_dry_kg: 0.18
+    mass_propellant_kg: 1.5
+    trl: 9
+    source: "Moog Space catalog; widely flown small satellite heritage"
+
+  - key: ThrustMe_NPT30_ion
+    name: "ThrustMe NPT30-I2 Iodine Ion Thruster"
+    type: electric_ion
+    thrust_N: 0.0008
+    isp_s: 1800
+    mass_dry_kg: 0.90
+    mass_propellant_kg: 0.25
+    trl: 7
+    source: "ThrustMe product datasheet; Beihangkongshi-1 flight demonstration (2020)"

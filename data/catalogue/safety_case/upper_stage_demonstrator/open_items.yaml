@@ -1,0 +1,168 @@
+# data/catalogue/safety_case/upper_stage_demonstrator/open_items.yaml
+# P33 — M2 Regulatory Open Items (Bundle A, structured paraphrase).
+# Schema: schema/regulatory_posture_schema.py::OpenItem (list)
+# Source: CAA PRE-APPLICATION MEETING PACK.md (Draft 0.2):
+#   §3.2 — M2 Licensing Ambiguity (lines 176-190 — Q6-Q9)
+#   §3.4 — Sequencing (lines 205-211)
+#   §4.1 — Launch vehicle selection (LVO selection affects M2 export ctrl)
+#   §5.7 — OSA 1986 Applicability (shared with M1; line 281-283)
+#   §5.10 — Regulation 10(2) / 9(5) Applicability (export control)
+#
+# Discipline (mirrors M1 catalogue per CONTEXT D-03, D-11, D-12):
+#   - Open items are STRUCTURED paraphrases of the pack — no verbatim
+#     blocks (verbatim transcription is reserved for the corresponding
+#     licensing_questions.yaml entries in Bundle B).
+#   - Each item declares a `category` (Literal: licensing | jurisdiction
+#     | export_control | biological | safety_case) and `blocking` bool.
+#   - `mission_links:` left empty — Mission Design driver IDs have not
+#     yet been published as a public catalogue (CONTEXT D-14).
+#   - `system_links:` uses `TODO_xref:` prefix for all entries because
+#     no M2-specific System Design catalogue exists yet (M1's
+#     decisions.yaml is M1-scoped; an M2 equivalent would land in a
+#     future phase if/when M2 system design work begins).
+#
+# Note on M2 open-item set vs M1:
+#   - M1 had 6 open items (OI-M1-01..OI-M1-06).
+#   - M2 has 7 open items (OI-M2-01..OI-M2-07), driven by:
+#       - 4 M2-distinct licensing questions (Q6-Q9 vs M1's Q1-Q5)
+#       - 1 OSA item shared in framing with M1 but M2-specific in
+#         applicability
+#       - 1 export-control item (LVO-driven, structurally similar to M1)
+#       - 1 sequencing item (M2-specific — single dossier vs separate
+#         applications per §3.4)
+#   - No biology open item: M2 carries no biological payload (§2.4).
+
+open_items:
+  - id: OI-M2-01
+    title: "Stage-ride capsule operator-class classification (Q6)"
+    category: licensing
+    description: |
+      Whether Lumai is the "operator" of a space object during the M2
+      orbital phase is unresolved. The capsule is physically integrated
+      with the LVO upper stage; the LVO commands the assembly's orbital
+      parameters; Lumai's capsule has payload avionics active but no
+      independent propulsion or orbital control. CAA's interpretation
+      of SIA 2018 "operator" definition against this stage-integrated
+      posture determines whether CAP 2221 Ch. 6 applies to Lumai for
+      M2.
+    blocking: true
+    next_action: "Resolve §3.2 Q6 with CAA in pre-application meeting; document operator-class classification against the stage-integrated configuration."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m2-operator-class-classification"
+    cite: "CAA §3.2 Q6"
+
+  - id: OI-M2-02
+    title: "Return operator licence boundary between LVO and Lumai (Q7)"
+    category: licensing
+    description: |
+      Where the return-operator responsibility for M2 sits — with the
+      LVO (which executes the de-orbit burn), with Lumai (which owns
+      the capsule and operates from separation), or with both — is
+      unresolved. The capsule separates from the LVO upper stage
+      shortly before EIP. Does responsibility for "return" under SIA
+      2018 / CAP 2221 Ch. 8 transfer at separation, or does Lumai carry
+      Ch. 8 obligations from the moment the LVO commits to the de-orbit
+      burn?
+    blocking: true
+    next_action: "Resolve §3.2 Q7 with CAA; document the de-orbit/separation hand-off boundary in the safety case."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m2-deorbit-separation-handoff"
+    cite: "CAA §3.2 Q7"
+
+  - id: OI-M2-03
+    title: "Return operator licence applicability for non-recovery mission (Q8)"
+    category: licensing
+    description: |
+      Whether a deliberate non-recovery impact mission engages CAP 2221
+      Ch. 8 at all is unresolved. The M2 capsule re-enters and impacts
+      the ocean by design; no recovery operations are planned; the
+      sole objective is telemetry readout. If "return" under SIA 2018
+      implies recovery or retrievability, the chapter may not apply.
+      If Ch. 8 is engaged by re-entry alone (regardless of recovery
+      intent), Lumai requires a return operator licence for a mission
+      where the capsule is intentionally expended on impact.
+    blocking: true
+    next_action: "Resolve §3.2 Q8 with CAA; establish whether 'return' under SIA 2018 / Ch. 8 requires recovery intent or attaches to re-entry alone."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m2-non-recovery-return-licence-applicability"
+    cite: "CAA §3.2 Q8"
+
+  - id: OI-M2-04
+    title: "LVO obligations during M2 de-orbit phase (Q9)"
+    category: jurisdiction
+    description: |
+      Whether the LVO's launch licence (or equivalent foreign regulatory
+      approval) covers the M2 de-orbit burn that places Lumai's capsule
+      on the re-entry trajectory, or whether UK CAA asserts regulatory
+      interest because the burn places a UK-operated space object on
+      an Earth-return trajectory, is unresolved. Resolution affects
+      whether Lumai or the LVO carries the regulatory obligation for
+      the de-orbit phase.
+    blocking: true
+    next_action: "Resolve §3.2 Q9 with CAA; coordinate LVO regulatory posture against UK CAA's claimed interest in the de-orbit burn."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m2-lvo-deorbit-jurisdiction"
+    cite: "CAA §3.2 Q9"
+
+  - id: OI-M2-05
+    title: "OSA 1986 applicability to M2 (Q5 shared)"
+    category: licensing
+    description: |
+      The Outer Space Act 1986 overseas-activity obligation framework
+      is shared in framing between M1 and M2 — the §5.7 pack text
+      explicitly mentions both arrangements. For M2 specifically,
+      Lumai is the spacecraft owner (not just a hosted-payload
+      customer as in M1), which sharpens the OSA applicability
+      question. See osa_applicability.yaml (Bundle B) for the
+      structural analysis; this open item tracks the M2-specific CAA
+      dialogue.
+    blocking: true
+    next_action: "Resolve §3.1 Q5 with CAA for the M2 case; cross-reference §5.7 OSA applicability analysis (Bundle B osa_applicability.yaml)."
+    mission_links: []
+    system_links:
+      - "TODO_xref:osa-1986-applicability-m2"
+    cite: "CAA §3.1 Q5 + §5.7"
+
+  - id: OI-M2-06
+    title: "Export-control flow-through from LVO selection (M2)"
+    category: export_control
+    description: |
+      ITAR / EAR / UK export-control obligations for M2 flow from the
+      LVO selection (SpaceX Falcon 9 Bandwagon primary; Ariane 6
+      ASAP-6 secondary per CAA §4.1). M2 differs from M1 in that
+      Lumai owns the spacecraft directly — Reg 10(2) / 9(5)
+      obligations therefore attach to Lumai as the spacecraft
+      operator, not as a hosted-payload customer. The eventual LVO
+      selection and origin of capsule components determine which
+      export-control regime applies.
+    blocking: true
+    next_action: "Track LVO selection; assess Lumai's M2 export-control posture per LV; coordinate with CAA on Reg 10(2) / 9(5) flow-through to the spacecraft operator role."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m2-lvo-selection"
+      - "TODO_xref:m2-export-control-flow-through"
+    cite: "CAA §5.10"
+
+  - id: OI-M2-07
+    title: "Application sequencing — single dossier vs separate M1/M2/M3 filings"
+    category: licensing
+    description: |
+      Whether M1, M2, and M3 require separate licence applications or
+      can be addressed within a single application dossier is
+      unresolved per CAA §3.4. M2-specific aspect: whether the
+      §3.2 stage-riding licensing ambiguity must be resolved before
+      an M2 licence application is filed, or whether CAA can engage
+      with an application that sets out both LVO and Lumai
+      responsibilities. Programme structure (each mission de-risks
+      the next) may or may not be a relevant factor for CAA's
+      approach to sequencing.
+    blocking: false
+    next_action: "Confirm CAA sequencing expectations in pre-application meeting; decide application strategy across M1 / M2 / M3 once resolved."
+    mission_links: []
+    system_links:
+      - "TODO_xref:m2-application-sequencing"
+    cite: "CAA §3.4"

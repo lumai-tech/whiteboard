@@ -1,0 +1,113 @@
+# P45 (2026-06-17) — Launch-vehicle programme-level metadata.
+#
+# Located under data/catalogue/programme/ (not data/catalogue/launch/)
+# because this catalogue carries TIER + ITAR + cadence metadata for
+# trade-study / shortlist rendering — programme-level concerns. The
+# data/catalogue/launch/ tree is reserved for SUPPLY-PRODUCT specs
+# (one YAML per LV with `category: launch_vehicle` + `products:` schema
+# carrying mass/cost/supplier procurement detail). The two catalogues
+# serve different consumers and are kept separate; the supply schema
+# is validated by tests/test_catalogue_yaml.py and would reject this
+# file's metadata-only shape.
+#
+# Absorbs the three module-level constants previously in
+# app/views/mission_design/hosted_iod.py per the F-classification
+# Category (iii) ruling at P45 activation (D2=a):
+#   - _LV_STATUS (vehicle → (tier, tier_color)) — 5 entries
+#   - _LV_ITAR   (vehicle → bool)               — 5 entries
+#   - _SUPPLEMENTAL_LV (list of LV metadata)    — 2 entries (Rocket Lab Electron + PSLV)
+#
+# Schema (per-vehicle):
+#   name:              str  — canonical vehicle name
+#   provider:          str  — operator/manufacturer (when known)
+#   tier:              str  — "PRIMARY" | "BACKUP" | "ASSESSMENT"
+#   tier_color:        str  — hex color for tier badge rendering
+#   itar:              bool — US ITAR-controlled launch
+#   launch_site:       str | null
+#   nominal_inclination_deg: float | null
+#   altitude_km:       float | null
+#   cost_kGBP_estimate: float | null  — order-of-magnitude estimate
+#   cadence_per_year:  str | int | null  — annual flight cadence
+#   trl:               int  — Technology Readiness Level
+#   notes:             str
+#   overall_compatible: bool | null  — populated by trade-study runs
+#
+# Status (status_classification):
+#   "PRIMARY"    — primary baseline + backup options
+#   "BACKUP"     — alternative options considered
+#   "ASSESSMENT" — supplemental options not yet in trade study
+#
+# Locked at P45 activation. To add a vehicle, append an entry; the
+# loader in `app.domain.launch_vehicles` validates the schema.
+
+vehicles:
+
+  - name: "Falcon 9 Transporter"
+    provider: "SpaceX"
+    tier: "PRIMARY"
+    tier_color: "#16A34A"
+    itar: true
+    launch_site: null
+    nominal_inclination_deg: null
+    altitude_km: null
+    cost_kGBP_estimate: null
+    cadence_per_year: null
+    trl: 9
+    notes: "Rideshare programme; standard quarterly cadence"
+    overall_compatible: null
+
+  - name: "Falcon 9 Bandwagon"
+    provider: "SpaceX"
+    tier: "PRIMARY"
+    tier_color: "#16A34A"
+    itar: true
+    launch_site: null
+    nominal_inclination_deg: null
+    altitude_km: null
+    cost_kGBP_estimate: null
+    cadence_per_year: null
+    trl: 9
+    notes: "Mid-inclination rideshare programme"
+    overall_compatible: null
+
+  - name: "Ariane 6 LEO"
+    provider: "Arianespace"
+    tier: "BACKUP"
+    tier_color: "#D97706"
+    itar: false
+    launch_site: null
+    nominal_inclination_deg: null
+    altitude_km: null
+    cost_kGBP_estimate: null
+    cadence_per_year: null
+    trl: 9
+    notes: "Non-ITAR European alternative"
+    overall_compatible: null
+
+  - name: "Rocket Lab Electron"
+    provider: "Rocket Lab"
+    tier: "ASSESSMENT"
+    tier_color: "#6B7280"
+    itar: false
+    launch_site: "Mahia LC-1 / Wallops"
+    nominal_inclination_deg: 97.5
+    altitude_km: 500.0
+    cost_kGBP_estimate: null
+    cadence_per_year: "Dedicated"
+    trl: 9
+    notes: "Dedicated NZ/US launch; no ITAR; flexible orbit"
+    overall_compatible: null
+
+  - name: "PSLV"
+    provider: "ISRO / NSIL"
+    tier: "ASSESSMENT"
+    tier_color: "#6B7280"
+    itar: false
+    launch_site: "Sriharikota SDSC"
+    nominal_inclination_deg: 97.5
+    altitude_km: 505.0
+    cost_kGBP_estimate: null
+    cadence_per_year: 3
+    trl: 9
+    notes: "Indian sun-synchronous rideshare; no ITAR; established cadence"
+    overall_compatible: null

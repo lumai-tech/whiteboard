@@ -1,0 +1,320 @@
+# Ablative TPS catalogue — migrated from data/tps_candidates.yaml. Phase 19 SUPPLY-04.
+# All 8 physics keys preserved verbatim in performance: for knowledge/thermal.py compatibility.
+# mass_kg: 0.0 — TPS mass is sized by analysis, not a fixed product mass.
+category: tps_ablative
+
+suppliers:
+  - tag: generic_tps_supplier
+    entity: "Generic TPS Supplier (representative)"
+    country: US
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Assign supplier per architecture trade study"
+
+products:
+  - tag: pica_family
+    supplier_tag: generic_tps_supplier
+    model: "PICA Family (Phenolic Impregnated Carbon Ablator)"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 0.0
+    lead_time_weeks: 0
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "bondline_adhesive"
+      electrical: "none"
+      data: "none"
+      thermal: null
+    performance:
+      density_kg_m3: 270
+      k_W_mK: 0.06
+      cp_J_kgK: 1200
+      H_abl_J_kg: 2800000
+      emissivity: 0.88
+      surface_T_K: 1450
+      min_gauge_m: 0.008
+      bondline_m: 0.003
+      bondline_allowable_temperature_k: 523.15
+      payload_temperature_limit_k: 310.0
+    heritage: "SpaceX Dragon, Stardust, MSL; extensive heritage"
+    notes: null
+    material: "PICA Family"
+    density_g_cm3: 0.27
+    h_abl_MJ_kg: 2.8
+    rec_rate_um_s: 0.0
+    l1_available: false
+    status: "alternative"
+
+  - tag: avcoat
+    supplier_tag: generic_tps_supplier
+    model: "Avcoat Family"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 0.0
+    lead_time_weeks: 0
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "bondline_adhesive"
+      electrical: "none"
+      data: "none"
+      thermal: null
+    performance:
+      density_kg_m3: 512
+      k_W_mK: 0.11
+      cp_J_kgK: 1250
+      H_abl_J_kg: 2300000
+      emissivity: 0.84
+      surface_T_K: 1300
+      min_gauge_m: 0.010
+      bondline_m: 0.004
+      bondline_allowable_temperature_k: 523.15
+      payload_temperature_limit_k: 310.0
+    heritage: "Apollo Command Module, Orion EFT-1"
+    notes: null
+    material: "Avcoat Family"
+    density_g_cm3: 0.512
+    h_abl_MJ_kg: 2.3
+    rec_rate_um_s: 0.0
+    l1_available: false
+    status: "alternative"
+
+  - tag: sirca
+    supplier_tag: generic_tps_supplier
+    model: "SIRCA Family (Silicone Impregnated Reusable Ceramic Ablator)"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 0.0
+    lead_time_weeks: 0
+    trl: 8
+    export_classification: EAR99
+    interface:
+      mechanical: "bondline_adhesive"
+      electrical: "none"
+      data: "none"
+      thermal: null
+    performance:
+      density_kg_m3: 300
+      k_W_mK: 0.08
+      cp_J_kgK: 1150
+      H_abl_J_kg: 2000000
+      emissivity: 0.85
+      surface_T_K: 1100
+      min_gauge_m: 0.010
+      bondline_m: 0.003
+      bondline_allowable_temperature_k: 523.15
+      payload_temperature_limit_k: 310.0
+    heritage: "Mars Pathfinder backshell; Genesis"
+    notes: null
+    material: "SIRCA Family"
+    density_g_cm3: 0.30
+    h_abl_MJ_kg: 2.0
+    rec_rate_um_s: 0.0
+    l1_available: false
+    status: "alternative"
+
+  - tag: carbon_phenolic_ref
+    supplier_tag: generic_tps_supplier
+    model: "Carbon Phenolic (reference grade)"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 0.0
+    lead_time_weeks: 0
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "bondline_adhesive"
+      electrical: "none"
+      data: "none"
+      thermal: null
+    performance:
+      density_kg_m3: 650
+      k_W_mK: 0.15
+      cp_J_kgK: 1300
+      H_abl_J_kg: 2100000
+      emissivity: 0.82
+      surface_T_K: 1250
+      min_gauge_m: 0.012
+      bondline_m: 0.004
+      bondline_allowable_temperature_k: 523.15
+      payload_temperature_limit_k: 310.0
+    heritage: "Pioneer Venus, Galileo probe"
+    notes: null
+    material: "Carbon Phenolic (ref)"
+    density_g_cm3: 0.65
+    h_abl_MJ_kg: 2.1
+    rec_rate_um_s: 0.0
+    l1_available: false
+    status: "alternative"
+
+  - tag: reusable_ceramic_tile
+    supplier_tag: generic_tps_supplier
+    model: "Reusable Ceramic Tile"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 0.0
+    lead_time_weeks: 0
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "bondline_adhesive"
+      electrical: "none"
+      data: "none"
+      thermal: null
+    performance:
+      density_kg_m3: 144
+      k_W_mK: 0.045
+      cp_J_kgK: 1000
+      H_abl_J_kg: 500000
+      emissivity: 0.90
+      surface_T_K: 1600
+      min_gauge_m: 0.012
+      bondline_m: 0.004
+      bondline_allowable_temperature_k: 523.15
+      payload_temperature_limit_k: 310.0
+    heritage: "Space Shuttle Orbiter LI-900 tiles"
+    notes: null
+    material: "Reusable Ceramic Tile"
+    density_g_cm3: 0.144
+    h_abl_MJ_kg: 0.5
+    rec_rate_um_s: 0.0
+    l1_available: false
+    status: "alternative"
+
+  - tag: harlem
+    supplier_tag: generic_tps_supplier
+    model: "HARLEM (Carbon-phenolic ablator, Poloni 2023)"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 0.0
+    lead_time_weeks: 0
+    trl: 6
+    export_classification: EAR99
+    interface:
+      mechanical: "bondline_adhesive"
+      electrical: "none"
+      data: "none"
+      thermal: null
+    performance:
+      density_kg_m3: 270
+      k_W_mK: 0.30
+      cp_J_kgK: 1200
+      H_abl_J_kg: 417000000
+      emissivity: 0.88
+      surface_T_K: 1450
+      min_gauge_m: 0.002
+      bondline_m: 0.001
+      bondline_allowable_temperature_k: 523.15
+      payload_temperature_limit_k: 310.0
+    heritage: "Poloni et al. 2023 (test); novel for LEO entry"
+    notes: "Phase 25 STEP2-02 baseline — L1 sizing module: analyses/structures/thermal_tps.py"
+    material: "HARLEM"
+    density_g_cm3: 0.27
+    h_abl_MJ_kg: 417.0
+    rec_rate_um_s: 48.0
+    l1_available: true
+    status: "baseline"
+
+  - tag: zuram
+    supplier_tag: generic_tps_supplier
+    model: "ZURAM (Carbon-phenolic ablator, Poloni 2023)"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 0.0
+    lead_time_weeks: 0
+    trl: 5
+    export_classification: EAR99
+    interface:
+      mechanical: "bondline_adhesive"
+      electrical: "none"
+      data: "none"
+      thermal: null
+    performance:
+      density_kg_m3: 380
+      k_W_mK: 0.32
+      cp_J_kgK: 1250
+      H_abl_J_kg: 318000000
+      emissivity: 0.87
+      surface_T_K: 3200
+      min_gauge_m: 0.002
+      bondline_m: 0.001
+      bondline_allowable_temperature_k: 523.15
+      payload_temperature_limit_k: 310.0
+    heritage: "Poloni et al. 2023 Table 1 (air plasma wind tunnel)"
+    notes: "k/cp are constant-property L1 proxies pending validated temperature-dependent property curves."
+    material: "ZURAM"
+    density_g_cm3: 0.38
+    h_abl_MJ_kg: 318.0
+    rec_rate_um_s: 43.0
+    l1_available: true
+    status: "candidate"
+
+  - tag: asterm
+    supplier_tag: generic_tps_supplier
+    model: "ASTERM (Carbon-phenolic ablator, Poloni 2023)"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 0.0
+    lead_time_weeks: 0
+    trl: 5
+    export_classification: EAR99
+    interface:
+      mechanical: "bondline_adhesive"
+      electrical: "none"
+      data: "none"
+      thermal: null
+    performance:
+      density_kg_m3: 350
+      k_W_mK: 0.29
+      cp_J_kgK: 1225
+      H_abl_J_kg: 464300000
+      emissivity: 0.87
+      surface_T_K: 2775
+      min_gauge_m: 0.002
+      bondline_m: 0.001
+      bondline_allowable_temperature_k: 523.15
+      payload_temperature_limit_k: 310.0
+    heritage: "Poloni et al. 2023 Table 1 (air plasma wind tunnel)"
+    notes: "k/cp are constant-property L1 proxies pending validated temperature-dependent property curves."
+    material: "ASTERM"
+    density_g_cm3: 0.35
+    h_abl_MJ_kg: 464.3
+    rec_rate_um_s: 32.0
+    l1_available: true
+    status: "candidate"
+
+  - tag: p50
+    supplier_tag: generic_tps_supplier
+    model: "P50 (PICA-family proxy point)"
+    mass_kg: 0.0
+    volume_m3: 0.0
+    cost_gbp: 0.0
+    lead_time_weeks: 0
+    trl: 4
+    export_classification: EAR99
+    interface:
+      mechanical: "bondline_adhesive"
+      electrical: "none"
+      data: "none"
+      thermal: null
+    performance:
+      density_kg_m3: 273
+      k_W_mK: 0.06
+      cp_J_kgK: 1200
+      H_abl_J_kg: 120000000
+      emissivity: 0.88
+      surface_T_K: 2488
+      min_gauge_m: 0.002
+      bondline_m: 0.001
+      bondline_allowable_temperature_k: 523.15
+      payload_temperature_limit_k: 310.0
+    heritage: "Poloni et al. 2023 Table 1 PICA point used as interim proxy"
+    notes: "Interim proxy for trade studies; replace with validated P50-specific material dataset when available."
+    material: "P50"
+    density_g_cm3: 0.273
+    h_abl_MJ_kg: 120.0
+    rec_rate_um_s: 89.0
+    l1_available: true
+    status: "candidate"

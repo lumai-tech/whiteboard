@@ -1,0 +1,40 @@
+# data/catalogue/regulatory/M1/osa_applicability.yaml
+# Phase 30 / Plan 30-02 — M1 Outer Space Act 1986 applicability.
+# Schema: schema/regulatory_posture_schema.py::OsaApplicability
+# Source: CAA PRE-APPLICATION MEETING PACK.md §5.7 (Draft 0.2), lines 281-283.
+#
+# Transcription discipline (CONTEXT D-10):
+#   - `verbatim.text` is the full §5.7 paragraph from the pack (markdown
+#     prose; no bold markers in §5.7).
+#   - `verbatim.source_sha` is the 12-char SHA-256 hex prefix of the bytes
+#     in verbatim.text, computed by tests/schema/_compute_m1_source_shas.py.
+#   - `trigger_conditions` and `m1_assessment` are structured paraphrases
+#     synthesised from §5.7 plus §3.1 Q5 — they are not verbatim (the
+#     verbatim block carries the pack-exact text; structured fields support
+#     the view).
+#   - `linked_questions: ["Q5"]` cross-references licensing_questions.yaml.
+#     The loader (Plan 30-03) verifies this Q5 exists in the live catalogue.
+#   - `status` is `open` — pre-CAA-pre-application-meeting baseline.
+
+osa_applicability:
+  trigger_conditions:
+    - "Lumai procures launch of a UK-connected payload from a foreign launch site."
+    - "Lumai is the UK entity procuring the space activity even when not the launch customer or spacecraft operator."
+    - "OSA overseas-activity obligations may apply in hosted-payload configurations where Lumai is a payload customer rather than operator."
+    - "The capsule (or SU) returning to Earth as a UK-connected object may trigger OSA obligations regardless of de-orbit authority position."
+  m1_assessment: |
+    M1 satisfies the OSA 1986 trigger conditions provisionally: Lumai
+    (a UK entity) procures the launch of a UK-connected payload (the SU)
+    from a non-UK launch site selected by the host provider. The SU is a
+    UK-connected object returning to Earth. Whether the OSA overseas-
+    activity licence is required in addition to or instead of any SIA 2018
+    licences (Outcomes A/B/C/D) is open pending CAA guidance via §3.1 Q5
+    (see licensing_questions.yaml). Resolution of this open item directly
+    determines whether Outcome D ("OSA only") is the applicable regulatory
+    framework for M1.
+  status: open
+  linked_questions: ["Q5"]
+  cite: "CAA §5.7"
+  verbatim:
+    text: "Does the OSA overseas activities licensing regime apply to Lumai's M1 hosted payload arrangement and/or the M2 stage-riding arrangement? If so, does Lumai require an OSA licence in addition to or instead of SIA licences? Does the OSA obligation attach to the capsule as a UK-connected object returning to Earth, regardless of the de-orbit authority position?"
+    source_sha: "66be0b7cc5dc"

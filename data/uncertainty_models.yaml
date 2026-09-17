@@ -1,0 +1,195 @@
+# Canonical input-dispersion catalogue.
+#
+# P32.T3 — Migrated from flat-key format (Phase 13 baseline stub) to the
+# typed format defined by `analyses/_uncertainty_models_loader.py`.
+#
+# Each entry carries value + units + source + rationale + optional
+# distribution_type + optional pending (catalogue-OPEN pattern). The
+# loader projects the migrated 6 legacy entries back to the original
+# flat-dict keys via `DispersionsConfig.legacy_flat()` for backward
+# compatibility (per `_LEGACY_PROJECTION` in the loader).
+#
+# Sections per docs/reference/archive/evolution_plan.md §7.5 (8 total):
+#   eip                : populated  (3 entries — P11/P13 baseline)
+#   aerodynamic        : populated  (Cd + lift_coefficient catalogue-OPEN)
+#   atmospheric        : populated  (density)
+#   mass_properties    : populated  (mass closed; cg_offset + moi OPEN per P47)
+#   power              : populated  (peak_draw + duty_cycle OPEN per P47)
+#   thermal            : populated  (host_provision + dissipation + conduction OPEN per P47)
+#   link_budget        : populated  (4 sigmas closed at P48.Bundle-A first-pass scoping)
+#   cost               : populated  (wbs_default 30% σ closed at P49.Bundle-A first-pass scoping)
+#
+# Top-level key matches filename stem per project convention
+# (cf. data/ground_stations.yaml).
+
+uncertainty_models:
+
+  # ── EIP dispersions ─────────────────────────────────────────────────
+  # Re-entry interface state uncertainty for SSO de-orbit from ~500 km.
+  # Phase 13 working defaults pending flight-data backing.
+
+  eip:
+
+    fpa:
+      value: 0.3
+      units: deg
+      source: ".planning/REQUIREMENTS.md DATA-07; .planning/phases/11-e2e-mission-architecture-de-orbit-v/11-CONTEXT.md D-21"
+      rationale: "EIP Flight Path Angle sigma; Phase 13 working default for the de-orbit MC engine. Representative magnitude pending validation against flight-reconstruction data."
+
+    velocity:
+      value: 50.0
+      units: m/s
+      source: ".planning/REQUIREMENTS.md DATA-07; .planning/phases/11-e2e-mission-architecture-de-orbit-v/11-CONTEXT.md D-21"
+      rationale: "EIP velocity sigma; Phase 13 working default. Reflects realistic de-orbit-burn execution uncertainty plus atmospheric-entry drift."
+
+    altitude:
+      value: 2.0
+      units: km
+      source: ".planning/REQUIREMENTS.md DATA-07; .planning/phases/11-e2e-mission-architecture-de-orbit-v/11-CONTEXT.md D-21"
+      rationale: "EIP altitude sigma; Phase 13 working default for de-orbit MC dispersion."
+
+  # ── Aerodynamic dispersions ─────────────────────────────────────────
+  # Vehicle aerodynamic property uncertainty.
+
+  aerodynamic:
+
+    cd:
+      value: 5.0
+      units: "%"
+      source: ".planning/REQUIREMENTS.md DATA-07; analyses/aerodynamics/entry_cd_band.py beta-based Cd derivation"
+      rationale: "Drag coefficient sigma as percentage of nominal Cd. Reflects attitude-dependent variation between stable face-on (beta=270 kg/m^2) and tumbling (beta=120 kg/m^2) regimes per entry_cd_band.py."
+
+    lift_coefficient:
+      value: null
+      units: dimensionless
+      source: "analyses/aerodynamics/entry_cd_band.py; analyses/aerodynamics/cuboid_stability.py"
+      rationale: "Existing re-entry physics treats lift coefficient as zero (ballistic capsule approximation). Sigma undefined until P40 Ec pipeline review confirms whether lift enters the Ec limit-state function."
+      pending: "P40 Ec pipeline review — confirm lift treatment, populate sigma if non-zero, else mark explicitly out-of-scope"
+
+  # ── Atmospheric dispersions ─────────────────────────────────────────
+  # NRLMSISE-00 atmospheric model uncertainty; scalar today, may expand
+  # to altitude-banded entries (e.g. density_0_120km) when data justifies.
+
+  atmospheric:
+
+    density:
+      value: 15.0
+      units: "%"
+      source: ".planning/REQUIREMENTS.md DATA-07; NRLMSISE-00 solar-activity variation"
+      rationale: "Atmospheric density scale-factor sigma as percentage of nominal NRLMSISE-00 density. Spans solar-min to solar-max variation observed during decay-trajectory propagation."
+
+  # ── Mass-property dispersions ───────────────────────────────────────
+
+  mass_properties:
+
+    mass:
+      value: 3.0
+      units: "%"
+      source: ".planning/REQUIREMENTS.md DATA-07"
+      rationale: "Vehicle total mass sigma as percentage of current best estimate (CBE). Conservative engineering default during pre-PDR sizing; tightens at CDR mass-properties verification."
+
+    cg_offset:
+      value: null
+      units: mm
+      source: "P47 ICD compliance (app.domain.system_design + cuboid_stability.py)"
+      rationale: "Worst-axis CG offset sigma. Required by 6-DoF stability analysis and ICD-compliance check against host CG limits. Scalar today (worst-axis); may decompose to per-axis (x/y/z) when mass-properties verification provides directional data."
+      pending: "P47 ICD compliance — needs subsystem CG offset sigma from mass-properties verification campaign"
+
+    moi:
+      value: null
+      units: "%"
+      source: "P47 ICD compliance (app.domain.system_design)"
+      rationale: "Worst-axis moment-of-inertia sigma as percentage of nominal MoI. Required by 6-DoF stability under tumbling/precession analysis. Scalar today; may decompose to per-axis (Ixx/Iyy/Izz) when inertia-tensor measurement provides directional data."
+      pending: "P47 ICD compliance — needs MoI sigma from inertia-tensor measurement campaign"
+
+  # ── Power dispersions ───────────────────────────────────────────────
+  # Required by P47 power-budget analysis + degraded-mode state-of-charge MC.
+
+  power:
+
+    peak_draw_pct:
+      value: null
+      units: "%"
+      source: "P47 power budget (analyses/power/power_budget.py)"
+      rationale: "Peak-draw sigma as percentage of nominal mode peak. Scalar today; may decompose to per-mode (science/housekeeping/safe/degraded) when modes.yaml provides per-mode peak-draw distributions."
+      pending: "P47 power budget — needs per-mode peak-draw sigma from power_budget.py instrumentation"
+
+    duty_cycle_pct:
+      value: null
+      units: "%"
+      source: "P47 power budget (analyses/power/power_budget.py + data/catalogue/system/<arch>/modes.yaml)"
+      rationale: "Duty-cycle sigma as percentage of nominal mode duty. Required by state-of-charge MC under degraded operations."
+      pending: "P47 power budget — needs per-mode duty-cycle sigma from modes.yaml + operations profiles"
+
+  # ── Thermal dispersions ─────────────────────────────────────────────
+  # Required by P47 thermal-budget analysis (thermal_orbital + thermal_budget).
+
+  thermal:
+
+    host_provision_pct:
+      value: null
+      units: "%"
+      source: "P47 thermal budget (host_platforms.yaml thermal interface)"
+      rationale: "Host thermal-provision sigma as percentage of declared host capability. Captures uncertainty in the host's actual thermal sink (radiator area, conductive path) vs the host-platform catalogue declaration."
+      pending: "P47 thermal budget — needs host thermal-provision sigma from host_platforms.yaml expansion"
+
+    dissipation_pct:
+      value: null
+      units: "%"
+      source: "P47 thermal budget (analyses/structures/thermal_orbital.py per-mode dissipation)"
+      rationale: "Subsystem-dissipation sigma as percentage of nominal mode dissipation. Couples to power.peak_draw_pct (power-in equals dissipation-out under steady state) but expressed independently because thermal MC may add radiative-coupling uncertainty on top."
+      pending: "P47 thermal budget — needs per-mode dissipation sigma from thermal_orbital.py instrumentation"
+
+    conduction_coefficient_pct:
+      value: null
+      units: "%"
+      source: "P47 thermal budget (analyses/structures/thermal_orbital.py conduction model)"
+      rationale: "Conduction-coefficient sigma as percentage of nominal effective conductance through structural and interface paths. Required by T_sample envelope MC across modes."
+      pending: "P47 thermal budget — needs conduction-coefficient sigma from thermal_orbital.py material-properties catalogue"
+
+  # ── Link-budget dispersions ─────────────────────────────────────────
+  # Required by P48 link-margin Chaospy PCE distribution + UQpy FORM
+  # P(link_margin >= 0 dB) reliability statement. Nominal loss values
+  # exist in analyses/comms/comms.py (polarisation_loss_dB=3.0,
+  # pointing_loss_dB=0.5) but sigmas on those losses are not documented.
+
+  link_budget:
+
+    atmospheric_loss_db:
+      value: 0.5
+      units: dB
+      source: "P48.Bundle-A first-pass scoping (S-band ITU-R P.676 envelope)"
+      rationale: "Atmospheric attenuation sigma in dB. First-pass scoping value 0.5 dB σ covers S-band rain margin at 10° elevation for a wet/dry continental site. Future refinement: frequency-band-specific (X/Ka would widen) + per-ground-station ITU-R P.676 lookup."
+
+    pointing_db:
+      value: 0.3
+      units: dB
+      source: "P48.Bundle-A first-pass scoping (omni antenna + cubesat ADCS pointing)"
+      rationale: "Pointing-loss sigma in dB. First-pass scoping value 0.3 dB σ covers a cubesat omni antenna with ±5° ADCS pointing (MISSION.yaml adcs_pointing_deg block). Directional antennas would tighten the nominal and widen the sigma proportionally."
+
+    antenna_gain_db:
+      value: 0.5
+      units: dB
+      source: "P48.Bundle-A first-pass scoping (manufacturing tolerance + flight-environment derating)"
+      rationale: "Antenna gain sigma in dB. First-pass scoping value 0.5 dB σ covers manufacturing tolerance + thermal flexing + mounting-induced gain variation typical for cubesat-class patch antennas. Omni antennas would tighten (<0.3 dB); steerable/high-gain would widen."
+
+    polarisation_db:
+      value: 0.5
+      units: dB
+      source: "P48.Bundle-A first-pass scoping (linear-circular polarisation mismatch)"
+      rationale: "Polarisation-mismatch sigma in dB. First-pass scoping value 0.5 dB σ on top of the conservative 3.0 dB nominal loss in comms.py. Actual mismatch varies with ground-station polarisation choice + spacecraft orientation; this captures the unmodelled residual variation."
+
+  # ── Cost dispersions ────────────────────────────────────────────────
+  # Required by P49 cost UQ Chaospy PCE. Scalar default today; per-WBS-
+  # line decomposition deferred until P49 cost-screening callsite is
+  # being touched (avoid premature decomposition before consumers exist).
+  # Note: analyses/cost/cost.py uses a 30% threshold for the
+  # high_uncertainty flag — that's a categorical gate, NOT a sigma.
+
+  cost:
+
+    wbs_default_pct:
+      value: 30.0
+      units: "%"
+      source: "P49.Bundle-A first-pass scoping (NASA Cost Estimating Handbook Phase-A tech-demo)"
+      rationale: "Default cost sigma as percentage of nominal per-WBS-line estimate. Scalar today; populated at P49.Bundle-A at 30% σ per NASA CEH guidance for Phase-A tech-demo missions. Future refinement to per-WBS-line entries (cost.wbs_a1, cost.wbs_b2, etc.) when learning-curve + procurement-quote analysis exposes per-line sensitivity. Note: analyses/cost/cost.py uses delta_fraction>0.30 as the high_uncertainty categorical flag — same magnitude but different semantic (categorical gate vs continuous sigma)."

@@ -1,0 +1,22 @@
+# Kit-class power and survival-energy reference budgets.
+# Values here are explicit placeholders until replaced with sourced
+# host ICD allocations per platform/form-factor.
+
+kit_power_budgets:
+  - form_factor: 6U
+    power_budget_W: 14.0
+    survival_energy_budget_Wh: 300.0
+    source: "{placeholder} provisional 6U allocation benchmark; replace with sourced host ICD"
+    is_placeholder: true
+
+  - form_factor: 8U
+    power_budget_W: 22.0
+    survival_energy_budget_Wh: 550.0
+    source: "{placeholder} provisional 8U allocation benchmark; replace with sourced host ICD"
+    is_placeholder: true
+
+  - form_factor: 12U
+    power_budget_W: 30.0
+    survival_energy_budget_Wh: 800.0
+    source: "{placeholder} provisional 12U allocation benchmark; replace with sourced host ICD"
+    is_placeholder: true

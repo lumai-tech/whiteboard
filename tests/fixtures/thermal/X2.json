@@ -1,0 +1,8 @@
+{
+  "case_id": "X2",
+  "t_sample_mean_final_K": 301.1495,
+  "t_sample_max_K": 310.3391,
+  "t_sample_min_K": 301.125,
+  "heater_duty_fraction": 0.977206,
+  "method_used": "Radau"
+}

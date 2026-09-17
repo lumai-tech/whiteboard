@@ -1,0 +1,52 @@
+{
+  "complete": [
+    {
+      "family": "Hosted Demonstrator Return",
+      "scenario_slug": "hosted_reentry",
+      "scenario_configuration": "azores",
+      "display_name": "Azores",
+      "family_default": false
+    },
+    {
+      "family": "Hosted Demonstrator Return",
+      "scenario_slug": "hosted_reentry",
+      "scenario_configuration": "koonibba",
+      "display_name": "Koonibba",
+      "family_default": true
+    }
+  ],
+  "missing_default": [
+    {
+      "family": "Hosted Demonstrator Return",
+      "scenario_slug": "hosted_reentry",
+      "scenario_configuration": "koonibba",
+      "display_name": "Koonibba",
+      "family_default": false
+    }
+  ],
+  "ambiguous_default": [
+    {
+      "family": "Hosted Demonstrator Return",
+      "scenario_slug": "hosted_reentry",
+      "scenario_configuration": "azores",
+      "display_name": "Azores",
+      "family_default": true
+    },
+    {
+      "family": "Hosted Demonstrator Return",
+      "scenario_slug": "hosted_reentry",
+      "scenario_configuration": "koonibba",
+      "display_name": "Koonibba",
+      "family_default": true
+    }
+  ],
+  "missing_family": [
+    {
+      "family": "",
+      "scenario_slug": "hosted_reentry",
+      "scenario_configuration": "koonibba",
+      "display_name": "Koonibba",
+      "family_default": true
+    }
+  ]
+}

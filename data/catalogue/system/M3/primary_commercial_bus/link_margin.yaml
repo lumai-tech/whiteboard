@@ -1,0 +1,16 @@
+# P48 link_margin catalogue — M3 free_flyer_bus
+# (architecture=free_flyer_bus). Primary commercial smallsat bus
+# (Surrey SSTL / Endurosat / AAC Clyde Sirius class).
+#
+# Loader: app.domain.comms.load_link_margin_catalogue.
+
+architecture: free_flyer_bus
+mission_id: M3
+assumption_class: "first_pass_scoping"
+
+freq_MHz: 2245.0          # S-band (commercial smallsat bus standard)
+eirp_dBW: 14.0            # commercial smallsat S-band tx
+gt_dB_K: 8.0              # ground-station S-band G/T
+data_rate_kbps: 512.0     # commercial bus S-band downlink capacity
+range_km: 2200.0
+eb_n0_req_dB: 10.0

@@ -1,0 +1,292 @@
+# ─── Drivers section (P35.Bundle-A) ──────────────────────────────────────
+#
+# Canonical driver list for the Driver Closure Table — 15 drivers across
+# 5 groups per docs/reference/archive/evolution_plan.md §10.8.
+#
+# Schema: analyses/regulatory/driver_list.py::Driver
+# Consumers (post-P35.Bundle-B):
+#   - process/arch_select.py (replaces DRIVER_GROUPS + _DRIVER_THRESHOLDS)
+#   - app/views/driver_closure_table.py (replaces _DRIVER_LABELS)
+#
+# Per-driver fields:
+#   id                          driver key (matches arch_select dict keys)
+#   group                       MISSION | ENTRY_TPS | REGULATORY | INSURANCE | PROGRAMMATIC
+#   track                       mission | system | safety (closure-table track per evo §10.8)
+#   title                       human-readable label (replaces _DRIVER_LABELS)
+#   applies_to_architectures    derived from _NA_RULES — list of architecture tags where
+#                               the driver is meaningful (not INFEASIBLE/N/A by design)
+#   closure_predicate           string reference to physics-output-key in MissionResults.segments
+#                               (or null for non-physics drivers like regulatory ones — closure
+#                               comes from this checklist's architectures: block instead)
+#   gate_threshold              numeric threshold (null for categorical gates or OPEN)
+#   gate_units                  units string (null for categorical or OPEN)
+#   gate_text                   human-readable rendering of the gate (always populated)
+#   pending                     closing-action for catalogue-OPEN gates (only when threshold
+#                               is null AND gate is genuinely TBD vs categorical)
+#
+# Notes on _NA_RULES → applies_to_architectures derivation:
+#   stage_ride is excluded from biology_minimum + sample_return (INFEASIBLE per PRD §Part 5).
+#   stage_ride is excluded from expected_casualties (no recovery segment).
+#   hosted_cubelab_iod is excluded from peak_decel, tps_mass_fraction,
+#     entry_corridor_width, expected_casualties, eip_constrained_by_stage (natural decay).
+#   free_flyer_bus + free_flyer_tug excluded from eip_constrained_by_stage
+#     (de-orbit executor is bus / D-Orbit ION respectively).
+
+drivers:
+
+  # ── MISSION group (3 drivers) ──────────────────────────────────────
+  - id: biology_minimum
+    group: MISSION
+    track: mission
+    title: "Biology Minimum"
+    applies_to_architectures: [hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: biology_duration_days_achieved
+    gate_threshold: 28.0
+    gate_units: days
+    gate_text: "≥28 days"
+    pending: null
+
+  - id: sample_return
+    group: MISSION
+    track: mission
+    title: "Sample Return"
+    applies_to_architectures: [hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: null
+    gate_threshold: null
+    gate_units: null
+    gate_text: "full chain of custody"
+    pending: null
+
+  - id: mission_orbit_alt
+    group: MISSION
+    track: mission
+    title: "Mission Orbit Alt"
+    applies_to_architectures: [stage_ride, hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: on_orbit_power_margin_fraction
+    gate_threshold: null
+    gate_units: km
+    gate_text: "400–550 km operational"
+    pending: null
+
+  # ── ENTRY_TPS group (4 drivers) ────────────────────────────────────
+  - id: eip_constrained_by_stage
+    group: ENTRY_TPS
+    track: mission
+    title: "EIP Constrained by Stage"
+    applies_to_architectures: [stage_ride, free_flyer_inhouse]
+    closure_predicate: null
+    gate_threshold: null
+    gate_units: null
+    gate_text: "EIP not constrained by upper stage"
+    pending: null
+
+  - id: peak_decel
+    group: ENTRY_TPS
+    track: mission
+    title: "Peak Decel"
+    applies_to_architectures: [stage_ride, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: peak_decel_g
+    gate_threshold: 12.0
+    gate_units: g
+    gate_text: "≤12 g"
+    pending: null
+
+  - id: tps_mass_fraction
+    group: ENTRY_TPS
+    track: mission
+    title: "TPS Mass Fraction"
+    applies_to_architectures: [stage_ride, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: tps_mass_fraction
+    gate_threshold: 0.25
+    gate_units: fraction
+    gate_text: "≤25% of entry mass"
+    pending: null
+
+  - id: entry_corridor_width
+    group: ENTRY_TPS
+    track: mission
+    title: "Entry Corridor Width"
+    applies_to_architectures: [stage_ride, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: entry_corridor_width_deg
+    gate_threshold: 2.0
+    gate_units: deg
+    gate_text: "≥2°"
+    pending: null
+
+  # ── REGULATORY group (4 drivers) ───────────────────────────────────
+  # Closure for regulatory drivers reads from the architectures: block
+  # below (operator_licence_required, ofcom_filing_required, etc.) — no
+  # physics-output-key. closure_predicate is null for this group.
+  - id: operator_licence
+    group: REGULATORY
+    track: safety
+    title: "Operator Licence"
+    applies_to_architectures: [stage_ride, hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: null
+    gate_threshold: null
+    gate_units: null
+    gate_text: "filed or not required"
+    pending: null
+
+  - id: ofcom_filing
+    group: REGULATORY
+    track: safety
+    title: "OFCOM Filing"
+    applies_to_architectures: [stage_ride, hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: null
+    gate_threshold: null
+    gate_units: null
+    gate_text: "filed or not required"
+    pending: null
+
+  - id: caa_reentry_approval
+    group: REGULATORY
+    track: safety
+    title: "CAA Re-entry Approval"
+    applies_to_architectures: [stage_ride, hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: null
+    gate_threshold: null
+    gate_units: null
+    gate_text: "approved or not required"
+    pending: null
+
+  - id: regulatory_critical_path
+    group: REGULATORY
+    track: safety
+    title: "Regulatory Critical Path"
+    applies_to_architectures: [stage_ride, hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: null
+    gate_threshold: 52.0
+    gate_units: weeks
+    gate_text: "≤52 weeks to SRR"
+    pending: null
+
+  # ── INSURANCE group (2 drivers) ────────────────────────────────────
+  - id: third_party_liability
+    group: INSURANCE
+    track: safety
+    title: "3rd Party Liability"
+    applies_to_architectures: [stage_ride, hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: null
+    gate_threshold: null
+    gate_units: null
+    gate_text: "TBD — confirm minimum coverage threshold"
+    pending: "Confirm minimum 3rd-party-liability coverage threshold with CAA + insurance market before MCR"
+
+  - id: expected_casualties
+    group: INSURANCE
+    track: safety
+    title: "Expected Casualties"
+    applies_to_architectures: [free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: Ec
+    gate_threshold: 0.0001
+    gate_units: probability
+    gate_text: "< 1×10⁻⁴"
+    pending: null
+
+  # ── PROGRAMMATIC group (2 drivers) ─────────────────────────────────
+  - id: ops_fte
+    group: PROGRAMMATIC
+    track: system
+    title: "Ops FTE"
+    applies_to_architectures: [stage_ride, hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: null
+    gate_threshold: 3.5
+    gate_units: FTE
+    gate_text: "≤3.5 FTE"
+    pending: null
+
+  - id: programme_cost
+    group: PROGRAMMATIC
+    track: system
+    title: "Programme Cost"
+    applies_to_architectures: [stage_ride, hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: null
+    gate_threshold: 2.0
+    gate_units: GBP_M
+    gate_text: "≤£2.0M total"
+    pending: null
+
+  # ── COMMS group (1 driver, added at P48 closer) ────────────────────
+  # Daily-downlink-sufficiency closure cell uses the closed-form FORM
+  # reliability P(link_margin ≥ 0 dB) = Φ(μ_margin / σ_total) from
+  # app.domain.comms.compute_link_margin_distribution per F-P48-4.
+  # Gate threshold 0.95 = 95% confidence; the first-pass scoping
+  # σ_total ≈ 0.9165 dB yields very high reliability for the typical
+  # nominal margins (10+ dB across all 5 architectures), so this gate
+  # closes at first-pass. The threshold can be tightened at a future
+  # phase if a higher regulatory bar is required (Ofcom/CAA typical
+  # practice: 99% for telemetry links).
+  - id: daily_downlink_sufficiency
+    group: COMMS
+    track: system
+    title: "Daily Downlink Sufficiency"
+    applies_to_architectures: [stage_ride, hosted_cubelab_iod, free_flyer_tug, free_flyer_bus, free_flyer_inhouse]
+    closure_predicate: link_margin_reliability_p_ge_0
+    gate_threshold: 0.95
+    gate_units: probability
+    gate_text: "P(link_margin ≥ 0 dB) ≥ 95% (closed-form FORM)"
+    pending: null
+
+
+architectures:
+  - tag: stage_ride
+    operator_licence_required: false
+    operator_licence_lead_weeks: null
+    ofcom_filing_required: false
+    ofcom_lead_weeks: null
+    caa_reentry_approval_required: false
+    caa_lead_weeks: null
+    debris_mitigation_responsibility: "Rocket Lab"
+    biological_export_required: false
+    itar_ear_exposure: low
+    regulatory_critical_path_weeks: 6
+    notes: "All regulatory burden sits with Rocket Lab as launch operator."
+  - tag: hosted_cubelab_iod
+    operator_licence_required: false
+    operator_licence_lead_weeks: null
+    ofcom_filing_required: false
+    ofcom_lead_weeks: null
+    caa_reentry_approval_required: false
+    caa_lead_weeks: null
+    debris_mitigation_responsibility: "Host operator"
+    biological_export_required: true
+    itar_ear_exposure: none
+    regulatory_critical_path_weeks: 8
+    notes: "Biological payload export review may add 4+ weeks to critical path."
+  - tag: free_flyer_tug
+    operator_licence_required: true
+    operator_licence_lead_weeks: 52
+    ofcom_filing_required: true
+    ofcom_lead_weeks: 20
+    caa_reentry_approval_required: true
+    caa_lead_weeks: 52
+    debris_mitigation_responsibility: "Lumai / D-Orbit ION"
+    biological_export_required: true
+    itar_ear_exposure: none
+    regulatory_critical_path_weeks: 52
+    notes: "CAA operator licence and re-entry approval can be filed concurrently; critical path is 52 weeks."
+  - tag: free_flyer_bus
+    operator_licence_required: null
+    operator_licence_lead_weeks: null
+    ofcom_filing_required: null
+    ofcom_lead_weeks: null
+    caa_reentry_approval_required: true
+    caa_lead_weeks: 52
+    debris_mitigation_responsibility: "Bus provider"
+    biological_export_required: true
+    itar_ear_exposure: low
+    regulatory_critical_path_weeks: null
+    notes: "Operator-of-record decision gates regulatory critical path. Legal review required."
+  - tag: free_flyer_inhouse
+    operator_licence_required: true
+    operator_licence_lead_weeks: 52
+    ofcom_filing_required: true
+    ofcom_lead_weeks: 20
+    caa_reentry_approval_required: true
+    caa_lead_weeks: 52
+    debris_mitigation_responsibility: "Lumai"
+    biological_export_required: true
+    itar_ear_exposure: none
+    regulatory_critical_path_weeks: 52
+    notes: "All three filings are Lumai's responsibility. File concurrently from programme start."

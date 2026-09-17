@@ -1,0 +1,103 @@
+# data/catalogue/safety_case/upper_stage_demonstrator/licensing_questions.yaml
+# P33 / Bundle B — M2 Licensing Questions Q6–Q9 (verbatim).
+# Schema: schema/regulatory_posture_schema.py::LicensingQuestion (list of 4)
+# Source: CAA PRE-APPLICATION MEETING PACK.md §3.2 (Draft 0.2), lines 180–188.
+#
+# Transcription discipline (mirrors M1, CONTEXT D-08):
+#   - Each `verbatim.text` is the EXACT pack text with the markdown bold
+#     marker "**Question N: ... **" stripped (question + body paragraph only;
+#     semantic content untouched).
+#   - `verbatim.source_sha` is the 12-char SHA-256 hex prefix of the bytes
+#     in verbatim.text, computed at P33.Bundle-B write time and verified by
+#     tests/schema/_compute_m1_source_shas.py (extended to M2).
+#   - `lumai_position` and `position_date` are null — the pack establishes
+#     four open questions without a working hypothesis (D-07 null contract).
+#   - `status` is `open` — pre-CAA-pre-application-meeting baseline.
+#   - `caa_response` is null pre-meeting.
+#
+# M2 has 4 licensing questions (Q6–Q9) vs M1's 5 (Q1–Q5). The M2 §3.2
+# section explicitly states the questions are M2-distinct, driven by the
+# stage-riding configuration (Lumai owns the capsule, LVO controls de-orbit).
+# Q5 (OSA) is shared in framing; its M2-specific applicability is tracked
+# in osa_applicability.yaml (Bundle B) and open_items.yaml (OI-M2-05).
+
+licensing_questions:
+  - id: Q6
+    source_section: "CAA §3.2"
+    cite: "CAA §3.2 Q6"
+    question: "Does Lumai need an orbital operator licence for M2?"
+    context: |
+      Lumai's capsule is attached to the LVO upper stage throughout the
+      orbital phase. The capsule has payload avionics active but no
+      independent propulsion and no independent orbital control. The LVO
+      commands the stage and therefore controls the assembly's orbital
+      parameters. The question is whether Lumai is the "operator" of a
+      space object during the orbital phase if its capsule is physically
+      integrated with and controlled as part of the LVO's upper stage.
+    lumai_position: null
+    position_date: null
+    status: open
+    caa_response: null
+    verbatim:
+      text: "Does Lumai need an orbital operator licence for M2? Lumai's capsule is attached to the LVO upper stage throughout the orbital phase. The capsule has payload avionics active but no independent propulsion and no independent orbital control. The LVO commands the stage and therefore controls the assembly's orbital parameters. Is Lumai the \"operator\" of a space object during the orbital phase if its capsule is physically integrated with and controlled as part of the LVO's upper stage?"
+      source_sha: "bf7cd9352602"
+
+  - id: Q7
+    source_section: "CAA §3.2"
+    cite: "CAA §3.2 Q7"
+    question: "Who holds the return operator licence for the de-orbit phase of M2?"
+    context: |
+      The LVO upper stage executes the de-orbit burn. Lumai has no
+      de-orbit authority during the burn. The capsule separates from the
+      stage shortly before EIP. The question is whether the return
+      operator for the de-orbit phase is the LVO (which controls the
+      burn), Lumai (which owns the capsule and operates from separation),
+      or both, and whether responsibility for "return" transfers at the
+      point of capsule separation.
+    lumai_position: null
+    position_date: null
+    status: open
+    caa_response: null
+    verbatim:
+      text: "Who holds the return operator licence for the de-orbit phase of M2? The LVO upper stage executes the de-orbit burn. Lumai has no de-orbit authority during the burn. The capsule separates from the stage shortly before EIP. Is the return operator for the de-orbit phase the LVO (which controls the burn), Lumai (which owns the capsule and operates from separation), or both? Does responsibility for \"return\" transfer at the point of capsule separation?"
+      source_sha: "4a624b2a2510"
+
+  - id: Q8
+    source_section: "CAA §3.2"
+    cite: "CAA §3.2 Q8"
+    question: "Does Lumai require a return operator licence for M2, given the capsule is not recovered?"
+    context: |
+      The capsule re-enters and impacts the ocean. No recovery operations
+      are planned. Lumai's sole objective is to receive telemetry through
+      the re-entry phase. If "return" under SIA 2018 implies recovery or
+      retrievability, a deliberate non-recovery impact mission may not
+      engage Chapter 8. If Chapter 8 is engaged by re-entry alone
+      regardless of recovery, Lumai may require a return operator licence
+      for a mission where the capsule is intentionally expended on impact.
+    lumai_position: null
+    position_date: null
+    status: open
+    caa_response: null
+    verbatim:
+      text: "Does Lumai require a return operator licence for M2, given the capsule is not recovered? The capsule re-enters and impacts the ocean. No recovery operations are planned. Lumai's sole objective is to receive telemetry through the re-entry phase. If \"return\" under SIA 2018 implies recovery or retrievability, does a deliberate non-recovery impact mission still engage Chapter 8? If Chapter 8 is engaged by re-entry alone regardless of recovery, does Lumai require a return operator licence for a mission where the capsule is intentionally expended on impact?"
+      source_sha: "90a1d2287a80"
+
+  - id: Q9
+    source_section: "CAA §3.2"
+    cite: "CAA §3.2 Q9"
+    question: "What obligations does the LVO carry for the de-orbit phase?"
+    context: |
+      The question is whether the LVO's launch licence (or equivalent
+      foreign regulatory approval) covers the de-orbit burn that places
+      Lumai's capsule on the re-entry trajectory, or whether the UK CAA
+      asserts regulatory interest in the de-orbit burn because it places
+      a UK-operated space object on an Earth-return trajectory. Resolution
+      determines whether Lumai or the LVO carries the regulatory
+      obligation for the de-orbit phase.
+    lumai_position: null
+    position_date: null
+    status: open
+    caa_response: null
+    verbatim:
+      text: "What obligations does the LVO carry for the de-orbit phase? Does the LVO's launch licence (or equivalent foreign regulatory approval) cover the de-orbit burn that places Lumai's capsule on the re-entry trajectory? Or does the UK CAA assert regulatory interest in the de-orbit burn because it places a UK-operated space object on an Earth-return trajectory?"
+      source_sha: "22d64f1a7ba6"

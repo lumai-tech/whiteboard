@@ -1,0 +1,85 @@
+presets:
+  strict_37±1:
+    name: strict_37±1
+    science_quality:
+      min_K: 309.15
+      max_K: 311.15
+      max_duration_s: null
+      recoverable: null
+      kind: hard_stop
+      source: "programme requirement: science-quality window 37 C +/- 1 C"
+      is_placeholder: false
+    survival:
+      min_K: 307.15
+      max_K: 313.15
+      max_duration_s: 86400.0
+      recoverable: true
+      kind: hard_stop
+      source: "biology operations note: recoverable survival window"
+      is_placeholder: false
+    storage:
+      min_K: 291.15
+      max_K: 323.15
+      max_duration_s: 259200.0
+      recoverable: true
+      kind: preference
+      source: "integration storage envelope"
+      is_placeholder: false
+    gradient_tolerance_K: 1.5
+    data_validity: "L0-L2 valid inside science tier; excursions require QA flag"
+  nominal_37±2:
+    name: nominal_37±2
+    science_quality:
+      min_K: 308.15
+      max_K: 312.15
+      max_duration_s: null
+      recoverable: null
+      kind: hard_stop
+      source: "programme requirement: science-quality window 37 C +/- 2 C"
+      is_placeholder: false
+    survival:
+      min_K: 304.15
+      max_K: 316.15
+      max_duration_s: 259200.0
+      recoverable: true
+      kind: hard_stop
+      source: "biology operations note: recoverable survival window"
+      is_placeholder: false
+    storage:
+      min_K: 291.15
+      max_K: 323.15
+      max_duration_s: 604800.0
+      recoverable: true
+      kind: preference
+      source: "integration storage envelope"
+      is_placeholder: false
+    gradient_tolerance_K: 1.5
+    data_validity: "L0-L2 valid inside science tier; survival excursions require annotation"
+  relaxed_survival_72h:
+    name: relaxed_survival_72h
+    science_quality:
+      min_K: 308.15
+      max_K: 312.15
+      max_duration_s: null
+      recoverable: null
+      kind: hard_stop
+      source: "programme requirement: science-quality window 37 C +/- 2 C"
+      is_placeholder: false
+    survival:
+      min_K: 304.15
+      max_K: 318.15
+      max_duration_s: 259200.0
+      recoverable: true
+      kind: hard_stop
+      source: "biology partner concession: relaxed recoverable 72 h survival"
+      is_placeholder: false
+    storage:
+      min_K: 291.15
+      max_K: 323.15
+      max_duration_s: 604800.0
+      recoverable: true
+      kind: preference
+      source: "integration storage envelope"
+      is_placeholder: false
+    gradient_tolerance_K: 1.5
+    data_validity: "L0-L2 valid inside science tier; survival excursions require annotation"

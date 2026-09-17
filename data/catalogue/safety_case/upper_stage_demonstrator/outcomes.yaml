@@ -1,0 +1,38 @@
+# data/catalogue/safety_case/upper_stage_demonstrator/outcomes.yaml
+# P33 / Bundle B — M2 Licensing Outcomes.
+# Schema: schema/regulatory_posture_schema.py::OutcomesCatalogue
+#         (outcomes: list[OutcomeOption] — no min_length; empty list valid)
+# Source: CAA PRE-APPLICATION MEETING PACK.md §3.2 (Draft 0.2)
+#
+# D1 design decision (P33):
+#   The CAA pack §3.1 defines four named outcomes (A/B/C/D) for M1 as a
+#   structured table. §3.2 contains no equivalent outcomes table for M2 —
+#   it presents four licensing questions (Q6–Q9) and closes with a framing
+#   statement ("M2 licensing is structurally the inverse of M1") without
+#   resolving those questions into named outcome options.
+#
+#   Fabricating M2 outcomes from the §3.2 questions would be authorship, not
+#   transcription, violating the CRIT-7 verbatim discipline (CONTEXT D-06).
+#   Inheriting M1's A/B/C/D table would misrepresent M2's distinct posture.
+#
+#   Decision: empty outcomes list + outcomes_top_callout carrying the §3.2
+#   closing framing statement verbatim. The schema accepts empty list
+#   (default_factory=list, no min_length). Downstream views should render
+#   M2's outcomes as an explicit "no named outcomes defined in this pack
+#   section" empty-state, not a loading error.
+#
+#   The §3.2 closing framing statement (pack line 188):
+#   "M2 licensing is structurally the inverse of M1. In M1, Lumai has no
+#    spacecraft but the SU survives re-entry. In M2, Lumai has a spacecraft
+#    but does not control the de-orbit. The central ambiguity is where the
+#    LVO's authority ends and Lumai's begins."
+#   SHA: cb96804bc20a (verified at P33.B-write time)
+
+outcomes_top_callout:
+  text: "M2 licensing is structurally the inverse of M1. In M1, Lumai has no spacecraft but the SU survives re-entry. In M2, Lumai has a spacecraft but does not control the de-orbit. The central ambiguity is where the LVO's authority ends and Lumai's begins."
+  source_sha: "cb96804bc20a"
+
+# No named outcome options: §3.2 defines no M2 outcomes table.
+# Licensing questions Q6–Q9 are in licensing_questions.yaml.
+# Resolution of Q6–Q9 will determine the applicable outcome(s) post-CAA-meeting.
+outcomes: []

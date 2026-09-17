@@ -1,0 +1,100 @@
+# data/catalogue/system/M1/fault_taxonomy.yaml
+# P54 Bundle D — Wireframes §4.1 fault response table.
+#
+# Per-fault-class entries describing the system response, safe-state
+# transition, and data-preservation path. Catalogue-incomplete rows
+# render as `— undefined` + ○ SENTINEL glyph; the platform never
+# fills missing safe-state logic with a stub (wireframes §4.1 rule).
+#
+# Schema:
+#   id: short identifier
+#   class: human-facing fault class name
+#   response: system response (text)
+#   safe_state: safe-state transition (text)
+#   data_preservation: data-preservation path (text)
+#   status: "covered" | "sentinel" — "sentinel" rows render — undefined
+#   notes: optional caveat
+#
+# Wireframes example rows: Power fault A · Comms blackout · Thermal
+# excursion · TPS sentinel. Below are M1-specific entries derived
+# from DDD §11 (anomaly response).
+
+faults:
+  - id: power_fault_low_soc
+    class: Power fault — low SoC
+    response: enter degraded
+    safe_state: science suspended
+    data_preservation: buffer to NVRAM; downlink at next contact
+    status: covered
+    decision_ref: DJ-08
+    notes: "Threshold per power_manager catalogue; degraded mode
+            powers down imaging while preserving thermal."
+
+  - id: comms_blackout
+    class: Comms blackout
+    response: store and forward
+    safe_state: no state change
+    data_preservation: NVRAM ring; expire 72h
+    status: covered
+    decision_ref: DJ-10
+    notes: "Bounded by 72h NVRAM ring depth — beyond this, oldest
+            entries are overwritten."
+
+  - id: thermal_excursion
+    class: Thermal excursion
+    response: enter safe
+    safe_state: science suspended
+    data_preservation: buffer to NVRAM; flag
+    status: covered
+    decision_ref: DJ-07
+    notes: "Both hot + cold excursions; triggers safe_state_manager
+            transition + degradation flag in safety packet."
+
+  - id: containment_loss
+    class: Containment loss
+    response: enter safe (immediate)
+    safe_state: science suspended; viability flag
+    data_preservation: buffer to NVRAM; emit safety packet
+    status: covered
+    decision_ref: DJ-05
+    notes: "Detection via wet_path_manager; viability flag is the
+            regulatorily-tracked output."
+
+  - id: pre_burn_anomaly
+    class: Pre-burn anomaly
+    response: enter pre_burn_safe_state
+    safe_state: science suspended
+    data_preservation: buffer to NVRAM; emit pre-deorbit packet
+    status: covered
+    decision_ref: DJ-11
+    notes: "Triggered by host pre-burn handshake failure or
+            time_and_evidence drift > tolerance."
+
+  - id: edl_anomaly
+    class: EDL anomaly
+    response: passive_edl_survival
+    safe_state: passive survival
+    data_preservation: NVRAM only; post-impact dump
+    status: covered
+    decision_ref: DJ-03
+    notes: "No active response during EDL — passive mode by design."
+
+  - id: post_impact_recovery
+    class: Post-impact recovery
+    response: post_impact_survival
+    safe_state: viability proxy + handover
+    data_preservation: NVRAM dump @ first recovery contact
+    status: covered
+    decision_ref: DJ-02
+    notes: "Handover protocol per DDD §12."
+
+  - id: tps_sentinel
+    class: TPS sentinel
+    response: undefined
+    safe_state: undefined
+    data_preservation: undefined
+    status: sentinel
+    notes: "Wireframes §4.1 sentinel — TPS anomaly response is
+            not yet specified. The platform never fills missing
+            safe-state logic with a stub. Resolve via DDD §11
+            extension once arc-jet qualification data closes."

@@ -1,0 +1,42 @@
+# UHF radio catalogue — migrated from data/comms_components.yaml. Phase 19 SUPPLY-04.
+# performance.link_type preserved verbatim for knowledge/comms.py compatibility.
+category: comms_uhf
+
+suppliers:
+  - tag: gomspace
+    entity: "GomSpace A/S"
+    country: DK
+    status: identified
+    contact: null
+    last_contact_date: null
+    next_action: "Identify primary technical contact and request datasheet"
+
+products:
+  - tag: gomspace_ax100_uhf
+    supplier_tag: gomspace
+    model: "NanoCom AX100 UHF Transceiver (representative)"
+    mass_kg: 0.15
+    volume_m3: 3.0e-5
+    cost_gbp: 4500.0
+    lead_time_weeks: 12
+    trl: 9
+    export_classification: EAR99
+    interface:
+      mechanical: "PC104"
+      electrical: "+5V_2A"
+      data: "UART_SPI"
+      thermal: null
+    performance:
+      link_type: uhf
+      avg_power_W: 8.0
+      peak_power_W: 8.0
+      freq_MHz: 437.5
+      tx_power_W_range: [0.5, 5.0]
+      tx_gain_dBi: 2.1
+      bandwidth_Hz: 12500
+      polarisation_loss_dB: 3.0
+      pointing_loss_dB: 0.5
+      atm_loss_dB: 0.1
+      link_margin_req_dB: 3.0
+    heritage: "Representative COTS (e.g. Gomspace NanoCom AX100)"
+    notes: "UHF patch antenna + transceiver for Stage-Ride low-rate TM/TC"

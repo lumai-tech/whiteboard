@@ -1,0 +1,50 @@
+# P45 science_envelope catalogue — M1 Hosted_IOD (architecture=hosted_cubelab_iod).
+#
+# Three substrates per the §14.9.6 P45 activation block:
+#   (i)   μg-quality band       — categorical: steady | perturbed | N/A
+#   (ii)  science cadence       — windows per orbit × duration per window
+#   (iii) downlink sufficiency  — data-rate × contact-time × margin
+#
+# Loader: app.domain.science_envelope.load_science_envelope_catalogue
+#
+# All values flagged assumption_class: "first_pass_scoping" pending
+# breadboard correlation + host-platform engagement.
+
+architecture: hosted_cubelab_iod
+mission_id: M1
+assumption_class: "first_pass_scoping"
+
+mu_g_quality:
+  band: "steady"
+  rationale: |
+    Hosted_IOD payload rides on a host CubeSat bus in free-fall LEO.
+    Bus disturbances (reaction wheel desaturation, propellant slosh
+    during deorbit burn) are at micro-g level and outside the science
+    window. Background acceleration in science windows < 1e-4 g.
+
+science_cadence:
+  windows_per_orbit: 1
+  window_duration_s: 1800.0   # 30 min nominal science window per orbit
+  rationale: |
+    Hosted_IOD baseline assumes 1 science window per orbit (~96 min
+    SSO period at 550 km) of ~30 min duration. Window is the contiguous
+    free-fall arc free of host bus events (slew manoeuvres, downlink
+    pointing, payload thermal stabilisation).
+
+downlink:
+  contacts_per_day: 5
+  contact_duration_min: 8.0
+  freq_band: "UHF"
+  nominal_downlink_kbps: 9.6
+  ground_station_network: "KSAT Svalbard + mid-latitude UHF coverage"
+  rationale: |
+    Conservative 5 passes/day × 8 min/pass = 40 min/day aggregate
+    contact via the host platform's UHF radio. Real visibility comes
+    from compute_visibility (P36 orbit_mechanics); this catalogue
+    value is the Phase A analytical estimate used when visibility
+    has not been run for the (mission, LV, platform) tuple.
+
+orbital:
+  period_min: 96.0   # SSO at 550 km nominal
+  altitude_km: 550.0
+  inclination_deg: 97.5

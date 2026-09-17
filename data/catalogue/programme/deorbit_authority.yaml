@@ -1,0 +1,83 @@
+# data/catalogue/programme/deorbit_authority.yaml
+# P59 Bundle S3 — wireframes §5.2 spec line 944.
+#
+# Per-architecture de-orbit authority + debris-mitigation owner +
+# critical-path lead time. Surfaces in Safety Case → Orbital
+# Sustainability as the canonical "who owns disposal across all 5
+# architectures" table. The full set is enumerated even when the
+# active mission only uses one architecture, because the spec lays
+# out all 5 as a side-by-side comparison.
+#
+# Schema (per row):
+#   id:                 architecture id (matches MISSION.yaml mission_id
+#                       for the four real options; the LV-only stage-ride
+#                       case is the only entry that isn't a mission row)
+#   architecture:       display label
+#   authority:          who commands the de-orbit burn
+#   debris_owner:       who owns the post-disposal debris-mitigation file
+#   critical_path_wks:  lead-time-driver from contract to flight (the
+#                       weeks before de-orbit can actually happen)
+#   status:             closure state of the authority chain:
+#                          closed  · authority is contracted + signed
+#                          open    · authority dependency unresolved
+#                          partial · authority signed but lead-time-critical
+#   notes:              free-text caveat
+#
+# Status glyphs encode at the view layer:
+#   closed  → ● green
+#   partial → ◐ amber
+#   open    → ◐ red / ⚠
+
+deorbit_authority:
+
+  - id: stage_ride
+    architecture: stage_ride (M2)
+    authority: Upper stage (Rocket Lab)
+    debris_owner: Rocket Lab
+    critical_path_wks: 6
+    status: closed
+    notes: |
+      LVO provides de-orbit + debris mitigation. Lumai capsule
+      separates at EIP after the stage's terminal burn. No Lumai
+      action required.
+
+  - id: hosted_iod
+    architecture: hosted_iod (M1)
+    authority: Host
+    debris_owner: Host
+    critical_path_wks: 8
+    status: closed
+    notes: |
+      Host bus owns deorbit + debris mitigation file. M1's IADC
+      closure comes from natural decay of the host orbit per the
+      Disposal Scenarios panel above.
+
+  - id: ff_tug
+    architecture: ff_tug (M3 — D-Orbit tug variant)
+    authority: D-Orbit (commanded de-orbit)
+    debris_owner: Lumai / D-Orbit
+    critical_path_wks: 52
+    status: partial
+    notes: |
+      Commanded de-orbit through D-Orbit ION tug. Long lead time
+      (52 wks contract → flight) is the M3 schedule driver.
+
+  - id: ff_bus
+    architecture: ff_bus (M3 — commercial bus variant)
+    authority: Bus provider
+    debris_owner: Bus provider
+    critical_path_wks: null
+    status: open
+    notes: |
+      Bus selection pending. Lead time undetermined until commercial
+      provider is contracted. Marked OPEN ◐ in spec line 950.
+
+  - id: ff_inhouse
+    architecture: ff_inhouse (M3 — in-house spacecraft variant)
+    authority: Lumai
+    debris_owner: Lumai
+    critical_path_wks: 52
+    status: partial
+    notes: |
+      Lumai owns the full debris-mitigation file. Lead time driven
+      by spacecraft qualification campaign.

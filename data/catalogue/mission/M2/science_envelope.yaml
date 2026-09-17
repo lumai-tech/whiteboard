@@ -1,0 +1,48 @@
+# P45 science_envelope catalogue — M2 Stage_Ride (architecture=stage_ride).
+#
+# Stage Ride is launch-segment-only: Lumai payload rides on the
+# launch vehicle's upper stage and re-enters destructively at end-of-
+# burn (no recovery, no on-orbit science segment). The science_envelope
+# substrate therefore has fundamentally different shape than the
+# orbit-based architectures:
+#   μg-quality is "perturbed" (acoustic + vibration during ascent)
+#   science cadence is N/A (no on-orbit science windows)
+#   downlink is N/A (no on-orbit comms requirement)
+
+architecture: stage_ride
+mission_id: M2
+assumption_class: "first_pass_scoping"
+
+mu_g_quality:
+  band: "perturbed"
+  rationale: |
+    Stage Ride payload is exposed to launch-vehicle environment
+    (acoustic, vibration, transient g-loads) until upper-stage
+    separation. On-orbit free-fall is brief (~minutes between
+    separation and re-entry depending on stage profile) and not
+    intended as a science segment.
+
+science_cadence:
+  windows_per_orbit: 0
+  window_duration_s: 0.0
+  rationale: |
+    Stage Ride is launch-segment-only. No on-orbit science cadence.
+    Compute returns 0/0 for both fields; downstream consumers should
+    interpret as "N/A" rather than zero-throughput.
+
+downlink:
+  contacts_per_day: 0
+  contact_duration_min: 0.0
+  freq_band: "N/A"
+  nominal_downlink_kbps: 0.0
+  ground_station_network: "N/A — no on-orbit downlink requirement"
+  rationale: |
+    Stage Ride payload has no on-orbit communication requirement.
+    All payload data is captured during ascent + early on-orbit
+    phase via the launch vehicle's telemetry; no Lumai independent
+    radio.
+
+orbital:
+  period_min: null
+  altitude_km: null
+  inclination_deg: null

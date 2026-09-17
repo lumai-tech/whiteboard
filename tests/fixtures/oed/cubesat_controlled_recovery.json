@@ -1,0 +1,31 @@
+{
+  "body_id": "reentry_cubesat",
+  "recovery_package": {
+    "body_id": "reentry_cubesat",
+    "recovery_area_reference": "open:koonibba_region_australia",
+    "maturity": "open",
+    "limitations": [
+      "No authoritative boundary, datum or exclusions package is supplied.",
+      "Wind and terrain evidence is not yet modelled."
+    ]
+  },
+  "nominal_state": {
+    "epoch_utc": "2030-01-01T00:00:00Z",
+    "reference_frame": "J2000",
+    "position_m": [6491000.0, 0.0, 0.0],
+    "velocity_m_s": [0.0, 7550.0, -120.0]
+  },
+  "covariance": {
+    "epoch_utc": "2030-01-01T00:00:00Z",
+    "reference_frame": "J2000",
+    "component_order": ["x", "y", "z", "vx", "vy", "vz"],
+    "matrix": [
+      [100.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 100.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 100.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 1.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    ]
+  }
+}

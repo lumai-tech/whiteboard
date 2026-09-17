@@ -1,0 +1,119 @@
+# Historical ERC capsule analogues — seed data per CONTEXT.md D-22
+# Schema per DATA-02: name, mass_kg, diameter_m, Cd, entry_velocity_kms, efpa_deg,
+#   source, confidence (high/medium/low), notes
+#   Optional: structural_fraction, tps_fraction, power_fraction, payload_fraction
+# Source: Johnstone 2016 (CR083-16) and public ERC mission data
+# 8 entries including Atmos Aether (confidence: low)
+
+analogues:
+  - name: Stardust
+    mass_kg: 46.0
+    diameter_m: 0.81
+    Cd: 1.05
+    entry_velocity_kms: 12.8
+    efpa_deg: -8.2
+    source: "NASA/JPL Stardust mission data; Johnstone 2016 CR083-16 Table 2"
+    confidence: high
+    notes: "Benchmark reference capsule; fastest Earth entry on record (11.0 km/s at 135 km). Nose radius ~0.23 m."
+    structural_fraction: 0.30
+    tps_fraction: 0.25
+    power_fraction: null
+    payload_fraction: 0.45
+
+  - name: Genesis
+    mass_kg: 210.0
+    diameter_m: 1.52
+    Cd: 1.04
+    entry_velocity_kms: 11.04
+    efpa_deg: -8.0
+    source: "NASA Genesis mission; Johnstone 2016 CR083-16"
+    confidence: medium
+    notes: "Parachute malfunction on Earth return 2004; capsule recovered intact. High-energy reference case."
+    structural_fraction: 0.28
+    tps_fraction: 0.22
+    power_fraction: null
+    payload_fraction: 0.50
+
+  - name: OREX
+    mass_kg: 16.0
+    diameter_m: 0.40
+    Cd: 1.20
+    entry_velocity_kms: 12.0
+    efpa_deg: -8.0
+    source: "JAXA Hayabusa-1 re-entry capsule (OREX heritage); public JAXA data"
+    confidence: medium
+    notes: "Small sample-return capsule; Hayabusa-1 heritage. Limited public data on subsystem breakdown."
+    structural_fraction: 0.35
+    tps_fraction: 0.30
+    power_fraction: null
+    payload_fraction: 0.35
+
+  - name: Hayabusa-2
+    mass_kg: 16.3
+    diameter_m: 0.40
+    Cd: 1.20
+    entry_velocity_kms: 12.0
+    efpa_deg: -5.9
+    source: "JAXA Hayabusa-2 re-entry capsule; public JAXA mission data 2020"
+    confidence: medium
+    notes: "Asteroid sample return 2020. Similar geometry to OREX. Entry at 11.7 km/s nominal."
+    structural_fraction: 0.35
+    tps_fraction: 0.30
+    power_fraction: null
+    payload_fraction: 0.35
+
+  - name: KREPE_KRUPS
+    mass_kg: 2.5
+    diameter_m: 0.30
+    Cd: 1.05
+    entry_velocity_kms: 7.8
+    efpa_deg: -1.5
+    source: "NASA KREPE/KRUPS small LEO reentry experiment; public NASA data"
+    confidence: medium
+    notes: "Small LEO reentry probe. Good LEO analogue for Lumai trajectory class."
+    structural_fraction: 0.40
+    tps_fraction: 0.20
+    power_fraction: 0.05
+    payload_fraction: 0.35
+
+  - name: Varda_W-1
+    mass_kg: 120.0
+    diameter_m: 0.90
+    Cd: 1.05
+    entry_velocity_kms: 7.9
+    efpa_deg: -1.5
+    source: "Varda Space Industries W-1 capsule; public Varda data 2024"
+    confidence: medium
+    notes: "Commercial LEO pharmaceutical capsule; closest geometry analogue to Lumai Orbital_120kg scenario."
+    structural_fraction: 0.25
+    tps_fraction: 0.15
+    power_fraction: 0.10
+    payload_fraction: 0.50
+
+  - name: TEC_Nyx_Bikini
+    mass_kg: 25.0
+    diameter_m: 0.40
+    Cd: 1.05
+    entry_velocity_kms: 7.8
+    efpa_deg: -1.4
+    source: "The Exploration Company Nyx Bikini; limited public pre-commercial data"
+    confidence: low
+    notes: "European commercial LEO capsule pre-commercial demonstrator. Limited public data; values are estimates."
+    structural_fraction: 0.30
+    tps_fraction: 0.18
+    power_fraction: 0.12
+    payload_fraction: 0.40
+
+  - name: Atmos_Aether
+    mass_kg: 50.0
+    diameter_m: 0.50
+    Cd: 1.05
+    entry_velocity_kms: 7.8
+    efpa_deg: -1.4
+    source: "Atmos Space Cargo Aether capsule; pre-commercial programme"
+    confidence: low
+    notes: "pre-commercial, limited public data. Values are illustrative estimates only; not flight-verified."
+    structural_fraction: 0.28
+    tps_fraction: 0.18
+    power_fraction: 0.10
+    payload_fraction: 0.44
