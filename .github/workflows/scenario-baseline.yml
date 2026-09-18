@@ -1,0 +1,44 @@
+name: Scenario baseline
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-scenario-baseline:
+    name: Verify scenario baseline
+    # The comparator projects adaptive thermal traces onto a fixed declared grid,
+    # so this behaviour rail is portable across supported CI platforms.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          # 3.12.10 is the newest exact CPython 3.12 patch published for
+          # GitHub's macOS arm64 runner; retain this exact selector rather than
+          # allowing setup-python to float within the minor series.
+          python-version: "3.12.10"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints/scenario-baseline.txt
+
+      - name: Create project virtual environment
+        run: python -m venv .venv
+
+      - name: Install project and test dependencies
+        run: .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -c constraints/scenario-baseline.txt ".[dev]"
+
+      - name: Run mandatory scenario baseline
+        run: make verify-scenario-baseline

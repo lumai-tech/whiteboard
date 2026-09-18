@@ -1,0 +1,143 @@
+name: CI
+
+# The ready gate. Before this workflow existed, the only automated check in the
+# repository was `scenario-baseline.yml` — import contracts, the Python test
+# tier, and the React test suite were local-only `make` targets.
+#
+# Determinism (`verify-repro`) is gated separately in `verify-repro.yml` because
+# it runs the full pipeline twice.
+#
+# ── Job shape, and why it is not simply `make check` ──────────────────────
+#
+# The first run of this workflow measured a GitHub standard runner at ~5.4x
+# slower than the development workstation on this suite: 33 minutes of testing
+# reached 49% of `test-fast`, a tier that takes 12:28 locally. Extrapolated, the
+# full tier is ~67 minutes per pull request.
+#
+# About 22% of that runtime used to validate the retired Dash surface. Arc B3
+# deleted it, so `test-active` and `test-fast` converged and this job runs
+# `test-fast` directly. The measured caveat still holds: the tier's cost is
+# dominated by the ACTIVE kernel's physics numerics, so the deletion did not by
+# itself make the gate quick.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The 8 wall-clock `@pytest.mark.timeout(...)` budgets are runaway-solver
+  # guards calibrated on an 8-logical-core workstation. Scaling them by the
+  # measured runner factor keeps the guard meaningful without weakening the
+  # literals for everyone. See conftest.py.
+  PYTEST_TIMEOUT_SCALE: "6"
+
+jobs:
+  contracts:
+    name: Architecture contracts + lint ceilings
+    runs-on: ubuntu-latest
+    # Fast structural signal, so a boundary or ceiling regression is reported in
+    # minutes rather than behind the test tier.
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          # Pinned to match scenario-baseline.yml; keep the two in step.
+          python-version: "3.12.10"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints/scenario-baseline.txt
+
+      - name: Create project virtual environment
+        # The Makefile invokes `.venv/bin/python` and `.venv/bin/lint-imports`
+        # directly, so the venv path is load-bearing.
+        run: python -m venv .venv
+
+      - name: Install project and test dependencies
+        run: .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -c constraints/scenario-baseline.txt ".[dev]"
+
+      - name: Architecture contracts
+        run: make lint-imports
+
+      - name: Lint / type ceilings (active surface)
+        # Monotonic high-water marks, not a clean bill of health — see
+        # scripts/lint_ceilings.py. Fails if a count grows, or (for ruff) if a
+        # ceiling was left stale after an improvement.
+        run: make lint-ceilings
+
+  tests:
+    name: Test tier
+    runs-on: ubuntu-latest
+    # ~67 min expected (12:28 local x 5.4). Headroom, not a target.
+    timeout-minutes: 100
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints/scenario-baseline.txt
+
+      - name: Create project virtual environment
+        run: python -m venv .venv
+
+      - name: Install project and test dependencies
+        run: .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -c constraints/scenario-baseline.txt ".[dev]"
+
+      - name: Test tier
+        # Arc B3: was `make test-active`, which excluded the auto-marked
+        # dash_legacy modules. With `app/` deleted there are none, so the tiers
+        # converged and nightly.yml (which covered the Dash-inclusive tier) is
+        # gone with it.
+        run: make test-fast
+
+  ui:
+    name: React UI (typecheck + vitest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          # Keep CI on the repository-owned runtime. Floating `lts/*` moved the
+          # job to Node 24 while local development remained on Node 22, exposing
+          # an incompatible jsdom/React Router AbortSignal boundary.
+          node-version-file: ui/.node-version
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Install UI dependencies
+        run: npm --prefix ui ci
+
+      - name: Typecheck and build
+        # `tsc -b && vite build` — catches type regressions the vitest suite
+        # does not, since only 17 of the UI's source files carry tests.
+        run: npm --prefix ui run build
+
+      - name: UI test suite
+        run: make run-ui-test

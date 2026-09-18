@@ -1,0 +1,71 @@
+name: Verify reproducibility
+
+# Determinism is the platform's first non-negotiable invariant
+# (docs/ARCHITECTURE.md §1) and had no automated gate: `make verify-repro`
+# was a local target run by hand.
+#
+# It runs the full pipeline twice and SHA-256-compares every output, so it is
+# scoped to the changes that can actually break determinism — the same trigger
+# set AGENTS.md already mandates a manual repro run for — plus a nightly sweep
+# to catch dependency-driven drift on an unchanged tree.
+#
+# NOTE: wall-clock is unmeasured. `verify-repro` starts with `make clean`, which
+# deletes `outputs/*`, so it was not run locally to time it. The 90-minute
+# timeout is deliberate headroom. If it proves slow enough to be disruptive on
+# pull requests, drop the `pull_request` trigger and keep the nightly schedule.
+
+on:
+  pull_request:
+    paths:
+      - "process/**"
+      - "analyses/**"
+      - "schema/**"
+      - "missions/**"
+      - "supply/**"
+      - "constraints/**"
+      - "data/**"
+      - "MISSION.yaml"
+      - "pyproject.toml"
+      - "Makefile"
+      - ".github/workflows/verify-repro.yml"
+  schedule:
+    # 03:17 UTC daily — off the hour to avoid the scheduler's peak queue.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-repro-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-repro:
+    name: Two pipeline runs, byte-identical outputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints/scenario-baseline.txt
+
+      - name: Create project virtual environment
+        run: python -m venv .venv
+
+      - name: Install project and test dependencies
+        run: .venv/bin/python -m pip install -c constraints/scenario-baseline.txt ".[dev]"
+
+      - name: Verify byte-identical outputs across two runs
+        # REPRO_WORKERS defaults to 1: single-worker runs remove scheduling
+        # order as a confound, so a failure here means real nondeterminism.
+        run: make verify-repro
